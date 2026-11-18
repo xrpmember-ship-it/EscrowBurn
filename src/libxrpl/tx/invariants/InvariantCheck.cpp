@@ -233,7 +233,7 @@ XRPNotCreated::finalize(
     // the fee: delivering it instead fails here just as destroying anything
     // else does. Every other transaction may still destroy only the fee.
     boost::multiprecision::int128_t burned = 0;
-    if (view.rules().enabled(featureBurnTheEscrow) && tx.getTxnType() == ttESCROW_FINISH)
+    if (view.rules().enabled(featureEscrowBurn) && tx.getTxnType() == ttESCROW_FINISH)
         burned = burnedEscrowDrops_;
 
     // The negative of the net change should be equal to actual fee charged.
