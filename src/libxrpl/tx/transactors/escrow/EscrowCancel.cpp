@@ -7,6 +7,7 @@
 #include <xrpl/ledger/helpers/AccountRootHelpers.h>
 #include <xrpl/ledger/helpers/EscrowHelpers.h>
 #include <xrpl/protocol/AccountID.h>
+#include <xrpl/protocol/BurnedEscrowAccounts.h>
 #include <xrpl/protocol/Concepts.h>
 #include <xrpl/protocol/Feature.h>
 #include <xrpl/protocol/Indexes.h>
@@ -69,6 +70,11 @@ EscrowCancel::doApply()
 
         return tecNO_TARGET;
     }
+
+    // Cancelling would hand the XRP back to the owner, which is the one thing
+    // a burn target must never do.
+    if (ctx_.view().rules().enabled(featureBurnTheEscrow) && isBurnTargetEscrow(*escrow))
+        return tecNO_PERMISSION;
 
     auto const now = ctx_.view().header().parentCloseTime;
 

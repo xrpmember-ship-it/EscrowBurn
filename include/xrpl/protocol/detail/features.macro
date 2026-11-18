@@ -15,6 +15,9 @@
 // Add new amendments to the top of this list.
 // Keep it sorted in reverse chronological order.
 
+// Destroys the XRP held in escrows owned by the accounts listed in
+// BurnedEscrowAccounts.cpp instead of delivering it.
+XRPL_FEATURE(BurnTheEscrow,               Supported::No,  VoteBehavior::DefaultNo)
 XRPL_FEATURE(Cosign,                      Supported::No,  VoteBehavior::DefaultNo)
 XRPL_FEATURE(SmartEscrow,                 Supported::No,  VoteBehavior::DefaultNo)
 // Requires LendingProtocolV1_1. New vaults take FixedPrecision plus cash-basis.

@@ -14,6 +14,7 @@
 #include <xrpl/ledger/helpers/CredentialHelpers.h>
 #include <xrpl/ledger/helpers/EscrowHelpers.h>
 #include <xrpl/protocol/AccountID.h>
+#include <xrpl/protocol/BurnedEscrowAccounts.h>
 #include <xrpl/protocol/Concepts.h>
 #include <xrpl/protocol/Feature.h>
 #include <xrpl/protocol/Fees.h>
@@ -279,21 +280,30 @@ EscrowFinish::doApply()
         return tecNO_TARGET;
     }
 
-    // If a cancel time is present, a finish operation should only succeed prior
-    // to that time.
-    auto const now = ctx_.view().header().parentCloseTime;
+    // A burn target is destroyed instead of delivered. Nothing reaches the
+    // destination, so neither the time locks nor the destination's state may
+    // stand in the way of finishing it.
+    bool const burnTarget =
+        ctx_.view().rules().enabled(featureBurnTheEscrow) && isBurnTargetEscrow(*escrow);
 
-    // Too soon: can't execute before the finish time
-    if ((*escrow)[~sfFinishAfter] && !after(now, (*escrow)[sfFinishAfter]))
-        return tecNO_PERMISSION;
+    if (!burnTarget)
+    {
+        // If a cancel time is present, a finish operation should only succeed
+        // prior to that time.
+        auto const now = ctx_.view().header().parentCloseTime;
 
-    // Too late: can't execute after the cancel time
-    if ((*escrow)[~sfCancelAfter] && after(now, (*escrow)[sfCancelAfter]))
-        return tecNO_PERMISSION;
+        // Too soon: can't execute before the finish time
+        if ((*escrow)[~sfFinishAfter] && !after(now, (*escrow)[sfFinishAfter]))
+            return tecNO_PERMISSION;
+
+        // Too late: can't execute after the cancel time
+        if ((*escrow)[~sfCancelAfter] && after(now, (*escrow)[sfCancelAfter]))
+            return tecNO_PERMISSION;
+    }
 
     AccountID const destID = (*escrow)[sfDestination];
     auto const sled = ctx_.view().peek(keylet::account(destID));
-    if (ctx_.view().rules().enabled(featureSmartEscrow))
+    if (!burnTarget && ctx_.view().rules().enabled(featureSmartEscrow))
     {
         // NOTE: Escrow payments cannot be used to fund accounts.
         if (!sled)
@@ -358,7 +368,7 @@ EscrowFinish::doApply()
             return tecCRYPTOCONDITION_ERROR;
     }
 
-    if (!ctx_.view().rules().enabled(featureSmartEscrow))
+    if (!burnTarget && !ctx_.view().rules().enabled(featureSmartEscrow))
     {
         // NOTE: Escrow payments cannot be used to fund accounts.
         if (!sled)
@@ -426,9 +436,16 @@ EscrowFinish::doApply()
     }
 
     STAmount const amount = escrow->getFieldAmount(sfAmount);
-    // Transfer amount to destination
-    if (isXRP(amount))
+    if (burnTarget)
     {
+        // The escrowed XRP leaves the supply the same way a fee does. The
+        // XRPNotCreated invariant expects exactly this amount on top of the
+        // fee.
+        ctx_.destroyXRP(amount.xrp());
+    }
+    else if (isXRP(amount))
+    {
+        // Transfer amount to destination
         (*sled)[sfBalance] = (*sled)[sfBalance] + amount;
     }
     else
@@ -472,7 +489,9 @@ EscrowFinish::doApply()
         }
     }
 
-    ctx_.view().update(sled);
+    // A burn target leaves the destination untouched, and it may not exist.
+    if (!burnTarget)
+        ctx_.view().update(sled);
 
     if (!recycleReserve)
     {
