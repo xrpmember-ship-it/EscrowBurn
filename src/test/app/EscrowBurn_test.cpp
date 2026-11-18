@@ -84,7 +84,7 @@ class EscrowBurn_test : public InvariantsBase
         }
     };
 
-    // The first account on the amendment's list.
+    // One of the accounts on the amendment's list.
     static AccountID
     burnOwner()
     {
