@@ -43,6 +43,9 @@ finish(Account const& account, Account const& from, std::uint32_t seq)
 }
 
 json::Value
+cancel(AccountID const& account, AccountID const& from, std::uint32_t seq);
+
+json::Value
 cancel(AccountID const& account, Account const& from, std::uint32_t seq);
 
 inline json::Value

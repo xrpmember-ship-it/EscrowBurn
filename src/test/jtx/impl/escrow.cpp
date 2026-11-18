@@ -45,15 +45,21 @@ finish(AccountID const& account, AccountID const& from, std::uint32_t seq)
 }
 
 json::Value
-cancel(AccountID const& account, Account const& from, std::uint32_t seq)
+cancel(AccountID const& account, AccountID const& from, std::uint32_t seq)
 {
     json::Value jv;
     jv[jss::TransactionType] = jss::EscrowCancel;
     jv[jss::Flags] = tfFullyCanonicalSig;
     jv[jss::Account] = to_string(account);
-    jv[sfOwner.jsonName] = from.human();
+    jv[sfOwner.jsonName] = to_string(from);
     jv[sfOfferSequence.jsonName] = seq;
     return jv;
+}
+
+json::Value
+cancel(AccountID const& account, Account const& from, std::uint32_t seq)
+{
+    return cancel(account, from.id(), seq);
 }
 
 Rate

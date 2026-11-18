@@ -479,7 +479,7 @@ EscrowFinish::doApply()
         }
     }
 
-    // A burn target leaves the destination untouched, and it may not exist.
+    // A burn target pays the destination nothing, and it may not exist.
     if (!burnTarget)
         ctx_.view().update(sled);
 
