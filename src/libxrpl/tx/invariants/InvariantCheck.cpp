@@ -10,6 +10,7 @@
 #include <xrpl/ledger/helpers/TokenHelpers.h>
 #include <xrpl/protocol/AccountID.h>
 #include <xrpl/protocol/Asset.h>
+#include <xrpl/protocol/BurnedEscrowAccounts.h>
 #include <xrpl/protocol/Feature.h>
 #include <xrpl/protocol/Indexes.h>
 #include <xrpl/protocol/Issue.h>
@@ -155,6 +156,11 @@ XRPNotCreated::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef aft
             case ltESCROW:
                 if (isXRP((*before)[sfAmount]))
                     drops_ -= (*before)[sfAmount].xrp().drops();
+
+                // Tracked whether or not the amendment is enabled: finalize
+                // decides if destroying this XRP was allowed.
+                if (isDelete && isBurnTargetEscrow(*before))
+                    burnedEscrowDrops_ += (*before)[sfAmount].xrp().drops();
                 break;
             case ltSPONSORSHIP:
                 if (before->isFieldPresent(sfFeeAmount))
@@ -209,7 +215,7 @@ XRPNotCreated::finalize(
     STTx const& tx,
     TER const,
     XRPAmount const fee,
-    ReadView const&,
+    ReadView const& view,
     beast::Journal const& j) const
 {
     // drops_ is a full-width running total, so a value that would have wrapped a
@@ -223,11 +229,27 @@ XRPNotCreated::finalize(
         return false;
     }
 
+    // Finishing a burn-target escrow must destroy exactly its XRP on top of
+    // the fee: delivering it instead fails here just as destroying anything
+    // else does. Every other transaction may still destroy only the fee.
+    boost::multiprecision::int128_t burned = 0;
+    if (view.rules().enabled(featureBurnTheEscrow) && tx.getTxnType() == ttESCROW_FINISH)
+        burned = burnedEscrowDrops_;
+
     // The negative of the net change should be equal to actual fee charged.
-    if (-drops_ != fee.drops())
+    if (-drops_ != fee.drops() + burned)
     {
-        JLOG(j.fatal()) << "Invariant failed: XRP net change of " << drops_ << " doesn't match fee "
-                        << fee.drops();
+        if (burned != 0)
+        {
+            JLOG(j.fatal()) << "Invariant failed: XRP net change of " << drops_
+                            << " doesn't match fee " << fee.drops() << " plus burned escrow XRP "
+                            << burned;
+        }
+        else
+        {
+            JLOG(j.fatal()) << "Invariant failed: XRP net change of " << drops_
+                            << " doesn't match fee " << fee.drops();
+        }
         return false;
     }
 
