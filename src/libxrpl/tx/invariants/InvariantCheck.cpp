@@ -233,8 +233,22 @@ XRPNotCreated::finalize(
     // the fee: delivering it instead fails here just as destroying anything
     // else does. Every other transaction may still destroy only the fee.
     boost::multiprecision::int128_t burned = 0;
-    if (view.rules().enabled(featureEscrowBurn) && tx.getTxnType() == ttESCROW_FINISH)
-        burned = burnedEscrowDrops_;
+    if (view.rules().enabled(featureEscrowBurn))
+    {
+        if (tx.getTxnType() == ttESCROW_FINISH)
+        {
+            burned = burnedEscrowDrops_;
+        }
+        else if (burnedEscrowDrops_ != 0)
+        {
+            // The sums below would still balance if another transaction
+            // removed the escrow and returned its XRP to someone.
+            JLOG(j.fatal()) << "Invariant failed: burn-target escrow holding "
+                            << burnedEscrowDrops_
+                            << " drops was removed by a transaction other than EscrowFinish";
+            return false;
+        }
+    }
 
     // The negative of the net change should be equal to actual fee charged.
     if (-drops_ != fee.drops() + burned)
