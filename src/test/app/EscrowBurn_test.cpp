@@ -2,6 +2,7 @@
 #include <test/jtx/Account.h>
 #include <test/jtx/Env.h>
 #include <test/jtx/amount.h>
+#include <test/jtx/batch.h>
 #include <test/jtx/escrow.h>
 #include <test/jtx/fee.h>
 #include <test/jtx/flags.h>
@@ -15,7 +16,6 @@
 #include <xrpl/basics/chrono.h>
 #include <xrpl/beast/unit_test/suite.h>
 #include <xrpl/beast/utility/Journal.h>
-#include <xrpl/json/json_value.h>
 #include <xrpl/ledger/ApplyView.h>
 #include <xrpl/ledger/Ledger.h>
 #include <xrpl/ledger/OpenView.h>
@@ -36,7 +36,6 @@
 #include <xrpl/protocol/TxFlags.h>
 #include <xrpl/protocol/TxFormats.h>
 #include <xrpl/protocol/XRPAmount.h>
-#include <xrpl/protocol/jss.h>
 #include <xrpl/tx/ApplyContext.h>
 #include <xrpl/tx/apply.h>
 
@@ -194,15 +193,6 @@ class EscrowBurn_test : public InvariantsBase
         return true;
     }
 
-    // escrow::cancel takes the owner as a jtx::Account, which needs a key.
-    static json::Value
-    cancel(AccountID const& account, AccountID const& owner, std::uint32_t seq)
-    {
-        json::Value jv = jtx::escrow::finish(account, owner, seq);
-        jv[jss::TransactionType] = jss::EscrowCancel;
-        return jv;
-    }
-
     static std::uint32_t
     ownerCount(jtx::Env const& env, AccountID const& id)
     {
@@ -326,6 +316,103 @@ class EscrowBurn_test : public InvariantsBase
     }
 
     void
+    testBatch(FeatureBitset features)
+    {
+        testcase("Burns inside a Batch reduce the XRP supply");
+
+        using namespace jtx;
+
+        Env env(*this, features);
+        Account const alice{"alice"};
+        Account const bob{"bob"};
+        auto const times = setup(env, alice, bob);
+
+        auto const closed = env.app().getLedgerMaster().getClosedLedger();
+        auto const next = std::make_shared<Ledger>(*closed, env.app().getTimeKeeper().closeTime());
+
+        EscrowSpec const first{
+            .owner = burnOwner(),
+            .dest = bob.id(),
+            .amount = XRP(1000),
+            .finishAfter = times.future,
+        };
+        EscrowSpec const second{
+            .owner = burnOwner(),
+            .dest = burnOwner(),
+            .amount = XRP(250),
+            .finishAfter = times.future,
+            .seq = 8,
+        };
+
+        // Each inner transaction runs in its own nested view, so the destroyed
+        // XRP has to travel through two views to reach the ledger header.
+        auto const seq = env.seq(alice);
+        auto const batchFee = batch::calcBatchFee(env, 0, 2);
+        auto const jt = env.jt(
+            batch::outer(alice, seq, batchFee, tfAllOrNothing),
+            batch::Inner(escrow::finish(alice.id(), first.owner, first.seq), seq + 1),
+            batch::Inner(escrow::finish(alice.id(), second.owner, second.seq), seq + 2));
+        auto const dropsBefore = next->header().drops;
+        {
+            OpenView accum(&*next);
+            plantEscrow(accum, first);
+            plantEscrow(accum, second);
+
+            BEAST_EXPECT(
+                applyTransaction(env.app(), accum, *jt.stx, true, TapNone, env.journal) ==
+                ApplyTransactionResult::Success);
+
+            accum.apply(*next);
+        }
+
+        BEAST_EXPECT(!next->exists(first.key()));
+        BEAST_EXPECT(!next->exists(second.key()));
+        BEAST_EXPECT(
+            next->header().drops ==
+            dropsBefore - first.amount.xrp() - second.amount.xrp() - batchFee);
+    }
+
+    void
+    testTokenEscrow(FeatureBitset features)
+    {
+        testcase("A listed owner's token escrow is not a burn target");
+
+        using namespace jtx;
+
+        Env env(*this, features);
+        Account const alice{"alice"};
+        Account const bob{"bob"};
+        Account const gw{"gateway"};
+        auto const times = setup(env, alice, bob, gw);
+
+        auto const closed = env.app().getLedgerMaster().getClosedLedger();
+        auto const next = std::make_shared<Ledger>(*closed, env.app().getTimeKeeper().closeTime());
+
+        // Still locked, so an ordinary finish must fail. Only the burn path
+        // ignores the lock, and it must not take a token escrow.
+        EscrowSpec const spec{
+            .owner = burnOwner(),
+            .dest = bob.id(),
+            .amount = gw["USD"](100),
+            .finishAfter = times.future,
+        };
+        auto const jt = env.jt(escrow::finish(alice.id(), spec.owner, spec.seq));
+        auto const dropsBefore = next->header().drops;
+        {
+            OpenView accum(&*next);
+            plantEscrow(accum, spec);
+
+            auto const result = xrpl::apply(env.app(), accum, *jt.stx, TapNone, env.journal);
+            BEAST_EXPECT(!isTesSuccess(result.ter));
+
+            accum.apply(*next);
+        }
+
+        BEAST_EXPECT(next->exists(spec.key()));
+        BEAST_EXPECT(next->header().drops >= dropsBefore - next->fees().base);
+    }
+
+    void
     testDestination(FeatureBitset features)
     {
         using namespace jtx;
@@ -411,7 +498,7 @@ class EscrowBurn_test : public InvariantsBase
         auto const ownerBefore = balance(env, spec.owner);
         auto const bobBefore = env.balance(bob);
 
-        env(cancel(alice.id(), spec.owner, spec.seq), Ter(tecNO_PERMISSION));
+        env(escrow::cancel(alice.id(), spec.owner, spec.seq), Ter(tecNO_PERMISSION));
         BEAST_EXPECT(env.le(spec.key()));
         BEAST_EXPECT(balance(env, spec.owner) == ownerBefore);
 
@@ -585,7 +672,7 @@ class EscrowBurn_test : public InvariantsBase
 
         auto const ownerBefore = balance(env, burnOwner());
         env(escrow::finish(alice.id(), cancellable.owner, cancellable.seq), Ter(tecNO_PERMISSION));
-        env(cancel(alice.id(), cancellable.owner, cancellable.seq));
+        env(escrow::cancel(alice.id(), cancellable.owner, cancellable.seq));
         BEAST_EXPECT(!env.le(cancellable.key()));
         BEAST_EXPECT(balance(env, burnOwner()) == ownerBefore + XRP(3000));
         BEAST_EXPECT(ownerCount(env, burnOwner()) == 1);
@@ -615,19 +702,27 @@ class EscrowBurn_test : public InvariantsBase
         std::string const destroyed = "XRP net change of -1000000000 doesn't match fee 0";
         std::string const notDestroyed =
             "XRP net change of 0 doesn't match fee 0 plus burned escrow XRP 1000000000";
+        std::string const wrongType = "burn-target escrow holding 1000000000 drops was removed by "
+                                      "a transaction other than EscrowFinish";
 
         std::vector<Case> const cases = {
             // The one destruction the amendment permits.
             {all, ttESCROW_FINISH, true, false, ""},
             // A burn target must not be delivered.
             {all, ttESCROW_FINISH, true, true, notDestroyed},
-            // No other transaction may destroy a burn target's XRP.
-            {all, ttESCROW_CANCEL, true, false, destroyed},
+            // No other transaction may remove a burn target, whether it
+            // destroys the XRP or hands it to someone.
+            {all, ttESCROW_CANCEL, true, false, wrongType},
+            {all, ttESCROW_CANCEL, true, true, wrongType},
+            // Other transactions may still remove an ordinary escrow.
+            {all, ttESCROW_CANCEL, false, true, ""},
             // An EscrowFinish may not destroy an ordinary escrow's XRP.
             {all, ttESCROW_FINISH, false, false, destroyed},
-            // Without the amendment only the fee may be destroyed.
+            // Without the amendment only the fee may be destroyed, and the
+            // transaction type does not matter.
             {all - featureEscrowBurn, ttESCROW_FINISH, true, false, destroyed},
             {all - featureEscrowBurn, ttESCROW_FINISH, true, true, ""},
+            {all - featureEscrowBurn, ttESCROW_CANCEL, true, true, ""},
         };
 
         std::initializer_list<TER> const passTers = {tesSUCCESS, tesSUCCESS};
@@ -668,6 +763,8 @@ class EscrowBurn_test : public InvariantsBase
     {
         testFinishBurns(features);
         testSupply(features);
+        testBatch(features);
+        testTokenEscrow(features);
         testDestination(features);
         testCancel(features);
         testUnlocked(features);
