@@ -142,10 +142,16 @@ public:
  * We iterate through all account roots, payment channels and escrow entries
  * that were modified and calculate the net change in XRP caused by the
  * transactions.
+ *
+ * With featureBurnTheEscrow enabled there is one more permitted destruction:
+ * an EscrowFinish also destroys the XRP of every burn-target escrow it removes.
  */
 class XRPNotCreated
 {
     boost::multiprecision::int128_t drops_ = 0;
+
+    // XRP held by the burn-target escrows this transaction removed.
+    boost::multiprecision::int128_t burnedEscrowDrops_ = 0;
 
 public:
     void
