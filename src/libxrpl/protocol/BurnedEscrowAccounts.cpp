@@ -55,10 +55,10 @@ burnTargetEscrowOwners()
             // A silently skipped entry would shrink the set on this server
             // only, so a bad list must stop the server instead.
             if (!id)
-                logicError(std::string{"BurnTheEscrow: invalid account "} + address);
+                logicError(std::string{"EscrowBurn: invalid account "} + address);
 
             if (!owners.insert(*id).second)
-                logicError(std::string{"BurnTheEscrow: duplicate account "} + address);
+                logicError(std::string{"EscrowBurn: duplicate account "} + address);
         }
         return owners;
     }();

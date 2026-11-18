@@ -284,7 +284,7 @@ EscrowFinish::doApply()
     // destination, so neither the time locks nor the destination's state may
     // stand in the way of finishing it.
     bool const burnTarget =
-        ctx_.view().rules().enabled(featureBurnTheEscrow) && isBurnTargetEscrow(*escrow);
+        ctx_.view().rules().enabled(featureEscrowBurn) && isBurnTargetEscrow(*escrow);
 
     if (!burnTarget)
     {
