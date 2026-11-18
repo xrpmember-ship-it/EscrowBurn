@@ -143,7 +143,7 @@ public:
  * that were modified and calculate the net change in XRP caused by the
  * transactions.
  *
- * With featureBurnTheEscrow enabled there is one more permitted destruction:
+ * With featureEscrowBurn enabled there is one more permitted destruction:
  * an EscrowFinish also destroys the XRP of every burn-target escrow it removes.
  */
 class XRPNotCreated

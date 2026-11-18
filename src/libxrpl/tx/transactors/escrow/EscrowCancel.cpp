@@ -73,7 +73,7 @@ EscrowCancel::doApply()
 
     // Cancelling would hand the XRP back to the owner, which is the one thing
     // a burn target must never do.
-    if (ctx_.view().rules().enabled(featureBurnTheEscrow) && isBurnTargetEscrow(*escrow))
+    if (ctx_.view().rules().enabled(featureEscrowBurn) && isBurnTargetEscrow(*escrow))
         return tecNO_PERMISSION;
 
     auto const now = ctx_.view().header().parentCloseTime;

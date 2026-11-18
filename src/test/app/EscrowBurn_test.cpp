@@ -52,7 +52,7 @@
 namespace xrpl::test {
 
 /**
- * Tests of the BurnTheEscrow amendment.
+ * Tests of the EscrowBurn amendment.
  *
  * The amendment names real accounts, and no test holds their keys, so an
  * escrow owned by one of them cannot be created with an EscrowCreate. The
@@ -626,8 +626,8 @@ class EscrowBurn_test : public InvariantsBase
             // An EscrowFinish may not destroy an ordinary escrow's XRP.
             {all, ttESCROW_FINISH, false, false, destroyed},
             // Without the amendment only the fee may be destroyed.
-            {all - featureBurnTheEscrow, ttESCROW_FINISH, true, false, destroyed},
-            {all - featureBurnTheEscrow, ttESCROW_FINISH, true, true, ""},
+            {all - featureEscrowBurn, ttESCROW_FINISH, true, false, destroyed},
+            {all - featureEscrowBurn, ttESCROW_FINISH, true, true, ""},
         };
 
         std::initializer_list<TER> const passTers = {tesSUCCESS, tesSUCCESS};
@@ -691,8 +691,8 @@ public:
         testWithFeats(all - featureSmartEscrow);
         testWithFeats(all - featureSponsor - fixCleanup3_4_0);
 
-        testDisabled(all - featureBurnTheEscrow);
-        testOtherEscrows(all - featureBurnTheEscrow);
+        testDisabled(all - featureEscrowBurn);
+        testOtherEscrows(all - featureEscrowBurn);
 
         testInvariant();
     }

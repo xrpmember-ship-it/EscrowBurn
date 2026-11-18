@@ -9,7 +9,7 @@ namespace xrpl {
 
 /**
  * @brief Whether an account is one of the escrow owners named by the
- * BurnTheEscrow amendment.
+ * EscrowBurn amendment.
  *
  * The set of accounts is fixed at compile time and is part of the protocol:
  * every server must agree on it, so it can only change under a new amendment.
@@ -21,7 +21,7 @@ namespace xrpl {
 isBurnTargetEscrowOwner(AccountID const& owner);
 
 /**
- * @brief The number of accounts in the BurnTheEscrow set.
+ * @brief The number of accounts in the EscrowBurn set.
  *
  * Lets tests detect an entry that was dropped or added by mistake.
  */
@@ -30,7 +30,7 @@ burnTargetEscrowOwnerCount();
 
 /**
  * @brief Whether this escrow entry is destroyed, rather than delivered, once
- * featureBurnTheEscrow is enabled.
+ * featureEscrowBurn is enabled.
  *
  * True for an XRP escrow owned by a burn-target account. The amendment itself
  * is not consulted here; callers check it.
