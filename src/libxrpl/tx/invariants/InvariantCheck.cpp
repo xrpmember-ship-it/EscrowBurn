@@ -243,8 +243,7 @@ XRPNotCreated::finalize(
         {
             // The sums below would still balance if another transaction
             // removed the escrow and returned its XRP to someone.
-            JLOG(j.fatal()) << "Invariant failed: burn-target escrow holding "
-                            << burnedEscrowDrops_
+            JLOG(j.fatal()) << "Invariant failed: burn-target escrow holding " << burnedEscrowDrops_
                             << " drops was removed by a transaction other than EscrowFinish";
             return false;
         }

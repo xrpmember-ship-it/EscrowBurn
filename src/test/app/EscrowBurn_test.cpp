@@ -14,6 +14,7 @@
 
 #include <xrpl/basics/Slice.h>
 #include <xrpl/basics/chrono.h>
+#include <xrpl/basics/contract.h>
 #include <xrpl/beast/unit_test/suite.h>
 #include <xrpl/beast/utility/Journal.h>
 #include <xrpl/ledger/ApplyView.h>
@@ -44,6 +45,7 @@
 #include <initializer_list>
 #include <memory>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -87,7 +89,10 @@ class EscrowBurn_test : public InvariantsBase
     static AccountID
     burnOwner()
     {
-        return *parseBase58<AccountID>(std::string{"rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK"});
+        auto const id = parseBase58<AccountID>(std::string{"rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK"});
+        if (!id)
+            Throw<std::logic_error>("burnOwner: the address does not decode");
+        return *id;
     }
 
     static std::optional<std::uint32_t>
@@ -136,12 +141,16 @@ class EscrowBurn_test : public InvariantsBase
 
         auto const ownerPage = view.dirInsert(
             keylet::ownerDir(spec.owner), escrowKeylet, describeOwnerDir(spec.owner));
+        if (!ownerPage)
+            Throw<std::runtime_error>("plantEscrow: the owner directory is full");
         (*escrow)[sfOwnerNode] = *ownerPage;
 
         if (spec.dest != spec.owner && view.exists(keylet::account(spec.dest)))
         {
             auto const destPage = view.dirInsert(
                 keylet::ownerDir(spec.dest), escrowKeylet, describeOwnerDir(spec.dest));
+            if (!destPage)
+                Throw<std::runtime_error>("plantEscrow: the destination directory is full");
             (*escrow)[sfDestinationNode] = *destPage;
         }
 
@@ -596,7 +605,8 @@ class EscrowBurn_test : public InvariantsBase
         auto const bobBefore = env.balance(bob);
         env(escrow::finish(bob, alice, lockedSeq), Ter(tecNO_PERMISSION));
         env(escrow::finish(bob, alice, unlockedSeq));
-        BEAST_EXPECT(env.balance(bob) == bobBefore + XRP(200) - drops(env.current()->fees().base * 2));
+        BEAST_EXPECT(
+            env.balance(bob) == bobBefore + XRP(200) - drops(env.current()->fees().base * 2));
 
         auto const aliceBefore = env.balance(alice);
         env(escrow::cancel(bob, alice, cancellableSeq));
@@ -702,27 +712,82 @@ class EscrowBurn_test : public InvariantsBase
         std::string const destroyed = "XRP net change of -1000000000 doesn't match fee 0";
         std::string const notDestroyed =
             "XRP net change of 0 doesn't match fee 0 plus burned escrow XRP 1000000000";
-        std::string const wrongType = "burn-target escrow holding 1000000000 drops was removed by "
-                                      "a transaction other than EscrowFinish";
+        std::string const wrongType =
+            "burn-target escrow holding 1000000000 drops was removed by "
+            "a transaction other than EscrowFinish";
 
         std::vector<Case> const cases = {
             // The one destruction the amendment permits.
-            {all, ttESCROW_FINISH, true, false, ""},
+            {
+                .features = all,
+                .type = ttESCROW_FINISH,
+                .listedOwner = true,
+                .deliver = false,
+                .log = "",
+            },
             // A burn target must not be delivered.
-            {all, ttESCROW_FINISH, true, true, notDestroyed},
+            {
+                .features = all,
+                .type = ttESCROW_FINISH,
+                .listedOwner = true,
+                .deliver = true,
+                .log = notDestroyed,
+            },
             // No other transaction may remove a burn target, whether it
             // destroys the XRP or hands it to someone.
-            {all, ttESCROW_CANCEL, true, false, wrongType},
-            {all, ttESCROW_CANCEL, true, true, wrongType},
+            {
+                .features = all,
+                .type = ttESCROW_CANCEL,
+                .listedOwner = true,
+                .deliver = false,
+                .log = wrongType,
+            },
+            {
+                .features = all,
+                .type = ttESCROW_CANCEL,
+                .listedOwner = true,
+                .deliver = true,
+                .log = wrongType,
+            },
             // Other transactions may still remove an ordinary escrow.
-            {all, ttESCROW_CANCEL, false, true, ""},
+            {
+                .features = all,
+                .type = ttESCROW_CANCEL,
+                .listedOwner = false,
+                .deliver = true,
+                .log = "",
+            },
             // An EscrowFinish may not destroy an ordinary escrow's XRP.
-            {all, ttESCROW_FINISH, false, false, destroyed},
+            {
+                .features = all,
+                .type = ttESCROW_FINISH,
+                .listedOwner = false,
+                .deliver = false,
+                .log = destroyed,
+            },
             // Without the amendment only the fee may be destroyed, and the
             // transaction type does not matter.
-            {all - featureEscrowBurn, ttESCROW_FINISH, true, false, destroyed},
-            {all - featureEscrowBurn, ttESCROW_FINISH, true, true, ""},
-            {all - featureEscrowBurn, ttESCROW_CANCEL, true, true, ""},
+            {
+                .features = all - featureEscrowBurn,
+                .type = ttESCROW_FINISH,
+                .listedOwner = true,
+                .deliver = false,
+                .log = destroyed,
+            },
+            {
+                .features = all - featureEscrowBurn,
+                .type = ttESCROW_FINISH,
+                .listedOwner = true,
+                .deliver = true,
+                .log = "",
+            },
+            {
+                .features = all - featureEscrowBurn,
+                .type = ttESCROW_CANCEL,
+                .listedOwner = true,
+                .deliver = true,
+                .log = "",
+            },
         };
 
         std::initializer_list<TER> const passTers = {tesSUCCESS, tesSUCCESS};
