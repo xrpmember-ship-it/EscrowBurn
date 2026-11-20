@@ -27,6 +27,7 @@
 #include <xrpl/protocol/SeqProxy.h>
 #include <xrpl/protocol/TER.h>
 #include <xrpl/protocol/XRPAmount.h>
+#include <xrpl/tx/ApplyContext.h>
 #include <xrpl/tx/Transactor.h>
 
 #include <cstdint>
@@ -256,6 +257,115 @@ EscrowFinish::preclaim(PreclaimContext const& ctx)
     return tesSUCCESS;
 }
 
+// Checks the transaction's crypto-condition against the one the escrow was
+// created with. Whether the fulfillment satisfies the condition was settled in
+// preflight and is cached in the hash router.
+static TER
+checkEscrowCondition(ApplyContext const& ctx, SLE const& escrow)
+{
+    auto const id = ctx.tx.getTransactionID();
+    auto flags = ctx.registry.get().getHashRouter().getFlags(id);
+
+    auto const cb = ctx.tx[~sfCondition];
+
+    // It's unlikely that the results of the check will
+    // expire from the hash router, but if it happens,
+    // simply re-run the check.
+    if (cb && !any(flags & (kSfCfInvalid | kSfCfValid)))
+    {
+        // LCOV_EXCL_START
+        auto const fb = ctx.tx[~sfFulfillment];
+
+        if (!fb)
+            return tecINTERNAL;
+
+        if (checkCondition(*fb, *cb))
+        {
+            flags = kSfCfValid;
+        }
+        else
+        {
+            flags = kSfCfInvalid;
+        }
+
+        ctx.registry.get().getHashRouter().setFlags(id, flags);
+        // LCOV_EXCL_STOP
+    }
+
+    // If the check failed, then simply return an error
+    // and don't look at anything else.
+    if (any(flags & kSfCfInvalid))
+        return tecCRYPTOCONDITION_ERROR;
+
+    // Check against condition in the ledger entry:
+    auto const cond = escrow[~sfCondition];
+
+    // If a condition wasn't specified during creation,
+    // one shouldn't be included now.
+    if (!cond && cb)
+        return tecCRYPTOCONDITION_ERROR;
+
+    // If a condition was specified during creation of
+    // the suspended payment, the identical condition
+    // must be presented again. We don't check if the
+    // fulfillment matches the condition since we did
+    // that in preflight.
+    if (cond && (cond != cb))
+        return tecCRYPTOCONDITION_ERROR;
+
+    return tesSUCCESS;
+}
+
+// Finishes an escrow that the EscrowBurn amendment names: its XRP is destroyed
+// instead of delivered. Nothing reaches the destination, so the time locks, the
+// destination's state and a release function are not consulted. The
+// crypto-condition still is, because it restricts who may finish the escrow.
+static TER
+burnEscrow(ApplyContext& ctx, EscrowEntryW& escrow)
+{
+    if (auto const ter = checkEscrowCondition(ctx, *escrow); !isTesSuccess(ter))
+        return ter;
+
+    AccountID const account = (*escrow)[sfAccount];
+
+    if (!ctx.view().dirRemove(
+            keylet::ownerDir(account), (*escrow)[sfOwnerNode], escrow.key(), true))
+    {
+        // LCOV_EXCL_START
+        JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from owner.";
+        return tefBAD_LEDGER;
+        // LCOV_EXCL_STOP
+    }
+
+    // The destination's directory lists the escrow only if that account
+    // existed when the escrow was created. It may not exist now either.
+    if (auto const optPage = (*escrow)[~sfDestinationNode])
+    {
+        if (!ctx.view().dirRemove(
+                keylet::ownerDir((*escrow)[sfDestination]), *optPage, escrow.key(), true))
+        {
+            // LCOV_EXCL_START
+            JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from recipient.";
+            return tefBAD_LEDGER;
+            // LCOV_EXCL_STOP
+        }
+    }
+
+    decreaseOwnerCountForObject(
+        ctx.view(),
+        account,
+        escrow.mutableRawSle(),
+        calculateAdditionalReserve((*escrow)[~sfBytecode]),
+        ctx.journal);
+
+    // The escrowed XRP leaves the supply the same way a fee does. The
+    // XRPNotCreated invariant expects exactly this amount on top of the fee.
+    ctx.destroyXRP(escrow->getFieldAmount(sfAmount).xrp());
+
+    escrow.erase();
+    return tesSUCCESS;
+}
+
 TER
 EscrowFinish::doApply()
 {
@@ -270,30 +380,24 @@ EscrowFinish::doApply()
         return tecNO_TARGET;
     }
 
-    // A burn target is destroyed instead of delivered. Nothing reaches the
-    // destination, so neither the time locks nor the destination's state may
-    // stand in the way of finishing it.
-    bool const burnTarget =
-        ctx_.view().rules().enabled(featureEscrowBurn) && isBurnTargetEscrow(*escrow);
+    if (ctx_.view().rules().enabled(featureEscrowBurn) && isBurnTargetEscrow(*escrow))
+        return burnEscrow(ctx_, escrow);
 
-    if (!burnTarget)
-    {
-        // If a cancel time is present, a finish operation should only succeed
-        // prior to that time.
-        auto const now = ctx_.view().header().parentCloseTime;
+    // If a cancel time is present, a finish operation should only succeed prior
+    // to that time.
+    auto const now = ctx_.view().header().parentCloseTime;
 
-        // Too soon: can't execute before the finish time
-        if ((*escrow)[~sfFinishAfter] && !after(now, (*escrow)[sfFinishAfter]))
-            return tecNO_PERMISSION;
+    // Too soon: can't execute before the finish time
+    if ((*escrow)[~sfFinishAfter] && !after(now, (*escrow)[sfFinishAfter]))
+        return tecNO_PERMISSION;
 
-        // Too late: can't execute after the cancel time
-        if ((*escrow)[~sfCancelAfter] && after(now, (*escrow)[sfCancelAfter]))
-            return tecNO_PERMISSION;
-    }
+    // Too late: can't execute after the cancel time
+    if ((*escrow)[~sfCancelAfter] && after(now, (*escrow)[sfCancelAfter]))
+        return tecNO_PERMISSION;
 
     AccountID const destID = (*escrow)[sfDestination];
     auto const sled = ctx_.view().peek(keylet::account(destID));
-    if (!burnTarget && ctx_.view().rules().enabled(featureSmartEscrow))
+    if (ctx_.view().rules().enabled(featureSmartEscrow))
     {
         // NOTE: Escrow payments cannot be used to fund accounts.
         if (!sled)
@@ -305,60 +409,10 @@ EscrowFinish::doApply()
             return err;
     }
 
-    // Check cryptocondition fulfillment
-    {
-        auto const id = ctx_.tx.getTransactionID();
-        auto flags = ctx_.registry.get().getHashRouter().getFlags(id);
+    if (auto const ter = checkEscrowCondition(ctx_, *escrow); !isTesSuccess(ter))
+        return ter;
 
-        auto const cb = ctx_.tx[~sfCondition];
-
-        // It's unlikely that the results of the check will
-        // expire from the hash router, but if it happens,
-        // simply re-run the check.
-        if (cb && !any(flags & (kSfCfInvalid | kSfCfValid)))
-        {
-            // LCOV_EXCL_START
-            auto const fb = ctx_.tx[~sfFulfillment];
-
-            if (!fb)
-                return tecINTERNAL;
-
-            if (checkCondition(*fb, *cb))
-            {
-                flags = kSfCfValid;
-            }
-            else
-            {
-                flags = kSfCfInvalid;
-            }
-
-            ctx_.registry.get().getHashRouter().setFlags(id, flags);
-            // LCOV_EXCL_STOP
-        }
-
-        // If the check failed, then simply return an error
-        // and don't look at anything else.
-        if (any(flags & kSfCfInvalid))
-            return tecCRYPTOCONDITION_ERROR;
-
-        // Check against condition in the ledger entry:
-        auto const cond = (*escrow)[~sfCondition];
-
-        // If a condition wasn't specified during creation,
-        // one shouldn't be included now.
-        if (!cond && cb)
-            return tecCRYPTOCONDITION_ERROR;
-
-        // If a condition was specified during creation of
-        // the suspended payment, the identical condition
-        // must be presented again. We don't check if the
-        // fulfillment matches the condition since we did
-        // that in preflight.
-        if (cond && (cond != cb))
-            return tecCRYPTOCONDITION_ERROR;
-    }
-
-    if (!burnTarget && !ctx_.view().rules().enabled(featureSmartEscrow))
+    if (!ctx_.view().rules().enabled(featureSmartEscrow))
     {
         // NOTE: Escrow payments cannot be used to fund accounts.
         if (!sled)
@@ -426,16 +480,9 @@ EscrowFinish::doApply()
     }
 
     STAmount const amount = escrow->getFieldAmount(sfAmount);
-    if (burnTarget)
+    // Transfer amount to destination
+    if (isXRP(amount))
     {
-        // The escrowed XRP leaves the supply the same way a fee does. The
-        // XRPNotCreated invariant expects exactly this amount on top of the
-        // fee.
-        ctx_.destroyXRP(amount.xrp());
-    }
-    else if (isXRP(amount))
-    {
-        // Transfer amount to destination
         (*sled)[sfBalance] = (*sled)[sfBalance] + amount;
     }
     else
@@ -479,9 +526,7 @@ EscrowFinish::doApply()
         }
     }
 
-    // A burn target pays the destination nothing, and it may not exist.
-    if (!burnTarget)
-        ctx_.view().update(sled);
+    ctx_.view().update(sled);
 
     if (!recycleReserve)
     {

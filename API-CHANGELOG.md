@@ -26,6 +26,10 @@ This version is supported by all `xrpld` versions. For WebSocket and HTTP JSON-R
 
 Version 3.6.0 is not yet released.
 
+### Additions in 3.6.0
+
+- `EscrowFinish`, `EscrowCancel`: Added the `EscrowBurn` amendment. Once it is enabled, an `EscrowFinish` of an XRP escrow owned by one of the accounts the amendment names (listed in `BurnedEscrowAccounts.cpp`) destroys the escrowed XRP instead of delivering it. Such a finish succeeds whatever the escrow's `FinishAfter` and `CancelAfter` times and whatever the state of its destination; a crypto-condition on the escrow must still be fulfilled. The transaction's metadata shows the escrow deleted and no balance credited, and the ledger's `total_coins` falls by the escrowed amount as well as the fee. An `EscrowCancel` of such an escrow now returns `tecNO_PERMISSION`. Token escrows and escrows owned by any other account are unchanged.
+
 ### Bugfixes in 3.6.0
 
 - `log_level`: The `severity` and `partition` parameters now return `invalidParams` when supplied with non-string values, instead of causing an internal error. ([#7595](https://github.com/XRPLF/rippled/pull/7595))
