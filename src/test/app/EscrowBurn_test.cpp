@@ -3,6 +3,7 @@
 #include <test/jtx/Env.h>
 #include <test/jtx/amount.h>
 #include <test/jtx/batch.h>
+#include <test/jtx/credentials.h>
 #include <test/jtx/escrow.h>
 #include <test/jtx/fee.h>
 #include <test/jtx/flags.h>
@@ -25,6 +26,7 @@
 #include <xrpl/protocol/AccountID.h>
 #include <xrpl/protocol/BurnedEscrowAccounts.h>
 #include <xrpl/protocol/Feature.h>
+#include <xrpl/protocol/Fees.h>
 #include <xrpl/protocol/Indexes.h>
 #include <xrpl/protocol/Keylet.h>
 #include <xrpl/protocol/SField.h>
@@ -37,9 +39,11 @@
 #include <xrpl/protocol/TxFlags.h>
 #include <xrpl/protocol/TxFormats.h>
 #include <xrpl/protocol/XRPAmount.h>
+#include <xrpl/protocol/jss.h>
 #include <xrpl/tx/ApplyContext.h>
 #include <xrpl/tx/apply.h>
 
+#include <array>
 #include <chrono>
 #include <cstdint>
 #include <initializer_list>
@@ -76,6 +80,7 @@ class EscrowBurn_test : public InvariantsBase
         std::optional<NetClock::time_point> finishAfter = std::nullopt;
         std::optional<NetClock::time_point> cancelAfter = std::nullopt;
         std::optional<Slice> condition = std::nullopt;
+        std::optional<Slice> bytecode = std::nullopt;
         std::uint32_t seq = 7;
 
         [[nodiscard]] Keylet
@@ -137,6 +142,7 @@ class EscrowBurn_test : public InvariantsBase
         (*escrow)[~sfFinishAfter] = toField(spec.finishAfter);
         (*escrow)[~sfCancelAfter] = toField(spec.cancelAfter);
         (*escrow)[~sfCondition] = spec.condition;
+        (*escrow)[~sfBytecode] = spec.bytecode;
         view.insert(escrow);
 
         auto const ownerPage = view.dirInsert(
@@ -382,6 +388,66 @@ class EscrowBurn_test : public InvariantsBase
     }
 
     void
+    testBatchSigners(FeatureBitset features)
+    {
+        testcase("Burns in a Batch signed by two accounts");
+
+        using namespace jtx;
+
+        Env env(*this, features);
+        Account const alice{"alice"};
+        Account const bob{"bob"};
+        auto const times = setup(env, alice, bob);
+
+        auto const closed = env.app().getLedgerMaster().getClosedLedger();
+        auto const next = std::make_shared<Ledger>(*closed, env.app().getTimeKeeper().closeTime());
+
+        EscrowSpec const first{
+            .owner = burnOwner(),
+            .dest = bob.id(),
+            .amount = XRP(1000),
+            .finishAfter = times.future,
+        };
+        EscrowSpec const second{
+            .owner = burnOwner(),
+            .dest = burnOwner(),
+            .amount = XRP(250),
+            .finishAfter = times.future,
+            .seq = 8,
+        };
+
+        // The inner transactions come from two accounts, so the second one
+        // signs the batch as well. Who submits a finish is irrelevant to a
+        // burn, and that must hold here too.
+        auto const aliceSeq = env.seq(alice);
+        auto const bobSeq = env.seq(bob);
+        auto const batchFee = batch::calcBatchFee(env, 1, 2);
+        auto const jt = env.jt(
+            batch::outer(alice, aliceSeq, batchFee, tfAllOrNothing),
+            batch::Inner(escrow::finish(alice.id(), first.owner, first.seq), aliceSeq + 1),
+            batch::Inner(escrow::finish(bob.id(), second.owner, second.seq), bobSeq),
+            batch::Sig(bob));
+        auto const dropsBefore = next->header().drops;
+        {
+            OpenView accum(&*next);
+            plantEscrow(accum, first);
+            plantEscrow(accum, second);
+
+            BEAST_EXPECT(
+                applyTransaction(env.app(), accum, *jt.stx, true, TapNone, env.journal) ==
+                ApplyTransactionResult::Success);
+
+            accum.apply(*next);
+        }
+
+        BEAST_EXPECT(!next->exists(first.key()));
+        BEAST_EXPECT(!next->exists(second.key()));
+        BEAST_EXPECT(
+            next->header().drops ==
+            dropsBefore - first.amount.xrp() - second.amount.xrp() - batchFee);
+    }
+
+    void
     testTokenEscrow(FeatureBitset features)
     {
         testcase("A listed owner's token escrow is not a burn target");
@@ -575,6 +641,96 @@ class EscrowBurn_test : public InvariantsBase
             Fee(baseFee * 150));
         BEAST_EXPECT(!env.le(spec.key()));
         BEAST_EXPECT(env.balance(bob) == bobBefore);
+    }
+
+    void
+    testCredentials(FeatureBitset features)
+    {
+        testcase("Credentials on a burn are checked as on any finish");
+
+        using namespace jtx;
+
+        Env env(*this, features);
+        Account const alice{"alice"};
+        Account const bob{"bob"};
+        Account const zelda{"zelda"};
+        auto const times = setup(env, alice, bob, zelda);
+
+        char const credType[] = "abcde";
+        env(credentials::create(alice, zelda, credType));
+        env.close();
+        auto const jv = credentials::ledgerEntry(env, alice, zelda, credType);
+        std::string const credIdx = jv[jss::result][jss::index].asString();
+
+        EscrowSpec const spec{
+            .owner = burnOwner(),
+            .dest = bob.id(),
+            .amount = XRP(1000),
+            .finishAfter = times.future,
+        };
+        plantEscrow(env, spec);
+
+        // A burn has no use for credentials, but a transaction that lists
+        // one the sender has not accepted is refused whatever it does.
+        env(escrow::finish(alice.id(), spec.owner, spec.seq),
+            credentials::Ids({credIdx}),
+            Ter(tecBAD_CREDENTIALS));
+        BEAST_EXPECT(env.le(spec.key()));
+
+        env(credentials::accept(alice, zelda, credType));
+        auto const bobBefore = env.balance(bob);
+        env(escrow::finish(alice.id(), spec.owner, spec.seq), credentials::Ids({credIdx}));
+        BEAST_EXPECT(!env.le(spec.key()));
+        BEAST_EXPECT(env.balance(bob) == bobBefore);
+    }
+
+    void
+    testBytecode(FeatureBitset features)
+    {
+        testcase("A burn does not run a release function");
+
+        using namespace jtx;
+
+        Env env(*this, features);
+        // The gas settings reach the ledger with the first fee vote, which
+        // happens at a flag ledger.
+        for (auto i = env.current()->seq(); i <= 257; ++i)
+            env.close();
+
+        Account const alice{"alice"};
+        Account const bob{"bob"};
+        auto const times = setup(env, alice, bob);
+
+        // Nothing in this build can run a release function, so an ordinary
+        // escrow that carries one cannot be finished at all. The content
+        // does not matter here.
+        static constexpr std::array<std::uint8_t, 64> kCode{0x00, 0x61, 0x73, 0x6D, 0x01};
+        EscrowSpec const spec{
+            .owner = burnOwner(),
+            .dest = bob.id(),
+            .amount = XRP(1000),
+            .finishAfter = times.future,
+            .bytecode = makeSlice(kCode),
+        };
+        plantEscrow(env, spec);
+
+        // Naming the gas is required of every finish of such an escrow, and
+        // is checked before the burn.
+        env(escrow::finish(alice.id(), spec.owner, spec.seq), Ter(tefBYTECODE_NOT_INCLUDED));
+        BEAST_EXPECT(env.le(spec.key()));
+
+        std::uint64_t const gas = 100;
+        auto const& fees = env.current()->fees();
+        auto const fee =
+            fees.base + ((gas * fees.gasPrice) + microDropsPerDrop - 1) / microDropsPerDrop;
+        auto const bobBefore = env.balance(bob);
+        auto const countBefore = ownerCount(env, spec.owner);
+        env(escrow::finish(alice.id(), spec.owner, spec.seq),
+            escrow::Gas(static_cast<std::uint32_t>(gas)),
+            Fee(fee));
+        BEAST_EXPECT(!env.le(spec.key()));
+        BEAST_EXPECT(env.balance(bob) == bobBefore);
+        BEAST_EXPECT(ownerCount(env, spec.owner) == countBefore - 1);
     }
 
     void
@@ -829,11 +985,15 @@ class EscrowBurn_test : public InvariantsBase
         testFinishBurns(features);
         testSupply(features);
         testBatch(features);
+        testBatchSigners(features);
         testTokenEscrow(features);
         testDestination(features);
         testCancel(features);
         testUnlocked(features);
         testCondition(features);
+        testCredentials(features);
+        if (features[featureSmartEscrow])
+            testBytecode(features);
         testOtherEscrows(features);
     }
 
