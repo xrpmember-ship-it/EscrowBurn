@@ -49,10 +49,18 @@ burnTargetEscrowOwners()
             // A silently skipped entry would shrink the set on this server
             // only, so a bad list must stop the server instead.
             if (!id)
+            {
+                // LCOV_EXCL_START
                 logicError(std::string{"EscrowBurn: invalid account "} + address);
+                // LCOV_EXCL_STOP
+            }
 
             if (!owners.insert(*id).second)
+            {
+                // LCOV_EXCL_START
                 logicError(std::string{"EscrowBurn: duplicate account "} + address);
+                // LCOV_EXCL_STOP
+            }
         }
         return owners;
     }();
