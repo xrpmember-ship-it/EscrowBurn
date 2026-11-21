@@ -81,6 +81,7 @@ class EscrowBurn_test : public InvariantsBase
         std::optional<NetClock::time_point> cancelAfter = std::nullopt;
         std::optional<Slice> condition = std::nullopt;
         std::optional<Slice> bytecode = std::nullopt;
+        std::optional<AccountID> sponsor = std::nullopt;
         std::uint32_t seq = 7;
 
         [[nodiscard]] Keylet
@@ -125,7 +126,7 @@ class EscrowBurn_test : public InvariantsBase
 
     // Writes the escrow the way EscrowCreate leaves it: linked from the
     // owner's directory, from the destination's if that account exists, and
-    // counted against the owner's reserve.
+    // counted against the reserve of the owner or of the escrow's sponsor.
     static void
     plantEscrow(OpenView& base, EscrowSpec const& spec)
     {
@@ -143,6 +144,7 @@ class EscrowBurn_test : public InvariantsBase
         (*escrow)[~sfCancelAfter] = toField(spec.cancelAfter);
         (*escrow)[~sfCondition] = spec.condition;
         (*escrow)[~sfBytecode] = spec.bytecode;
+        (*escrow)[~sfSponsor] = spec.sponsor;
         view.insert(escrow);
 
         auto const ownerPage = view.dirInsert(
@@ -162,6 +164,19 @@ class EscrowBurn_test : public InvariantsBase
 
         auto const owner = view.peek(keylet::account(spec.owner));
         (*owner)[sfOwnerCount] = (*owner)[sfOwnerCount] + 1;
+
+        // A sponsored object stays in its owner's count and is also counted
+        // as sponsored there, and as sponsoring on the sponsor's account.
+        if (spec.sponsor)
+        {
+            auto const sponsor = view.peek(keylet::account(*spec.sponsor));
+            if (!sponsor)
+                Throw<std::runtime_error>("plantEscrow: the sponsor account does not exist");
+            (*sponsor)[sfSponsoringOwnerCount] = (*sponsor)[sfSponsoringOwnerCount] + 1;
+            view.update(sponsor);
+
+            (*owner)[sfSponsoredOwnerCount] = (*owner)[sfSponsoredOwnerCount] + 1;
+        }
         view.update(owner);
 
         view.apply(base);
@@ -213,6 +228,14 @@ class EscrowBurn_test : public InvariantsBase
     {
         auto const sle = env.le(keylet::account(id));
         return sle ? (*sle)[sfOwnerCount] : 0;
+    }
+
+    // Reads one of the sponsorship counters of an account root.
+    static std::uint32_t
+    sponsorCount(jtx::Env const& env, AccountID const& id, SF_UINT32 const& field)
+    {
+        auto const sle = env.le(keylet::account(id));
+        return sle ? (*sle)[field] : 0;
     }
 
     static STAmount
@@ -734,6 +757,57 @@ class EscrowBurn_test : public InvariantsBase
     }
 
     void
+    testSponsored(FeatureBitset features)
+    {
+        testcase("A burn releases the reserve of a sponsored escrow");
+
+        using namespace jtx;
+
+        Env env(*this, features);
+        Account const alice{"alice"};
+        Account const bob{"bob"};
+        Account const sponsor{"sponsor"};
+        auto const times = setup(env, alice, bob, sponsor);
+        auto const baseFee = env.current()->fees().base;
+
+        EscrowSpec const spec{
+            .owner = burnOwner(),
+            .dest = bob.id(),
+            .amount = XRP(1000),
+            .finishAfter = times.future,
+            .sponsor = sponsor.id(),
+        };
+        plantEscrow(env, spec);
+        auto const planted = env.le(spec.key());
+        BEAST_EXPECT(planted && planted->getAccountID(sfSponsor) == sponsor.id());
+        BEAST_EXPECT(ownerCount(env, spec.owner) == 1);
+        BEAST_EXPECT(sponsorCount(env, spec.owner, sfSponsoredOwnerCount) == 1);
+        BEAST_EXPECT(sponsorCount(env, sponsor.id(), sfSponsoringOwnerCount) == 1);
+
+        auto const aliceBefore = env.balance(alice);
+        auto const bobBefore = env.balance(bob);
+        auto const sponsorBefore = env.balance(sponsor);
+        auto const sponsorOwnersBefore = ownerCount(env, sponsor.id());
+        auto const ownerBefore = balance(env, spec.owner);
+
+        env(escrow::finish(alice.id(), spec.owner, spec.seq));
+
+        BEAST_EXPECT(!env.le(spec.key()));
+
+        // The reserve is released on both accounts, as in an ordinary finish.
+        BEAST_EXPECT(ownerCount(env, spec.owner) == 0);
+        BEAST_EXPECT(sponsorCount(env, spec.owner, sfSponsoredOwnerCount) == 0);
+        BEAST_EXPECT(sponsorCount(env, sponsor.id(), sfSponsoringOwnerCount) == 0);
+        BEAST_EXPECT(ownerCount(env, sponsor.id()) == sponsorOwnersBefore);
+
+        // The sponsor covered the reserve only, and receives none of the XRP.
+        BEAST_EXPECT(env.balance(sponsor) == sponsorBefore);
+        BEAST_EXPECT(env.balance(bob) == bobBefore);
+        BEAST_EXPECT(balance(env, spec.owner) == ownerBefore);
+        BEAST_EXPECT(env.balance(alice) == aliceBefore - drops(baseFee));
+    }
+
+    void
     testOtherEscrows(FeatureBitset features)
     {
         testcase("Other escrows are untouched");
@@ -994,6 +1068,9 @@ class EscrowBurn_test : public InvariantsBase
         testCredentials(features);
         if (features[featureSmartEscrow])
             testBytecode(features);
+        // An object can only name a sponsor once the Sponsor amendment is on.
+        if (features[featureSponsor])
+            testSponsored(features);
         testOtherEscrows(features);
     }
 
