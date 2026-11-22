@@ -340,6 +340,13 @@ burnEscrow(ApplyContext& ctx, EscrowEntryW& escrow)
     // destination's deposit authorization. A burn skips that check, so the
     // expiry has to be looked at here: a transaction that names a credential
     // is refused once it has expired, whatever the transaction does.
+    //
+    // The crypto-condition is checked first, so its error wins when both
+    // apply. That is the order of the ordinary finish without
+    // featureSmartEscrow, which is the order on every network today.
+    // TODO(SmartEscrow): with that amendment the ordinary finish looks at the
+    // credentials before the condition. Settle which order a burn follows
+    // before the amendment is supported.
     if (auto const ter = cleanupExpiredCredentials(ctx.tx, ctx.view(), ctx.journal);
         !isTesSuccess(ter))
         return ter;
