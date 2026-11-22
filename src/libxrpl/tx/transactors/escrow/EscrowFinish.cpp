@@ -336,6 +336,14 @@ burnEscrow(ApplyContext& ctx, EscrowEntryW& escrow)
     if (auto const ter = checkEscrowCondition(ctx, *escrow); !isTesSuccess(ter))
         return ter;
 
+    // An ordinary finish rejects an expired credential while it checks the
+    // destination's deposit authorization. A burn skips that check, so the
+    // expiry has to be looked at here: a transaction that names a credential
+    // is refused once it has expired, whatever the transaction does.
+    if (auto const ter = cleanupExpiredCredentials(ctx.tx, ctx.view(), ctx.journal);
+        !isTesSuccess(ter))
+        return ter;
+
     AccountID const account = (*escrow)[sfAccount];
 
     if (!ctx.view().dirRemove(
