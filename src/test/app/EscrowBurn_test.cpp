@@ -7,6 +7,7 @@
 #include <test/jtx/escrow.h>
 #include <test/jtx/fee.h>
 #include <test/jtx/flags.h>
+#include <test/jtx/mpt.h>
 #include <test/jtx/ter.h>
 
 #include <xrpld/app/ledger/LedgerMaster.h>
@@ -470,6 +471,33 @@ class EscrowBurn_test : public InvariantsBase
             dropsBefore - first.amount.xrp() - second.amount.xrp() - batchFee);
     }
 
+    // Plants a token escrow of a listed owner that is still locked, and
+    // finishes it. Only the burn path ignores the lock, and it must not take a
+    // token escrow, so the ordinary finish has to answer and refuse.
+    void
+    expectTokenEscrowKept(jtx::Env& env, jtx::Account const& finisher, EscrowSpec const& spec)
+    {
+        using namespace jtx;
+
+        auto const closed = env.app().getLedgerMaster().getClosedLedger();
+        auto const next = std::make_shared<Ledger>(*closed, env.app().getTimeKeeper().closeTime());
+
+        auto const jt = env.jt(escrow::finish(finisher.id(), spec.owner, spec.seq));
+        auto const dropsBefore = next->header().drops;
+        {
+            OpenView accum(&*next);
+            plantEscrow(accum, spec);
+
+            auto const result = xrpl::apply(env.app(), accum, *jt.stx, TapNone, env.journal);
+            BEAST_EXPECT(result.ter == tecNO_PERMISSION);
+
+            accum.apply(*next);
+        }
+
+        BEAST_EXPECT(next->exists(spec.key()));
+        BEAST_EXPECT(next->header().drops >= dropsBefore - next->fees().base);
+    }
+
     void
     testTokenEscrow(FeatureBitset features)
     {
@@ -483,31 +511,41 @@ class EscrowBurn_test : public InvariantsBase
         Account const gw{"gateway"};
         auto const times = setup(env, alice, bob, gw);
 
-        auto const closed = env.app().getLedgerMaster().getClosedLedger();
-        auto const next = std::make_shared<Ledger>(*closed, env.app().getTimeKeeper().closeTime());
-
-        // Still locked, so an ordinary finish must fail. Only the burn path
-        // ignores the lock, and it must not take a token escrow.
         EscrowSpec const spec{
             .owner = burnOwner(),
             .dest = bob.id(),
             .amount = gw["USD"](100),
             .finishAfter = times.future,
         };
-        auto const jt = env.jt(escrow::finish(alice.id(), spec.owner, spec.seq));
-        auto const dropsBefore = next->header().drops;
-        {
-            OpenView accum(&*next);
-            plantEscrow(accum, spec);
+        expectTokenEscrowKept(env, alice, spec);
+    }
 
-            auto const result = xrpl::apply(env.app(), accum, *jt.stx, TapNone, env.journal);
-            BEAST_EXPECT(!isTesSuccess(result.ter));
+    void
+    testMPTEscrow(FeatureBitset features)
+    {
+        testcase("A listed owner's MPT escrow is not a burn target");
 
-            accum.apply(*next);
-        }
+        using namespace jtx;
 
-        BEAST_EXPECT(next->exists(spec.key()));
-        BEAST_EXPECT(next->header().drops >= dropsBefore - next->fees().base);
+        Env env(*this, features);
+        Account const alice{"alice"};
+        Account const bob{"bob"};
+        Account const gw{"gateway"};
+        auto const times = setup(env, alice, bob, gw);
+
+        // Without an issuance the finish fails before it reaches the point
+        // where a burn is decided, whatever that decision would be.
+        MPTTester mptGw(env, gw, kMptInitNoFund);
+        mptGw.create({.flags = tfMPTCanEscrow | tfMPTCanTransfer});
+        env.close();
+
+        EscrowSpec const spec{
+            .owner = burnOwner(),
+            .dest = bob.id(),
+            .amount = mptGw["MPT"](100),
+            .finishAfter = times.future,
+        };
+        expectTokenEscrowKept(env, alice, spec);
     }
 
     void
@@ -1061,6 +1099,7 @@ class EscrowBurn_test : public InvariantsBase
         testBatch(features);
         testBatchSigners(features);
         testTokenEscrow(features);
+        testMPTEscrow(features);
         testDestination(features);
         testCancel(features);
         testUnlocked(features);
