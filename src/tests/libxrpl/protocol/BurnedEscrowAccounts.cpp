@@ -3,6 +3,7 @@
 #include <xrpl/protocol/AccountID.h>
 #include <xrpl/protocol/Indexes.h>
 #include <xrpl/protocol/Issue.h>
+#include <xrpl/protocol/MPTIssue.h>
 #include <xrpl/protocol/SField.h>
 #include <xrpl/protocol/STAmount.h>
 #include <xrpl/protocol/STLedgerEntry.h>
@@ -79,11 +80,14 @@ TEST(BurnedEscrowAccounts, burn_target_is_xrp_escrow_of_listed_owner)
     AccountID const unlisted = account(kUnlistedAddress);
     STAmount const xrp{XRPAmount{1'000'000}};
     STAmount const usd{Issue{toCurrency("USD"), unlisted}, 100};
+    STAmount const mpt{MPTIssue{makeMptID(1, unlisted)}, 100};
 
     EXPECT_TRUE(isBurnTargetEscrow(makeEscrow(listed, xrp)));
 
-    // A token escrow is delivered as usual, whoever owns it.
+    // A token escrow is delivered as usual, whoever owns it. That holds for
+    // both kinds of token.
     EXPECT_FALSE(isBurnTargetEscrow(makeEscrow(listed, usd)));
+    EXPECT_FALSE(isBurnTargetEscrow(makeEscrow(listed, mpt)));
 
     EXPECT_FALSE(isBurnTargetEscrow(makeEscrow(unlisted, xrp)));
 
