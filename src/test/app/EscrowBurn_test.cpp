@@ -57,6 +57,7 @@
 #include <initializer_list>
 #include <memory>
 #include <optional>
+#include <source_location>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -1332,6 +1333,21 @@ class EscrowBurn_test : public InvariantsBase
         auto const& fees = env.current()->fees();
         auto const fee =
             fees.base + ((gas * fees.gasPrice) + microDropsPerDrop - 1) / microDropsPerDrop;
+
+        // So is the voted limit on the gas, although a burn runs nothing: an
+        // allowance above it is refused and the escrow stays.
+        if (BEAST_EXPECT(fees.gasLimit > 0 && fees.gasLimit < kMaxGasLimit))
+        {
+            std::uint64_t const over = std::uint64_t{fees.gasLimit} + 1;
+            auto const overFee =
+                fees.base + ((over * fees.gasPrice) + microDropsPerDrop - 1) / microDropsPerDrop;
+            env(escrow::finish(alice.id(), spec.owner, spec.seq),
+                escrow::Gas(static_cast<std::uint32_t>(over)),
+                Fee(overFee),
+                Ter(tefEXCEEDS_LIMIT));
+            BEAST_EXPECT(env.le(spec.key()));
+        }
+
         auto const bobBefore = env.balance(bob);
         auto const countBefore = ownerCount(env, spec.owner);
         env(escrow::finish(alice.id(), spec.owner, spec.seq),
@@ -1523,6 +1539,8 @@ class EscrowBurn_test : public InvariantsBase
             bool deliver;
             // Empty when the invariants are expected to pass.
             std::string log;
+            // The result the simulated transaction ends with.
+            TER result = tesSUCCESS;
         };
 
         std::string const destroyed = "XRP net change of -1000000000 doesn't match fee 0";
@@ -1530,7 +1548,7 @@ class EscrowBurn_test : public InvariantsBase
             "XRP net change of 0 doesn't match fee 0 plus burned escrow XRP 1000000000";
         std::string const wrongType =
             "burn-target escrow holding 1000000000 drops was removed by "
-            "a transaction other than EscrowFinish";
+            "a transaction other than a successful EscrowFinish";
 
         std::vector<Case> const cases = {
             // The one destruction the amendment permits.
@@ -1564,6 +1582,43 @@ class EscrowBurn_test : public InvariantsBase
                 .listedOwner = true,
                 .deliver = true,
                 .log = wrongType,
+            },
+            // Nor may an EscrowFinish that failed, whatever became of the
+            // XRP. A failed transaction's changes are discarded before the
+            // check runs, so this guards against a later defect.
+            {
+                .features = all,
+                .type = ttESCROW_FINISH,
+                .listedOwner = true,
+                .deliver = false,
+                .log = wrongType,
+                .result = tecNO_PERMISSION,
+            },
+            {
+                .features = all,
+                .type = ttESCROW_FINISH,
+                .listedOwner = true,
+                .deliver = true,
+                .log = wrongType,
+                .result = tecNO_PERMISSION,
+            },
+            // The result matters for burn targets only, and only with the
+            // amendment.
+            {
+                .features = all,
+                .type = ttESCROW_FINISH,
+                .listedOwner = false,
+                .deliver = true,
+                .log = "",
+                .result = tecNO_PERMISSION,
+            },
+            {
+                .features = all - featureEscrowBurn,
+                .type = ttESCROW_FINISH,
+                .listedOwner = true,
+                .deliver = true,
+                .log = "",
+                .result = tecNO_PERMISSION,
             },
             // Other transactions may still remove an ordinary escrow.
             {
@@ -1606,7 +1661,6 @@ class EscrowBurn_test : public InvariantsBase
             },
         };
 
-        std::initializer_list<TER> const passTers = {tesSUCCESS, tesSUCCESS};
         std::initializer_list<TER> const failTers = {tecINVARIANT_FAILED, tefINVARIANT_FAILED};
 
         for (auto const& c : cases)
@@ -1625,6 +1679,8 @@ class EscrowBurn_test : public InvariantsBase
             plantEscrow(env, spec);
 
             bool const pass = c.log.empty();
+            // A check that passes hands back the result it was given.
+            std::initializer_list<TER> const passTers = {c.result, c.result};
             doInvariantCheck(
                 std::move(env),
                 a1,
@@ -1635,7 +1691,9 @@ class EscrowBurn_test : public InvariantsBase
                 },
                 XRPAmount{},
                 STTx{c.type, [](STObject&) {}},
-                pass ? passTers : failTers);
+                pass ? passTers : failTers,
+                std::source_location::current(),
+                c.result);
         }
     }
 
