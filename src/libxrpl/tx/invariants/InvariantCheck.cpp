@@ -213,7 +213,7 @@ XRPNotCreated::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef aft
 bool
 XRPNotCreated::finalize(
     STTx const& tx,
-    TER const,
+    TER const result,
     XRPAmount const fee,
     ReadView const& view,
     beast::Journal const& j) const
@@ -231,11 +231,13 @@ XRPNotCreated::finalize(
 
     // Finishing a burn-target escrow must destroy exactly its XRP on top of
     // the fee: delivering it instead fails here just as destroying anything
-    // else does. Every other transaction may still destroy only the fee.
+    // else does. Every other transaction may still destroy only the fee, and
+    // so may an EscrowFinish that failed: a failed transaction must leave
+    // every burn target in place.
     boost::multiprecision::int128_t burned = 0;
     if (view.rules().enabled(featureEscrowBurn))
     {
-        if (tx.getTxnType() == ttESCROW_FINISH)
+        if (tx.getTxnType() == ttESCROW_FINISH && isTesSuccess(result))
         {
             burned = burnedEscrowDrops_;
         }
@@ -244,7 +246,8 @@ XRPNotCreated::finalize(
             // The sums below would still balance if another transaction
             // removed the escrow and returned its XRP to someone.
             JLOG(j.fatal()) << "Invariant failed: burn-target escrow holding " << burnedEscrowDrops_
-                            << " drops was removed by a transaction other than EscrowFinish";
+                            << " drops was removed by a transaction other than a successful "
+                               "EscrowFinish";
             return false;
         }
     }

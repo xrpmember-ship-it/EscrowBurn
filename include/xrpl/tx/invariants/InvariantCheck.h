@@ -144,8 +144,9 @@ public:
  * transactions.
  *
  * With featureEscrowBurn enabled there is one more permitted destruction:
- * an EscrowFinish also destroys the XRP of every burn-target escrow it removes.
- * No other transaction may remove a burn-target escrow at all.
+ * a successful EscrowFinish also destroys the XRP of every burn-target escrow
+ * it removes. No other transaction, and no failed EscrowFinish, may remove a
+ * burn-target escrow at all.
  */
 class XRPNotCreated
 {
