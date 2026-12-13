@@ -1,0 +1,179 @@
+diff --git a/include/xrpl/tx/invariants/InvariantCheck.h b/include/xrpl/tx/invariants/InvariantCheck.h
+index 2a47bdbac..9e2a1f591 100644
+--- a/include/xrpl/tx/invariants/InvariantCheck.h
++++ b/include/xrpl/tx/invariants/InvariantCheck.h
+@@ -144,8 +144,9 @@ public:
+  * transactions.
+  *
+  * With featureEscrowBurn enabled there is one more permitted destruction:
+- * an EscrowFinish also destroys the XRP of every burn-target escrow it removes.
+- * No other transaction may remove a burn-target escrow at all.
++ * a successful EscrowFinish also destroys the XRP of every burn-target escrow
++ * it removes. No other transaction, and no failed EscrowFinish, may remove a
++ * burn-target escrow at all.
+  */
+ class XRPNotCreated
+ {
+diff --git a/src/libxrpl/tx/invariants/InvariantCheck.cpp b/src/libxrpl/tx/invariants/InvariantCheck.cpp
+index 19e9961e1..dbb2b5414 100644
+--- a/src/libxrpl/tx/invariants/InvariantCheck.cpp
++++ b/src/libxrpl/tx/invariants/InvariantCheck.cpp
+@@ -213,7 +213,7 @@ XRPNotCreated::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef aft
+ bool
+ XRPNotCreated::finalize(
+     STTx const& tx,
+-    TER const,
++    TER const result,
+     XRPAmount const fee,
+     ReadView const& view,
+     beast::Journal const& j) const
+@@ -231,11 +231,13 @@ XRPNotCreated::finalize(
+ 
+     // Finishing a burn-target escrow must destroy exactly its XRP on top of
+     // the fee: delivering it instead fails here just as destroying anything
+-    // else does. Every other transaction may still destroy only the fee.
++    // else does. Every other transaction may still destroy only the fee, and
++    // so may an EscrowFinish that failed: a failed transaction must leave
++    // every burn target in place.
+     boost::multiprecision::int128_t burned = 0;
+     if (view.rules().enabled(featureEscrowBurn))
+     {
+-        if (tx.getTxnType() == ttESCROW_FINISH)
++        if (tx.getTxnType() == ttESCROW_FINISH && isTesSuccess(result))
+         {
+             burned = burnedEscrowDrops_;
+         }
+@@ -244,7 +246,8 @@ XRPNotCreated::finalize(
+             // The sums below would still balance if another transaction
+             // removed the escrow and returned its XRP to someone.
+             JLOG(j.fatal()) << "Invariant failed: burn-target escrow holding " << burnedEscrowDrops_
+-                            << " drops was removed by a transaction other than EscrowFinish";
++                            << " drops was removed by a transaction other than a successful "
++                               "EscrowFinish";
+             return false;
+         }
+     }
+diff --git a/src/test/app/EscrowBurn_test.cpp b/src/test/app/EscrowBurn_test.cpp
+index 93ad35664..608aa75e2 100644
+--- a/src/test/app/EscrowBurn_test.cpp
++++ b/src/test/app/EscrowBurn_test.cpp
+@@ -57,6 +57,7 @@
+ #include <initializer_list>
+ #include <memory>
+ #include <optional>
++#include <source_location>
+ #include <stdexcept>
+ #include <string>
+ #include <utility>
+@@ -1332,6 +1333,21 @@ class EscrowBurn_test : public InvariantsBase
+         auto const& fees = env.current()->fees();
+         auto const fee =
+             fees.base + ((gas * fees.gasPrice) + microDropsPerDrop - 1) / microDropsPerDrop;
++
++        // So is the voted limit on the gas, although a burn runs nothing: an
++        // allowance above it is refused and the escrow stays.
++        if (BEAST_EXPECT(fees.gasLimit > 0 && fees.gasLimit < kMaxGasLimit))
++        {
++            std::uint64_t const over = std::uint64_t{fees.gasLimit} + 1;
++            auto const overFee =
++                fees.base + ((over * fees.gasPrice) + microDropsPerDrop - 1) / microDropsPerDrop;
++            env(escrow::finish(alice.id(), spec.owner, spec.seq),
++                escrow::Gas(static_cast<std::uint32_t>(over)),
++                Fee(overFee),
++                Ter(tefEXCEEDS_LIMIT));
++            BEAST_EXPECT(env.le(spec.key()));
++        }
++
+         auto const bobBefore = env.balance(bob);
+         auto const countBefore = ownerCount(env, spec.owner);
+         env(escrow::finish(alice.id(), spec.owner, spec.seq),
+@@ -1523,6 +1539,8 @@ class EscrowBurn_test : public InvariantsBase
+             bool deliver;
+             // Empty when the invariants are expected to pass.
+             std::string log;
++            // The result the simulated transaction ends with.
++            TER result = tesSUCCESS;
+         };
+ 
+         std::string const destroyed = "XRP net change of -1000000000 doesn't match fee 0";
+@@ -1530,7 +1548,7 @@ class EscrowBurn_test : public InvariantsBase
+             "XRP net change of 0 doesn't match fee 0 plus burned escrow XRP 1000000000";
+         std::string const wrongType =
+             "burn-target escrow holding 1000000000 drops was removed by "
+-            "a transaction other than EscrowFinish";
++            "a transaction other than a successful EscrowFinish";
+ 
+         std::vector<Case> const cases = {
+             // The one destruction the amendment permits.
+@@ -1565,6 +1583,43 @@ class EscrowBurn_test : public InvariantsBase
+                 .deliver = true,
+                 .log = wrongType,
+             },
++            // Nor may an EscrowFinish that failed, whatever became of the
++            // XRP. A failed transaction's changes are discarded before the
++            // check runs, so this guards against a later defect.
++            {
++                .features = all,
++                .type = ttESCROW_FINISH,
++                .listedOwner = true,
++                .deliver = false,
++                .log = wrongType,
++                .result = tecNO_PERMISSION,
++            },
++            {
++                .features = all,
++                .type = ttESCROW_FINISH,
++                .listedOwner = true,
++                .deliver = true,
++                .log = wrongType,
++                .result = tecNO_PERMISSION,
++            },
++            // The result matters for burn targets only, and only with the
++            // amendment.
++            {
++                .features = all,
++                .type = ttESCROW_FINISH,
++                .listedOwner = false,
++                .deliver = true,
++                .log = "",
++                .result = tecNO_PERMISSION,
++            },
++            {
++                .features = all - featureEscrowBurn,
++                .type = ttESCROW_FINISH,
++                .listedOwner = true,
++                .deliver = true,
++                .log = "",
++                .result = tecNO_PERMISSION,
++            },
+             // Other transactions may still remove an ordinary escrow.
+             {
+                 .features = all,
+@@ -1606,7 +1661,6 @@ class EscrowBurn_test : public InvariantsBase
+             },
+         };
+ 
+-        std::initializer_list<TER> const passTers = {tesSUCCESS, tesSUCCESS};
+         std::initializer_list<TER> const failTers = {tecINVARIANT_FAILED, tefINVARIANT_FAILED};
+ 
+         for (auto const& c : cases)
+@@ -1625,6 +1679,8 @@ class EscrowBurn_test : public InvariantsBase
+             plantEscrow(env, spec);
+ 
+             bool const pass = c.log.empty();
++            // A check that passes hands back the result it was given.
++            std::initializer_list<TER> const passTers = {c.result, c.result};
+             doInvariantCheck(
+                 std::move(env),
+                 a1,
+@@ -1635,7 +1691,9 @@ class EscrowBurn_test : public InvariantsBase
+                 },
+                 XRPAmount{},
+                 STTx{c.type, [](STObject&) {}},
+-                pass ? passTers : failTers);
++                pass ? passTers : failTers,
++                std::source_location::current(),
++                c.result);
+         }
+     }
+ 

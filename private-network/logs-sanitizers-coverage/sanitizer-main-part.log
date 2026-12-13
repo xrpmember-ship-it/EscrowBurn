@@ -1,0 +1,268 @@
+xrpl.app.Batch enabled: Batch enabled
+xrpl.app.Batch enabled: Batch disabled
+xrpl.app.Batch preflight
+xrpl.app.Batch preclaim
+xrpl.app.Batch bad raw txn
+xrpl.app.Batch bad sequence
+xrpl.app.Batch bad outer fee
+xrpl.app.Batch calculate base fee
+xrpl.app.Batch all or nothing
+xrpl.app.Batch only one
+xrpl.app.Batch until failure
+xrpl.app.Batch independent
+xrpl.app.Batch inner submit rpc: batch enabled: TxnSignature set
+xrpl.app.Batch inner submit rpc: batch enabled: SigningPubKey set
+xrpl.app.Batch inner submit rpc: batch enabled: Signers set
+xrpl.app.Batch inner submit rpc: batch enabled: Fully signed
+xrpl.app.Batch inner submit rpc: batch enabled: No signing fields set
+xrpl.app.Batch inner submit rpc: batch enabled: Pseudo-transaction
+xrpl.app.Batch inner submit rpc: batch disabled: TxnSignature set
+xrpl.app.Batch inner submit rpc: batch disabled: SigningPubKey set
+xrpl.app.Batch inner submit rpc: batch disabled: Signers set
+xrpl.app.Batch inner submit rpc: batch disabled: Fully signed
+xrpl.app.Batch inner submit rpc: batch disabled: No signing fields set
+xrpl.app.Batch inner submit rpc: batch disabled: Pseudo-transaction
+xrpl.app.Batch account activation
+xrpl.app.Batch check all signatures
+xrpl.app.Batch account set
+xrpl.app.Batch account delete
+xrpl.app.Batch lending amendment
+xrpl.app.Batch loan
+xrpl.app.Batch object create w/ sequence
+xrpl.app.Batch object create w/ ticket
+xrpl.app.Batch object create w/ 3rd party
+xrpl.app.Batch tickets outer
+xrpl.app.Batch tickets inner
+xrpl.app.Batch tickets outer inner
+xrpl.app.Batch sequence open ledger
+xrpl.app.Batch tickets open ledger
+xrpl.app.Batch objects open ledger
+xrpl.app.Batch pseudo txn with tfInnerBatchTxn
+xrpl.app.Batch batch open ledger
+xrpl.app.Batch inner txns not in open ledger
+xrpl.app.Batch batch tx queue
+xrpl.app.Batch batch network ops
+xrpl.app.Batch batch delegate
+xrpl.app.Batch batch delegate consent
+xrpl.app.Batch Validate RPC response
+xrpl.app.Batch standalone tx with tfInnerBatchTxn rejected
+xrpl.app.Batch outer binding
+xrpl.app.Batch unsorted batch signers
+xrpl.app.Batch batch signature caching
+xrpl.app.Batch wrapper field submission
+xrpl.app.Batch had 0 failures.
+xrpl.app.Escrow Enablement
+xrpl.app.Escrow Timing: Finish Only
+xrpl.app.Escrow Timing: Cancel Only
+xrpl.app.Escrow Timing: Finish and Cancel -> Finish
+xrpl.app.Escrow Timing: Finish and Cancel -> Cancel
+xrpl.app.Escrow Tags
+xrpl.app.Escrow Disallow XRP
+xrpl.app.Escrow RequiresConditionOrFinishAfter
+xrpl.app.Escrow Failure Cases
+xrpl.app.Escrow Lockup
+xrpl.app.Escrow Escrow with CryptoConditions
+xrpl.app.Escrow Metadata to self
+xrpl.app.Escrow Metadata to other
+xrpl.app.Escrow Consequences
+xrpl.app.Escrow Escrow with tickets
+xrpl.app.Escrow Test with credentials
+xrpl.app.Escrow Escrow with credentials without depositPreauth
+xrpl.app.Escrow Enablement
+xrpl.app.Escrow Timing: Finish Only
+xrpl.app.Escrow Timing: Cancel Only
+xrpl.app.Escrow Timing: Finish and Cancel -> Finish
+xrpl.app.Escrow Timing: Finish and Cancel -> Cancel
+xrpl.app.Escrow Tags
+xrpl.app.Escrow Disallow XRP
+xrpl.app.Escrow RequiresConditionOrFinishAfter
+xrpl.app.Escrow Failure Cases
+xrpl.app.Escrow Lockup
+xrpl.app.Escrow Escrow with CryptoConditions
+xrpl.app.Escrow Metadata to self
+xrpl.app.Escrow Metadata to other
+xrpl.app.Escrow Consequences
+xrpl.app.Escrow Escrow with tickets
+xrpl.app.Escrow Test with credentials
+xrpl.app.Escrow Escrow with credentials without depositPreauth
+xrpl.app.Escrow Enablement
+xrpl.app.Escrow Timing: Finish Only
+xrpl.app.Escrow Timing: Cancel Only
+xrpl.app.Escrow Timing: Finish and Cancel -> Finish
+xrpl.app.Escrow Timing: Finish and Cancel -> Cancel
+xrpl.app.Escrow Tags
+xrpl.app.Escrow Disallow XRP
+xrpl.app.Escrow RequiresConditionOrFinishAfter
+xrpl.app.Escrow Failure Cases
+xrpl.app.Escrow Lockup
+xrpl.app.Escrow Escrow with CryptoConditions
+xrpl.app.Escrow Metadata to self
+xrpl.app.Escrow Metadata to other
+xrpl.app.Escrow Consequences
+xrpl.app.Escrow Escrow with tickets
+xrpl.app.Escrow Test with credentials
+xrpl.app.Escrow Escrow with credentials without depositPreauth
+xrpl.app.Escrow Enablement
+xrpl.app.Escrow Timing: Finish Only
+xrpl.app.Escrow Timing: Cancel Only
+xrpl.app.Escrow Timing: Finish and Cancel -> Finish
+xrpl.app.Escrow Timing: Finish and Cancel -> Cancel
+xrpl.app.Escrow Tags
+xrpl.app.Escrow Disallow XRP
+xrpl.app.Escrow RequiresConditionOrFinishAfter
+xrpl.app.Escrow Failure Cases
+xrpl.app.Escrow Lockup
+xrpl.app.Escrow Escrow with CryptoConditions
+xrpl.app.Escrow Metadata to self
+xrpl.app.Escrow Metadata to other
+xrpl.app.Escrow Consequences
+xrpl.app.Escrow Escrow with tickets
+xrpl.app.Escrow Test with credentials
+xrpl.app.Escrow Escrow with credentials without depositPreauth
+xrpl.app.Escrow Enablement
+xrpl.app.Escrow Timing: Finish Only
+xrpl.app.Escrow Timing: Cancel Only
+xrpl.app.Escrow Timing: Finish and Cancel -> Finish
+xrpl.app.Escrow Timing: Finish and Cancel -> Cancel
+xrpl.app.Escrow Tags
+xrpl.app.Escrow Disallow XRP
+xrpl.app.Escrow RequiresConditionOrFinishAfter
+xrpl.app.Escrow Failure Cases
+xrpl.app.Escrow Lockup
+xrpl.app.Escrow Escrow with CryptoConditions
+xrpl.app.Escrow Metadata to self
+xrpl.app.Escrow Metadata to other
+xrpl.app.Escrow Consequences
+xrpl.app.Escrow Escrow with tickets
+xrpl.app.Escrow Test with credentials
+xrpl.app.Escrow Escrow with credentials without depositPreauth
+xrpl.app.Escrow Tags
+xrpl.app.Escrow had 0 failures.
+xrpl.app.EscrowBurn
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn A burn does not run a release function
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn A burn does not run a release function
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Without the amendment a listed owner's escrow is ordinary
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn XRPNotCreated allows the burn and nothing else
+xrpl.app.EscrowBurn had 0 failures.
+xrpl.app.EscrowSmart EscrowCreate preflight
+xrpl.app.EscrowSmart EscrowCreate fee and reserve
+xrpl.app.EscrowSmart EscrowFinish preflight
+xrpl.app.EscrowSmart EscrowFinish Bytecode and Gas must agree
+xrpl.app.EscrowSmart EscrowFinish fee
+xrpl.app.EscrowSmart EscrowFinish has no WASM engine
+xrpl.app.EscrowSmart EscrowFinish releases the reserve
+xrpl.app.EscrowSmart had 0 failures.
+xrpl.app.InvariantsEscrowNFT no zero escrow
+xrpl.app.InvariantsEscrowNFT NFTokenPage
+xrpl.app.InvariantsEscrowNFT had 0 failures.
+xrpl.app.InvariantsMPT ValidConfidentialMPToken
+xrpl.app.InvariantsMPT MPT
+xrpl.app.InvariantsMPT MPToken deleted with non-zero balance, two holders
+xrpl.app.InvariantsMPT had 0 failures.
+xrpl.app.InvariantsMisc XRP created
+xrpl.app.InvariantsMisc account root removed
+xrpl.app.InvariantsMisc account root deletion left artifact
+xrpl.app.InvariantsMisc ledger entry types don't match
+xrpl.app.InvariantsMisc XRP balance checks
+xrpl.app.InvariantsMisc Transaction fee checks
+xrpl.app.InvariantsMisc no bad offers
+xrpl.app.InvariantsMisc valid new account root
+xrpl.app.InvariantsMisc no modified unmodifiable fields
+xrpl.app.InvariantsMisc overwrite: NoXRPTrustLines fix
+xrpl.app.InvariantsMisc overwrite: NoDeepFreeze fix
+xrpl.app.InvariantsMisc overwrite: NoZeroEscrow MPT fix
+xrpl.app.InvariantsMisc overwrite: NoXRPTrustLines
+xrpl.app.InvariantsMisc overwrite: NoDeepFreeze
+xrpl.app.InvariantsMisc overwrite: NoZeroEscrow MPT
+xrpl.app.InvariantsMisc object has pseudo-account
+xrpl.app.InvariantsMisc Sponsorship
+xrpl.app.InvariantsMisc txCheck exception
+xrpl.app.InvariantsMisc txCheck finalize returns false
+xrpl.app.InvariantsMisc had 0 failures.
+xrpl.app.InvariantsTrustLine trust lines with XRP not allowed
+xrpl.app.InvariantsTrustLine trust lines with deep freeze flag without freeze not allowed
+xrpl.app.InvariantsTrustLine transfers when frozen
+xrpl.app.InvariantsTrustLine had 0 failures.
+xrpl.app.Sponsor Disabled
+xrpl.app.Sponsor Invalid SponsorshipSet
+xrpl.app.Sponsor Pseudo account sponsorship
+xrpl.app.Sponsor Single signing
+xrpl.app.Sponsor Single signing
+xrpl.app.Sponsor Multi signing
+xrpl.app.Sponsor Multi signing
+xrpl.app.Sponsor Invalid Sponsor Field
+xrpl.app.Sponsor Simple SponsorshipSet
+xrpl.app.Sponsor RemainingOwnerCount overflow and underflow clamping
+xrpl.app.Sponsor Consequences
+xrpl.app.Sponsor PreFund and Cosign
+xrpl.app.Sponsor Sponsored Free-Tier Reserve
+xrpl.app.Sponsor Transfer Sponsor (fixCleanup3_4_0 enabled)
+xrpl.app.Sponsor Transfer Sponsor (fixCleanup3_4_0 disabled)
+xrpl.app.Sponsor Legacy SignerList sponsorship reserve
+xrpl.app.Sponsor Bytecode escrow sponsorship reserve
+xrpl.app.Sponsor Sponsor Fee
+xrpl.app.Sponsor Sponsor Account
+xrpl.app.Sponsor AccountDelete
+xrpl.app.Sponsor DelegatePermission
+xrpl.app.Sponsor Delegate Block Reserve Sponsor
+xrpl.app.Sponsor Delegate Sponsor Fee Payer
+xrpl.app.Sponsor Batch
+xrpl.app.Sponsor Sponsored trust line gets no free-reserve exception
+xrpl.app.Sponsor Co-signed reserve sponsorship is bounded by Sponsorship budget
+xrpl.app.Sponsor Reserve sponsor allow-list gate
+xrpl.app.Sponsor Sponsored Payment: minimal-balance account with sponsor-pays-fee
+xrpl.app.Sponsor TrustSet modify with sponsor does not misroute onto counterparty side
+xrpl.app.Sponsor Self-escrow finish reserve order gated by amendment
+xrpl.app.Sponsor Fee-sponsored VaultDeposit/VaultWithdraw pass ValidVault invariant
+xrpl.app.Sponsor Sponsored object deletion refunds sponsor owner count
+xrpl.app.Sponsor   — Check deletion
+xrpl.app.Sponsor   — TrustLine deletion
+xrpl.app.Sponsor had 0 failures.
+Longest suite times:
+   27.0s xrpl.app.Escrow
+   20.3s xrpl.app.InvariantsMPT
+   18.1s xrpl.app.Sponsor
+   17.2s xrpl.app.Batch
+   11.7s xrpl.app.InvariantsMisc
+    8.3s xrpl.app.EscrowSmart
+    7.1s xrpl.app.EscrowBurn
+    2.5s xrpl.app.InvariantsEscrowNFT
+    1.3s xrpl.app.InvariantsTrustLine
+113.5s, 9 suites, 248 cases, 30792 tests total, 0 failures

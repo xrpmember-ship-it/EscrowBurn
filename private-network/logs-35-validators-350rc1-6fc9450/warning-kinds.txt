@@ -1,0 +1,92 @@
+1837745 Validations:WRN Need validated ledger for preferred ledger analysis <hash>
+   2165 Validations:WRN Ledger N:<hash> missing recent ancestor hashes
+    366 LoadMonitor:WRN Job: WAL run: Nms wait: Nms
+    226 SQLiteDatabase:WRN checkoutDb took N ms
+    216 NetworkOPs:WRN Submitted transaction invalid: Empty SigningPubKey.
+    114 Validations:WRN getLedgerByHash took N ms
+     69 LoadMonitor:WRN Job: ChkTrust run: Nms wait: Nms
+     38 Application:WRN Server stopping: RPC
+     38 Application:WRN Manifest counts: max_untrusted_count N (default), max_trusted_count N (default)
+     38 Application:WRN *** xrpld.
+     38 Application:WRN *** standalone signing solution as soon as possible.
+     38 Application:WRN *** configuration file and remove the [enable_signing] stanza.
+     38 Application:WRN *** commands. These commands have security implications and have
+     38 Application:WRN *** been deprecated. They will be removed in a future release of
+     38 Application:WRN *** The server is configured to allow the 'sign' and 'sign_for'
+     38 Application:WRN *** If you do use them to sign transactions please migrate to a
+     38 Application:WRN *** If you do not use them to sign transactions please edit your
+     35 LedgerMaster:WRN Candidate for current ledger has close time N-Jan-N N:N:N.N UTC at network time N-Nov-N N:N:N.N UTC seq
+     35 LedgerConsensus:WRN Threading to non-existent account: rBrjRSqrbmNPzTYecoNLNxWaNPanSxsHm
+     35 LedgerConsensus:WRN ApplyStateTable::getForMod: key not found
+     30 LoadMonitor:WRN Job: checkPropose run: Nms wait: Nms
+     26 LedgerConsensus:WRN pausing consensuslog (working seq: N, validated seq: N, am validator: N, have validated: N, roundTim
+     22 LoadMonitor:WRN Job: RcvGetLedger run: Nms wait: Nms
+     21 TxQ:WRN Ledger N has N transactions. Ledgers are processing slowly. Expected transactions is currently N and multiplier 
+     21 LoadMonitor:WRN Job: endpoints run: Nms wait: Nms
+     14 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKseNZeXqNWHvybnWUiHNLhNustaZYoNdjtFcpogmgzvuZxwGUS, Id: N] onReadMessage:
+     14 LedgerConsensus:WRN View of consensus changed during establish mode=proposing, <hash> to <hash>, {"account_hash":"<hash>
+     14 LedgerConsensus:WRN Need consensus ledger <hash>
+     11 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLQRsdfMgaMWNEmwnNNBWuzNZiZfNrxeDFdutQjZmTQNZNyVCf, Id: N] onReadMessage: 
+     11 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJvnSBGcguYMQjUneyQNJAsYgSNNsfURLozqVqrxTihNKHZtGN, Id: N] onReadMessage: 
+     10 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMiKNzNSNeMWobkthQRxqEfsaNngWKjCErXibcBNSjNDXPNGgs, Id: N] onReadMessage: 
+      9 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLNBhNmaNtErpDqoJMbPdcSNpKWvoCDHjjFNLoNGgNPxLhcDz, Id: N] onReadMessage: s
+      9 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKNenqNKGzNJSJaNdqXNjxsDTqkBPUydoVUNNWQyFtPbXNWTvDL, Id: N] onReadMessage:
+      8 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLWYvcrmbiTcDVKQLgNoPLZQEKNcSqfhSNwNtNitXaNiazNfWN, Id: N] onReadMessage: 
+      8 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKNniXjaMACgNorbNzjNGSNuNSEDekMAVUVoAUeEkCbnNJSpEw, Id: N] onReadMessage: 
+      8 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJygJFWCWcGifNtGWurfjRzuNjXWJySKBNPKpbnqzzagaiZqTiy, Id: N] onReadMessage:
+      7 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKubGqJeVEdYAoNqLzaErnNXGRXLVNNzMNnNrNZWVkNwGNjbSJi, Id: N] onReadMessage:
+      7 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKNoJUwNatyhoqMjDQjpkMxdNMEhcKBvtPiNQnNwNqxKafLTFNr, Id: N] onReadMessage:
+      7 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJiwjLhaNgNAJCxAXAQxNuRaENjWekodMRSCCNkbNMKXGNpkmH, Id: N] onReadMessage: 
+      6 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMACXQNVWLrNxgNoSJNLLPQyzYANAmPEtVijNSNXNmerGNgNM, Id: N] onReadMessage: s
+      6 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLGLVuuRNPkniHiBNuwsGHapdNhCQiYbDiMZBNFxDNSKehgzCzy, Id: N] onReadMessage:
+      6 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKNdmNoegbNbExeZRNrNvhoPNwuTJTQHNpeNBwFNrNwvwGhwnN, Id: N] onReadMessage: 
+      6 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKMkWNixwNeqvXXCEMPdyNUZNvNJVqCpnZNCcmUVZJFNTtWNpbT, Id: N] onReadMessage:
+      6 LoadMonitor:WRN Job: NetHeart run: Nms wait: Nms
+      5 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMqNxGeNWwqkNsbNPxAcSNXmjvkAerUzjCzYJcGBpBZpZdNDHYV, Id: N] onReadMessage:
+      5 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMKNAHSNaztGDhCNQNkGZEGNCNLhNWNVMKjRdLGiEsgsfapKNHi, Id: N] onReadMessage:
+      5 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKgoghNFNUTREMxVjNnEmoNAiBNsNiVPrEUgEucNZJxFLYinfqB, Id: N] onReadMessage:
+      4 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLnGEtsHXRPctwBNmhAngGMHHkChNAowNyFYMhxnDigyWUNKN, Id: N] onReadMessage: s
+      4 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKEVwQDQTzfJyWUsqjedpCbZkBsNTgqeEzXTDZLHnNuodoqbpNj, Id: N] onReadMessage:
+      4 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKCUbZNAyxwQNMSewfNpKnhyHqXJSWbJANdHwTiNMSgVfgWZ, Id: N] onReadMessage: st
+      4 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJchNFdkARuhNGqqdNJNyNGKzjFNSccNMMBfxxCYaNRNdvDND, Id: N] onReadMessage: s
+      4 LedgerConsensus:WRN View of consensus changed during open mode=proposing, <hash> to <hash>, {"account_hash":"<hash>","cl
+      3 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNNMNSAmNwcSBcMzzFnjDqNkdWufrNCGZYWqaNxYvXpQJpNzWNr, Id: N] onReadMessage: 
+      3 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMEWXNUsNUjRAQNdEDQTJibuNugARFEfQcEYNqETVFvyNuNuc, Id: N] onReadMessage: s
+      3 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMACXQNVWLrNxgNoSJNLLPQyzYANAmPEtVijNSNXNmerGNgNM, Id: N] invokeProtocolMe
+      3 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLstxXpNNtRsRNELtCpKpVCEqNCTXyNJQeNxqZyNiCNQFweFNV, Id: N] onReadMessage: 
+      3 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLWYvcrmbiTcDVKQLgNoPLZQEKNcSqfhSNwNtNitXaNiazNfWN, Id: N] invokeProtocolM
+      3 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLQRsdfMgaMWNEmwnNNBWuzNZiZfNrxeDFdutQjZmTQNZNyVCf, Id: N] invokeProtocolM
+      3 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLNqpPkqLwDHhEDXSkNNfmWqwNWSNwxgZjnKkSZNgNoRHNQNcWo, Id: N] invokeProtocol
+      3 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKaNguNcmHTBNkLARNEoumgjbgNTNvFbrZLPJMANxzdRqCVNS, Id: N] invokeProtocolMe
+      3 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKWpKrJJJcCNnXfYsPSCUFTDANhxqySJDNAKQnVmoLwXAvptNgM, Id: N] onReadMessage:
+      3 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJmHdxNqNUMGCfUzhHqYhWkmBWVNnNGyXqMCmzcNUTNhUUAJRm, Id: N] onReadMessage: 
+      3 LoadMonitor:WRN Job: sweep run: Nms wait: Nms
+      3 LoadMonitor:WRN Job: AdvanceLedger run: Nms wait: Nms
+      3 LedgerConsensus:WRN View of consensus changed during open mode=observing, <hash> to <hash>, {"account_hash":"<hash>","cl
+      2 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMfFvkdnmfNojAGNiYkAyNhNzFNEQsGfjcXTNgJaqYUPSoUSCSR, Id: N] onReadMessage:
+      2 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMfFvkdnmfNojAGNiYkAyNhNzFNEQsGfjcXTNgJaqYUPSoUSCSR, Id: N] invokeProtocol
+      2 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLuNoKSDskJCNFNPJVEbEdNqNJeVdkNNrvaPnqnfxmNJgDiENoA, Id: N] onReadMessage:
+      2 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLXvprqFKMVaHfNFNYEoNtfkoNVoTNwNFoNcTNNhTNyEsNVnq, Id: N] onReadMessage: s
+      2 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLXvprqFKMVaHfNFNYEoNtfkoNVoTNwNFoNcTNNhTNyEsNVnq, Id: N] invokeProtocolMe
+      2 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLNqpPkqLwDHhEDXSkNNfmWqwNWSNwxgZjnKkSZNgNoRHNQNcWo, Id: N] onReadMessage:
+      2 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKubGqJeVEdYAoNqLzaErnNXGRXLVNNzMNnNrNZWVkNwGNjbSJi, Id: N] invokeProtocol
+      2 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKaNguNcmHTBNkLARNEoumgjbgNTNvFbrZLPJMANxzdRqCVNS, Id: N] onReadMessage: s
+      2 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKWpKrJJJcCNnXfYsPSCUFTDANhxqySJDNAKQnVmoLwXAvptNgM, Id: N] invokeProtocol
+      2 LoadMonitor:WRN Job: PubCons run: Nms wait: Nms
+      2 LoadMonitor:WRN Job: InboundLedger run: Nms wait: Nms
+      2 LoadMonitor:WRN Job: AcceptLedger run: Nms wait: Nms
+      1 Server:WRN RPC request processing duration = N microseconds. request = 
+      1 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMMdTVvBNWchNdapDHVGNhBCNxNhKSiuwBfTFHsbNVQiMhNXCBS, Id: N] onReadMessage:
+      1 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMMdTVvBNWchNdapDHVGNhBCNxNhKSiuwBfTFHsbNVQiMhNXCBS, Id: N] invokeProtocol
+      1 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLstxXpNNtRsRNELtCpKpVCEqNCTXyNJQeNxqZyNiCNQFweFNV, Id: N] invokeProtocolM
+      1 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLVzVMiPUSNRnVLNZNHjdNBqmBNdLrvfsNHNojLhdCgSZxCmNe, Id: N] onReadMessage: 
+      1 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLGLVuuRNPkniHiBNuwsGHapdNhCQiYbDiMZBNFxDNSKehgzCzy, Id: N] invokeProtocol
+      1 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKNoJUwNatyhoqMjDQjpkMxdNMEhcKBvtPiNQnNwNqxKafLTFNr, Id: N] invokeProtocol
+      1 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKNenqNKGzNJSJaNdqXNjxsDTqkBPUydoVUNNWQyFtPbXNWTvDL, Id: N] invokeProtocol
+      1 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKNBRYGGiXNtMYHcsRgGzEZaFRNMbkNJqnLaNzjNUEzNUHgnkR, Id: N] onReadMessage: 
+      1 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJtSZaYNgBNaufVNCzcNobkNxFkfHryXvtWkdoEVNsqqSNPNUNH, Id: N] onReadMessage:
+      1 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJchNFdkARuhNGqqdNJNyNGKzjFNSccNMMBfxxCYaNRNdvDND, Id: N] invokeProtocolMe
+      1 LoadMonitor:WRN Job: cmd:tx run: Nms wait: Nms
+      1 LoadMonitor:WRN Job: TxAcq run: Nms wait: Nms
+      1 LoadMonitor:WRN Job: RPC-Client run: Nms wait: Nms
+      1 LedgerConsensus:WRN View of consensus changed during establish mode=wrongLedger, <hash> to <hash>, {"account_hash":"<has

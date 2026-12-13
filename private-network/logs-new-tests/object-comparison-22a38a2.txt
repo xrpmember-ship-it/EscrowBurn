@@ -1,0 +1,10 @@
+Comparison of the compiled code of src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp at 8f28b0f (old) and 22a38a2 (new),
+made with build/wsl_compare_object.sh in the stock build tree on 2026-11-22.
+
+compiler and flags: /usr/bin/g++ -DBOOST_ASIO_DISABLE_HANDLER_TYPE_REQUIREMENTS -DBOOST_ASIO_USE_TS_EXECUTOR_AS_DEFAULT -DBOOST_BEAST_ALLOW_ ...
+old: 80e02cab6e6c3e02195bb1664731dfd3a7d5130eb26908758e450acfe29292cb  4562936 bytes  (567 source lines)
+new: 0930b1f9403f1b14426320dfef433ddce8cc18e0cdf27a0fe9f3de9161e498bf  4562928 bytes  (574 source lines)
+RESULT: the object files differ
+without their debug information the two object files are identical, byte for byte:
+  f77409b4161d2a0c45da72dffa3ed382660cb4732337280d25d776fae6fe74ff  219880 bytes
+the machine code is identical; only other sections differ

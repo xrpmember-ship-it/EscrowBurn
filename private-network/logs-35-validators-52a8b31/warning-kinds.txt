@@ -1,0 +1,63 @@
+   2101 UTC Validations:WRN Ledger N:NABBNBNFNBNBNDNFBFNFNBNFDNBENACNDN missing recent ancestor hashes
+    298 UTC SQLiteDatabase:WRN checkoutDb took N ms
+    210 UTC NetworkOPs:WRN Submitted transaction invalid: Empty SigningPubKey.
+    106 UTC Validations:WRN getLedgerByHash took N ms
+     38 UTC Application:WRN Server stopping: RPC
+     38 UTC Application:WRN Manifest counts: max_untrusted_count N (default), max_trusted_count N (default)
+     38 UTC Application:WRN *** xrpld.
+     38 UTC Application:WRN *** standalone signing solution as soon as possible.
+     38 UTC Application:WRN *** configuration file and remove the [enable_signing] stanza.
+     38 UTC Application:WRN *** commands. These commands have security implications and have
+     38 UTC Application:WRN *** been deprecated. They will be removed in a future release of
+     38 UTC Application:WRN *** The server is configured to allow the 'sign' and 'sign_for'
+     38 UTC Application:WRN *** If you do use them to sign transactions please migrate to a
+     38 UTC Application:WRN *** If you do not use them to sign transactions please edit your
+     35 UTC LedgerMaster:WRN Candidate for current ledger has close time N-Jan-N N:N:N.N UTC at network time
+     35 UTC LedgerConsensus:WRN Threading to non-existent account: rBrjRSqrbmNPzTYecoNLNxWaNPanSxsHm
+     35 UTC LedgerConsensus:WRN ApplyStateTable::getForMod: key not found
+     29 UTC LoadMonitor:WRN Job: WAL run: Nms wait: Nms
+     14 UTC LedgerConsensus:WRN View of consensus changed during establish mode=proposing, NABBNBNFNBNBNDNFB
+     14 UTC LedgerConsensus:WRN Need consensus ledger NFANDCNBEANBENENCNABNFNFENADNADNA
+     10 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMCENCNEDNwjbgfeLwNsSLvWxRoNrSvpMGaBnsWfrakwNLrNvm
+      9 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMzforqPdLNuNjANzNDyNvNYDEygiNthoYiGJKRNvfCNrbAVw,
+      9 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMQNZqpkNaNsVNJXhFpobuCDoZAAKeivNTvJGzoNjuqeFXNVsS
+      9 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLbTHNkaFNkVbzqGpTEkNhmUVNdnNzUMhfYNqFtvoohzSuNNTS
+      8 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNwkhMgNZnyNhpqKNwHoiiQGtGdpuNBusjLiVLPPCEqaRTwHj, 
+      8 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMPUQixXGFNizLmQqmcfUvfFBwUFjWfRheGuDLNbQouRNkDBa,
+      8 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLymNuNQzdpsAzTdBMNPpxEWaGnMopMDNwmcDhecqxDawLHNxN
+      8 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLNpryqWtNgWjFENFytMenBYHTvyyiRKYNyNwbCqfiqBxvYNQq
+      8 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLBtNCVjNycVvRKtiBrDNFAfcyjNBPLXBYVNWiNxkXYtANuNW,
+      8 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJCRiNuzaxoPmgNsrvqvrNZqdRidTbgMiFdVsVNJGNcTQxteoX
+      7 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNPZWbMDiNaNBmUUjUbmGGTbNWzUCJxGQrAsNRUWNwHzQPcFWN,
+      7 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNNAQtreBjmNRXiNNaYsVNDaLoWUiEiCaDffbThUwNNsZYpBNTA
+      7 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKRBbdTNoxGxRnNLqXAgwKWELjUuNVKGNoZLxZNTNihSBNuKNx
+      6 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNPGRBXFzsdbvHPffnvNfkSzLArkrNCEsUXYNKYNMkNHLhzqvXU
+      6 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMULbMLkwvsZPqpnneKwQaNJMLuANRJaDAvqtdMwygcLhNkBbs
+      6 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMMNAFqqaCoqrrLYMNZNUMUNDXPhNLqFXwoNNKwFDWkWCNKNa,
+      6 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLNpNwYdNqpRxNatRQVhgTmgKcJNUDNZsNDzPeXxFNrNgJkNY,
+      5 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMTNHdkcNJnsKaMNkChNmBERMofjwDNpCoUxFRewNBZtNcBcg,
+      5 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLXLzohZtuwVwRNKiMtaLNodJVZNoDqqLAVSEvNuQNCNYEBkMT
+      5 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLNMavTFNFUdNcfiSuHtKqVvNfZhFdKzUNWAwPYBkdVUfNYzNL
+      5 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKZuQJvsFUNzXpmNpwBZAXnKSUiuNgFhNVpsVchHPQCxWGNJAz
+      5 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKTTsmGAXHNnwLcTNwsAjAoGNEseboJvxFNMvvGvUVJpfQRvJc
+      5 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJFgVNLAMEyCtNUNcLNXcNaaNfNoNgYLNzUBZNSDNjNhsGDHNg
+      4 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJFiNzpSHgcGxeXnUetXRUgunnNCQwhjSNEGNWPNYZNNoeFcgF
+      3 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLorXShdoRAiGyPZmcNkLWNFaxZLNHNizzMNodAoGNgNNAFNG,
+      3 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLZjUXaCcsuNpNxWVVnqbuHaGNPxvHhWmXzSVbuvSyeNwyCNLs
+      3 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLWQbgLiFEVYiECNuTDgNcTNHNDvjVKdaqefdkhdqRjoNnNj, 
+      3 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLLidNmQKrWjYFNxzVPPmNLdFYbVwNbrfxYTQoZsBLhQQppoB,
+      3 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKRETudKHgTrparzKnNBhFLCjLSNwETsDLoDDRNPwrwLkjYNAy
+      3 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJyXnjtkAbZNyhizKNxNeFEkgwSAyNevHFaCMNmDMoSeLQQEN,
+      3 UTC LoadMonitor:WRN Job: sweep run: Nms wait: Nms
+      3 UTC LoadMonitor:WRN Job: ChkTrust run: Nms wait: Nms
+      2 UTC LoadMonitor:WRN Job: endpoints run: Nms wait: Nms
+      1 UTC TxQ:WRN Ledger N has N transactions. Ledgers are processing slowly. Expected transactions is cur
+      1 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMsFNfNKbytYHDVAuZoZRGBjAWvjLeHztNTNmrawCDtmFJdES,
+      1 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMSEmCwErtcpHMSsUNZBNuvLQfGNrusYfcoNgXowCykGLjioxT
+      1 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLNnSNxvqNLENDCBpmNdPooNwNyPwUMGTzNUfNvhmwfDxNvjMn
+      1 UTC Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKRmkrNdkPEkeqVeTJDSCxNgBNPeeoWKmppPUtpHNXgvNccyGe
+      1 UTC LoadMonitor:WRN Job: checkPropose run: Nms wait: Nms
+      1 UTC LedgerConsensus:WRN View of consensus changed during open mode=observing, FNFNANBNANANACBDNCFNBD
+      1 UTC LedgerConsensus:WRN View of consensus changed during open mode=observing, CCNANBNAFNANDNBNENCDND
+      1 UTC LedgerConsensus:WRN View of consensus changed during open mode=observing, ANCNFNBNCNFNBNDNFNCNEN
+      1 UTC LedgerConsensus:WRN Need consensus ledger NANECCNENBNFNENENFAANENAENENBFNCNFNANDN

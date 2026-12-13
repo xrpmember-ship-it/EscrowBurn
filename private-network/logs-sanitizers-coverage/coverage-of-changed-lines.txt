@@ -1,0 +1,66 @@
+src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp: executable lines 225, executed 202 (89.8%); lines added by the amendment: 116, of which executable 44, executed 33
+   NOT EXECUTED 277: auto const fb = ctx.tx[~sfFulfillment];
+   NOT EXECUTED 279: if (!fb)
+   NOT EXECUTED 280: return tecINTERNAL;
+   NOT EXECUTED 282: if (checkCondition(*fb, *cb))
+   NOT EXECUTED 284: flags = kSfCfValid;
+   NOT EXECUTED 288: flags = kSfCfInvalid;
+   NOT EXECUTED 291: ctx.registry.get().getHashRouter().setFlags(id, flags);
+   NOT EXECUTED 335: JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from owner.";
+   NOT EXECUTED 336: return tefBAD_LEDGER;
+   NOT EXECUTED 348: JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from recipient.";
+   NOT EXECUTED 349: return tefBAD_LEDGER;
+   branches on those lines (exception edges left out): 96, never taken 21
+   branch never taken at 274 (#2): if (cb && !any(flags & (kSfCfInvalid | kSfCfValid)))
+   branch never taken at 274 (#4): if (cb && !any(flags & (kSfCfInvalid | kSfCfValid)))
+   branch never taken at 277 (#0): auto const fb = ctx.tx[~sfFulfillment];
+   branch never taken at 277 (#1): auto const fb = ctx.tx[~sfFulfillment];
+   branch never taken at 279 (#0): if (!fb)
+   branch never taken at 279 (#1): if (!fb)
+   branch never taken at 282 (#0): if (checkCondition(*fb, *cb))
+   branch never taken at 282 (#1): if (checkCondition(*fb, *cb))
+   branch never taken at 282 (#2): if (checkCondition(*fb, *cb))
+   branch never taken at 291 (#0): ctx.registry.get().getHashRouter().setFlags(id, flags);
+   branch never taken at 291 (#1): ctx.registry.get().getHashRouter().setFlags(id, flags);
+   branch never taken at 331 (#2): if (!ctx.view().dirRemove(
+   branch never taken at 335 (#0): JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from owner.";
+   branch never taken at 335 (#1): JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from owner.";
+   branch never taken at 335 (#2): JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from owner.";
+   branch never taken at 335 (#3): JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from owner.";
+   branch never taken at 344 (#2): if (!ctx.view().dirRemove(
+   branch never taken at 348 (#0): JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from recipient.";
+   branch never taken at 348 (#1): JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from recipient.";
+   branch never taken at 348 (#2): JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from recipient.";
+   branch never taken at 348 (#3): JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from recipient.";
+src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp: executable lines 80, executed 51 (63.8%); lines added by the amendment: 6, of which executable 2, executed 2
+   branches on those lines (exception edges left out): 10, never taken 0
+src/libxrpl/tx/invariants/InvariantCheck.cpp: executable lines 697, executed 656 (94.1%); lines added by the amendment: 39, of which executable 17, executed 17
+   branches on those lines (exception edges left out): 49, never taken 3
+   branch never taken at 246 (#2): JLOG(j.fatal()) << "Invariant failed: burn-target escrow holding " << burnedEscrowDrops_
+   branch never taken at 257 (#2): JLOG(j.fatal()) << "Invariant failed: XRP net change of " << drops_
+   branch never taken at 263 (#2): JLOG(j.fatal()) << "Invariant failed: XRP net change of " << drops_
+src/libxrpl/protocol/BurnedEscrowAccounts.cpp: executable lines 19, executed 15 (78.9%); lines added by the amendment: 83, of which executable 19, executed 15
+   NOT EXECUTED 52: logicError(std::string{"EscrowBurn: invalid account "} + address);
+   NOT EXECUTED 55: logicError(std::string{"EscrowBurn: duplicate account "} + address);
+   NOT EXECUTED 71: burnTargetEscrowOwnerCount()
+   NOT EXECUTED 73: return burnTargetEscrowOwners().size();
+   branches on those lines (exception edges left out): 44, never taken 19
+   branch never taken at 51 (#0): if (!id)
+   branch never taken at 52 (#0): logicError(std::string{"EscrowBurn: invalid account "} + address);
+   branch never taken at 52 (#1): logicError(std::string{"EscrowBurn: invalid account "} + address);
+   branch never taken at 54 (#1): if (!owners.insert(*id).second)
+   branch never taken at 54 (#3): if (!owners.insert(*id).second)
+   branch never taken at 55 (#0): logicError(std::string{"EscrowBurn: duplicate account "} + address);
+   branch never taken at 55 (#1): logicError(std::string{"EscrowBurn: duplicate account "} + address);
+   branch never taken at 58 (#3): }();
+   branch never taken at 58 (#5): }();
+   branch never taken at 58 (#6): }();
+   branch never taken at 79 (#2): return escrow.getType() == ltESCROW && isXRP(escrow[sfAmount]) &&
+   branch never taken at 79 (#7): return escrow.getType() == ltESCROW && isXRP(escrow[sfAmount]) &&
+   branch never taken at 79 (#8): return escrow.getType() == ltESCROW && isXRP(escrow[sfAmount]) &&
+   branch never taken at 79 (#10): return escrow.getType() == ltESCROW && isXRP(escrow[sfAmount]) &&
+   branch never taken at 79 (#11): return escrow.getType() == ltESCROW && isXRP(escrow[sfAmount]) &&
+   branch never taken at 79 (#12): return escrow.getType() == ltESCROW && isXRP(escrow[sfAmount]) &&
+   branch never taken at 79 (#13): return escrow.getType() == ltESCROW && isXRP(escrow[sfAmount]) &&
+   branch never taken at 80 (#6): isBurnTargetEscrowOwner(escrow[sfAccount]);
+   branch never taken at 80 (#7): isBurnTargetEscrowOwner(escrow[sfAccount]);

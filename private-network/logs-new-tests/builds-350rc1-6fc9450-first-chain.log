@@ -1,0 +1,58 @@
+##### base: upstream 3.5.0-rc1 without the amendment, started 2026-11-25_11:00:19 UTC
+extracted into rippled-base: 2238 files, 4 with CR line ends, EscrowBurn mentioned in 0 files
+xrpl-rpc-spec/0.1.25: Downloaded package revision bbebd455b9317e92578bd44ee65c7d95
+secp256k1/0.7.1: Package 'e0c55c733e59d59f5e83c252ff804a45c7033246' built
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+Install finished successfully
+conan install exit code: 0
+-- Using explicitly provided '3.5.0-rc1' as xrpld version
+-- Build version: 3.5.0-rc1
+CMAKE_BUILD_TYPE:STRING=Release
+assert:STRING=OFF
+tests:STRING=ON
+xrpld:STRING=ON
+attempt 1 with 2 jobs, C: free 7557 MB, 2026-11-25_11:00:53 UTC
+build exit code: 0 at 2026-11-25_13:07:46 UTC
+[1024/1025] Linking CXX executable xrpld
+base with unit tests: xrpld version 3.5.0-rc1 | sha256 13e649724a3eba44dbbfdd27114d07ec54f095852c6dce14458a9991cf717eb6 | 1873202584 bytes
+8.8G
+C:\             238G  232G  5.7G  98% /mnt/c
+stripped copy xrpld-350rc1: sha256 d56d3ecacf559f0bbbf62bc32a1b3c39574ff55abb49a1d0a074bec3c19d15cf, knows EscrowBurn: 0
+all Beast suites: exit 0, 382 s, log all.log
+   31.2s xrpl.tx.LoanLifecycle
+381.2s, 264 suites, 5421 cases, 1341064 tests total, 0 failures
+all xrpl_tests cases: exit 0, 28 s
+[==========] Running 1281 tests from 260 test suites.
+[==========] 1281 tests from 260 test suites ran. (27818 ms total)
+[  PASSED  ] 1280 tests.
+escrow and invariant suites:
+0> xrpl.app.EscrowSmart had 0 failures.
+2> xrpl.app.Escrow had 0 failures.
+2> xrpl.app.InvariantsAMM had 0 failures.
+2> xrpl.app.InvariantsEscrowNFT had 0 failures.
+1> xrpl.app.InvariantsMisc had 0 failures.
+2> xrpl.app.InvariantsMPT had 0 failures.
+1> xrpl.app.InvariantsPermissioned had 0 failures.
+3> xrpl.app.InvariantsTransactionProposal had 0 failures.
+1> xrpl.app.InvariantsTrustLine had 0 failures.
+2> xrpl.app.InvariantsPseudoAccount had 0 failures.
+3> xrpl.app.InvariantsVault had 0 failures.
+0> xrpl.app.EscrowToken had 0 failures.
+unit tests finished at 2026-11-25_13:16:42 UTC: Beast 0, gtest 0
+##### stock: 3.5.0-rc1+escrowburn.4e0ece1, started 2026-11-25_13:16:42 UTC
+extracted into src-escrowburn-350rc1: 2242 files, 4 with CR line ends, EscrowBurn mentioned in 9 files
+  copied API-CHANGELOG.md
+  copied include/xrpl/tx/invariants/InvariantCheck.h
+  copied include/xrpl/protocol/BurnedEscrowAccounts.h
+  copied include/xrpl/protocol/detail/features.macro
+  copied src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp
+  copied src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp
+  copied src/libxrpl/tx/invariants/InvariantCheck.cpp
+  copied src/libxrpl/protocol/BurnedEscrowAccounts.cpp
+  copied src/tests/libxrpl/protocol/BurnedEscrowAccounts.cpp
+  copied src/test/jtx/impl/escrow.cpp
+  copied src/test/jtx/escrow.h
+  copied src/test/app/EscrowBurn_test.cpp
+files copied: 12
+differences left between the branch tip and the build tree: 1
+##### stage all ended with 1 at 2026-11-25_13:16:52 UTC

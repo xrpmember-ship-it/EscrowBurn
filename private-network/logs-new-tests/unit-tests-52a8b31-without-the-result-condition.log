@@ -1,0 +1,72 @@
+xrpl.app.EscrowBurn
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A Batch that fails takes its burn back
+xrpl.app.EscrowBurn A Batch with an expired credential on a burn
+xrpl.app.EscrowBurn An escrow made by EscrowCreate is burned and the supply adds up
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn A listed owner's MPT escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn An expired credential stops a burn
+xrpl.app.EscrowBurn A burn sent with a ticket, and one sent by a delegate
+xrpl.app.EscrowBurn A burn does not run a release function
+xrpl.app.EscrowBurn A burn releases the reserve of a sponsored escrow
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A Batch that fails takes its burn back
+xrpl.app.EscrowBurn A Batch with an expired credential on a burn
+xrpl.app.EscrowBurn An escrow made by EscrowCreate is burned and the supply adds up
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn A listed owner's MPT escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn An expired credential stops a burn
+xrpl.app.EscrowBurn A burn sent with a ticket, and one sent by a delegate
+xrpl.app.EscrowBurn A burn releases the reserve of a sponsored escrow
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A Batch that fails takes its burn back
+xrpl.app.EscrowBurn A Batch with an expired credential on a burn
+xrpl.app.EscrowBurn An escrow made by EscrowCreate is burned and the supply adds up
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn A listed owner's MPT escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn An expired credential stops a burn
+xrpl.app.EscrowBurn A burn sent with a ticket, and one sent by a delegate
+xrpl.app.EscrowBurn A burn does not run a release function
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Without the amendment a listed owner's escrow is ordinary
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn XRPNotCreated allows the burn and nothing else
+#126 failed: expected: tecINVARIANT_FAILED got: tecNO_PERMISSION: EscrowBurn_test.cpp(1695)
+#127 failed: burn-target escrow holding 1000000000 drops was removed by a transaction other than a successful EscrowFinish: EscrowBurn_test.cpp(1695)
+#128 failed: expected: tefINVARIANT_FAILED got: tecNO_PERMISSION: EscrowBurn_test.cpp(1695)
+#129 failed: burn-target escrow holding 1000000000 drops was removed by a transaction other than a successful EscrowFinish: EscrowBurn_test.cpp(1695)
+#153 failed: burn-target escrow holding 1000000000 drops was removed by a transaction other than a successful EscrowFinish: EscrowBurn_test.cpp(1695)
+#156 failed: burn-target escrow holding 1000000000 drops was removed by a transaction other than a successful EscrowFinish: EscrowBurn_test.cpp(1695)
+failed: xrpl.app.EscrowBurn had 6 failures.
+Longest suite times:
+    9.4s xrpl.app.EscrowBurn
+9.4s, 1 suite, 62 cases, 2381 tests total, 6 failures

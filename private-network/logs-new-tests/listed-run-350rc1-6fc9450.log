@@ -1,0 +1,112 @@
+entries 165, escrows 118, escrowed 31,100,075,000 XRP, genesis 67,895,920,848 XRP
+5 validators started
+validated 202 {'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'vetoed': True, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+xrpld version 3.5.0-rc1+escrowburn.6fc9450
+Git commit hash: 
+Git build branch: 
+rules: 98 amendments enabled, as on main-network ledger 108440052
+validators 5: proposing 5
+validated ledger 202 to 202; 5 are on 202 with 1 hash(es); quorum 4; peers per validator 4 to 4
+processes: 5
+memory (rss, counts shared pages): 444 MB in total, 89 MB largest; cpu since start: 5% of one core in total; threads: 120
+machine: 753 MB used, 7094 MB available of 7847 MB
+network files: 2.4M; drive C: free 5570M
+load average: 0.73, 2.41, 2.39
+=== 16:20:36 4 of 5 vote yes: exactly 80%, which is not enough
+voting yes: 4 [1, 2, 3, 4]
+voting no: 1 [5]
+{'event': 'validators 1 to 4 vote yes', 'ledger': 202, 'yes_votes': 4, 'validators_asked': 5, 'close_time': 848938831, 'feature': {'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+PASS pre-listed-locked  Listed wallet's locked escrow cannot be finished or cancelled yet
+PASS pre-listed-unlocked  Listed wallet's unlocked escrow is delivered normally
+PASS pre-listed-expired  Listed wallet's expired escrow can be cancelled back to its owner
+PASS pre-listed-condition  Listed wallet's conditional escrow is delivered with the fulfilment
+PASS pre-listed-pays-bob  Listed wallet's unlocked escrow to another account is delivered
+PASS pre-ordinary-finish  Ordinary escrow: locked until its time, then delivered
+PASS pre-ordinary-cancel  Ordinary escrow: returned to its owner on cancel
+PASS pre-ordinary-condition  Ordinary conditional escrow: delivered with the fulfilment
+PASS pre-pays-listed  Ordinary escrow that pays a listed wallet: delivered, not burned
+pre: 9 of 9 cases passed
+PASS lpre-payments  A listed wallet receives and sends ordinary payments
+PASS lpre-own-escrow  A listed wallet's own new escrow is delivered at its time
+PASS lpre-own-cancel  A listed wallet cancels its own expired escrow and is refunded
+PASS lpre-carry-over  A listed wallet creates escrows that will outlive activation
+listed-pre: 4 of 4 cases passed
+validated 295 {'count': 4, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 4, 'validations': 5, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+{'event': 'vote count at ledger 257', 'ledger': 295, 'yes_votes': 4, 'validators_asked': 5, 'close_time': 848939112, 'feature': {'count': 4, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 4, 'validations': 5, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+PASS voting-4-of-5  4 of 5 validators voting yes (exactly 80%) is not a majority
+=== 16:25:15 the fifth validator votes yes
+voting yes: 5 [1, 2, 3, 4, 5]
+voting no: 0 []
+{'event': 'validator 5 votes yes', 'ledger': 295, 'yes_votes': 5, 'validators_asked': 5, 'close_time': 848939112, 'feature': {'count': 4, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 4, 'validations': 5, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+validated 515 {'count': 5, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 4, 'validations': 5, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+{'event': 'vote count at ledger 513', 'ledger': 515, 'yes_votes': 5, 'validators_asked': 5, 'close_time': 848939772, 'feature': {'count': 5, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 4, 'validations': 5, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+PASS voting-5-of-5  5 of 5 validators voting yes is a majority
+PASS pending-majority-not-enabled  A majority alone changes nothing
+PASS pending-listed-locked  Listed wallet's locked escrow cannot be finished or cancelled yet
+pending: 2 of 2 cases passed
+=== 16:36:27 waiting for activation, trying to finish one locked escrow ledger after ledger
+enabled at or before ledger 1025 {'enabled': True, 'name': 'EscrowBurn', 'supported': True, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+{'event': 'amendment enabled', 'ledger': 1025, 'yes_votes': 0, 'validators_asked': 5, 'close_time': 848941303, 'feature': {'enabled': True, 'name': 'EscrowBurn', 'supported': True, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+race: tesSUCCESS in ledger 1026 after 347 attempts
+PASS race-first-moment  A finish attempted ledger after ledger succeeds only after activation
+=== 17:01:49 every scenario after activation
+PASS post-enabled  The amendment is enabled on the network
+PASS post-simulate  A dry run reports the burn without changing the ledger
+PASS post-locked_both  Locked escrow is burned when finished by a third party
+PASS post-expired_post  Escrow past its cancel time: cancel is refused, finish burns it
+PASS post-condition_post  Conditional escrow: still needs its fulfilment, then burns
+PASS post-to_bob_post  Escrow paying another account that requires deposit authorization: burned
+PASS post-to_nobody_post  Escrow paying an account that does not exist: burned
+PASS post-cancellable_later_post  Escrow with a future cancel time: cancel is refused, finish burns it
+PASS post-one_drop_post  Smallest possible escrow (one drop) is burned
+PASS post-unlocked_post  Escrow that had already unlocked before the amendment is burned too
+PASS post-double_finish_post  An escrow can only be burned once
+PASS post-real-first  A copy of a real main-network escrow is burned
+PASS post-ordinary-finish  Ordinary escrow: locked until its time, then delivered
+PASS post-ordinary-cancel  Ordinary escrow: returned to its owner on cancel
+PASS post-ordinary-condition  Ordinary conditional escrow: delivered with the fulfilment
+PASS post-pays-listed  Ordinary escrow that pays a listed wallet: delivered, not burned
+post: 16 of 16 cases passed
+PASS lpost-carried-over  Escrows a listed wallet created before activation are burned
+PASS lpost-create-then-burn  An escrow a listed wallet creates after activation can be burned at once
+PASS lpost-to-other-after-time  A new escrow to another account is burned even after its time, when its destination finishes it
+PASS lpost-owner-finishes  The owner finishing its own escrow burns it too
+PASS lpost-owner-cancels  The owner cannot cancel its new escrow, expired or not
+PASS lpost-conditional  A new conditional escrow needs its fulfilment, then burns
+PASS lpost-real-wallet-new  A wallet holding real escrows creates a new one: burnable at once
+PASS lpost-ordinary  A listed wallet's other transactions work as before
+listed-post: 8 of 8 cases passed
+PASS tokens-setup  carol issues a token to a listed wallet
+PASS tokens-iou-delivered  A listed wallet's token escrow keeps its time lock and is delivered, not burned
+PASS tokens-iou-cancelled  A listed wallet's expired token escrow can be cancelled
+PASS tokens-mpt-delivered  A listed wallet's MPT escrow keeps its time lock and is delivered, not burned
+tokens: 4 of 4 cases passed
+PASS batch-two-burns  Two burns in one all-or-nothing Batch
+PASS batch-burn-and-payment  A burn and an ordinary payment in one Batch
+PASS batch-all-or-nothing-fails  An all-or-nothing Batch with one failing part burns nothing
+PASS batch-independent  An independent Batch burns what it can
+batch: 4 of 4 cases passed
+PASS gaps-signer-list  A listed wallet controlled by a 4-of-8 signer list, as on the main network
+PASS gaps-batch-modes  The two other Batch modes: only one, and until failure
+PASS gaps-credentials  Credentials on a burn are checked as on any finish
+PASS gaps-token-transfer-fee  Token with a transfer fee: a listed wallet's escrow behaves like anyone's
+PASS gaps-token-frozen  Token line frozen by the issuer: a listed wallet's escrow behaves like anyone's
+PASS gaps-token-authorized  Token that needs the issuer's authorization: a listed wallet's escrow behaves like anyone's
+gaps: 6 of 6 cases passed
+PASS burnall-all-real  Every remaining copy of a real escrow is burned
+PASS burnall-audit  Whole-ledger audit after the burns
+burnall: 2 of 2 cases passed
+{'event': 'end', 'ledger': 1310, 'yes_votes': 0, 'validators_asked': 5, 'close_time': 848942163, 'feature': {'enabled': True, 'name': 'EscrowBurn', 'supported': True, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+voting yes: 5 [1, 2, 3, 4, 5]
+voting no: 0 []
+id 9D9C14A970E67552.. supported=True enabled=True count=None validations=None threshold=None
+validators 5: proposing 5
+validated ledger 1310 to 1310; 5 are on 1310 with 1 hash(es); quorum 4; peers per validator 4 to 4
+processes: 5
+memory (rss, counts shared pages): 630 MB in total, 127 MB largest; cpu since start: 9% of one core in total; threads: 120
+machine: 952 MB used, 6895 MB available of 7847 MB
+network files: 122M; drive C: free 5564M
+load average: 0.04, 0.11, 0.30
+all 5 logs together: 0 invariant failures, 0 fatal, 0 errors
+cases passed: 58 of 58
+stopped

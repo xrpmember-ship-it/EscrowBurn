@@ -1,0 +1,127 @@
+creator rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq: 74 transactions, 2017-11-30 to 2023-05-01
+  first transaction: Payment from rBg2FuZT91C52Nny68houguJ4vt5x1o91m, 4,000 XRP
+  by type: {"Payment (received)":4,"Payment (sent)":48,"EscrowCancel (sent)":21,"EscrowFinish (sent)":1}
+  accounts it paid: 40; accounts it created: 40
+  created and declared by Ripple: 20 of 20
+  created, the two undeclared: 2 of 2
+  created, not in either group: ["r4MoybfgCHDoUByYyMejimaX6a8CEtWtav","r93oSNBKuFjuKt8GxhF8VYaGzzwsNDPaX5","rDbWJ9C7uExThZYAwV8m6LsZ5YSX3sa6US","rLAdBWnD6qufUTByWJXyBtC4hR3GSXaEbn","rfakn148pevQPbpn38Hnn1mk7WxfdHdfAf","rhyp1uMC9Xyj3Px8amUH3xVv6tbjYJkojs","rDahLhHJaowRYn4hRkS9S2YpAeiTR8mjBF","rEi8BzmV1mMZ9pN1nUd111mmX3zuZuvw8W","rGtASNaiZMC2Xvjg2bR6b816TUz1gHgbZk","rNuF65SoNFRgi7KomddPeSpLhdB2Y7RnsN","rkPA5RwLVPnJgpcsrzYvHwx1HVfDb6zD3","r9oLueGJ78wpDtx5R5Xtfx5P2fjFppcCuS","rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf","re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ","rHH2gS6XikKoEt9i1xAxEBvXLHKFr7oLn8","rMY6Wm2RWQLN4d3Jjz15MKP74GJWVQE2pb","rP5xpZ5KzPih69fLhG3NYvZEDfLmSEViUk","rGo1CzUcLiVBEQSqcf32pz5nEm38jTbhtk"]
+  paid but not created by it: []
+  declared but NOT created by it: []
+#01 r9NpyVfLfUG8hatuCCHKzosyDtKnBdsEN3: 544 tx, 2017-12-01 to 2026-10-01 {"Payment":460,"SignerListSet":3,"EscrowCreate":25,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":24,"TrustSet":22,"OfferCreate":2,"OfferCancel":1,"CheckCreate":3,"CheckCancel":2}
+#02 r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp: 133 tx, 2017-12-01 to 2026-11-01 {"Payment":89,"SignerListSet":3,"EscrowCreate":26,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":13}
+#03 rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn: 906 tx, 2017-12-01 to 2026-11-01 {"Payment":859,"SignerListSet":3,"EscrowCreate":26,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":13,"CheckCreate":1,"CheckCancel":1,"AccountDelete":1}
+#04 rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK: 699 tx, 2017-12-01 to 2026-04-30 {"Payment":656,"SignerListSet":3,"EscrowCreate":28,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":10}
+#05 rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op: 395 tx, 2017-12-01 to 2026-08-22 {"Payment":349,"SignerListSet":3,"EscrowCreate":27,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":10,"CheckCreate":2,"CheckCancel":2}
+#06 rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5: 160 tx, 2017-12-01 to 2026-08-25 {"Payment":80,"SignerListSet":3,"EscrowCreate":36,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":19,"TrustSet":9,"OfferCreate":2,"OfferCancel":2,"CheckCreate":3,"CheckCancel":2}
+#07 rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o: 133 tx, 2017-12-01 to 2026-08-25 {"Payment":66,"SignerListSet":3,"EscrowCreate":37,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":20,"CheckCreate":2,"CheckCancel":2}
+#08 rNASJdZjY9dToHnNURi3HAUku3duPwbtD1: 118 tx, 2017-12-01 to 2026-11-01 {"Payment":63,"SignerListSet":3,"EscrowCreate":27,"EscrowCancel":2,"AccountSet":1,"EscrowFinish":20,"CheckCreate":1,"CheckCancel":1}
+#09 rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T: 102 tx, 2017-12-01 to 2026-11-01 {"Payment":49,"SignerListSet":3,"EscrowCreate":26,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":20,"CheckCreate":1,"CheckCancel":1}
+#10 rfWPPQBYqYmoFMdVnjzXCagJbz5uajSBXL: 82 tx, 2017-12-01 to 2026-08-25 {"Payment":34,"SignerListSet":3,"EscrowCreate":22,"EscrowCancel":2,"AccountSet":1,"EscrowFinish":20}
+#11 rh2EsAe2xVE71ZBjx7oEL2zpD4zmSs3sY9: 69 tx, 2017-12-01 to 2026-02-23 {"Payment":23,"SignerListSet":3,"EscrowCreate":21,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":20}
+#12 rhEwsCWDCVxDiKxGJAKM6VuXC8EFtJP5gQ: 82 tx, 2017-12-01 to 2026-08-25 {"Payment":46,"SignerListSet":3,"EscrowCreate":16,"EscrowCancel":2,"AccountSet":1,"EscrowFinish":14}
+#13 rncKvRcdDq9hVJpdLdTcKoxsS3NSkXsvfM: 75 tx, 2017-12-01 to 2026-02-23 {"Payment":36,"SignerListSet":3,"EscrowCreate":17,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":16}
+#14 rp6aTJmW3nq1aKt3Jmuz4DPRxksT5PBjpH: 91 tx, 2017-12-01 to 2026-08-25 {"Payment":53,"SignerListSet":3,"EscrowCreate":17,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":16}
+#15 rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG: 675 tx, 2017-12-01 to 2026-02-23 {"Payment":632,"SignerListSet":3,"EscrowCreate":19,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":18}
+#16 rw2hzLZgiQ9q62KCuaTWuFHWfiX7JWg3wY: 2304 tx, 2017-12-01 to 2026-08-25 {"Payment":2267,"SignerListSet":3,"EscrowCreate":16,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":15,"CheckCreate":1}
+#17 rDqGA2GfveHypDguQ1KXrJzYymFZmKxEsF: 377 tx, 2017-12-01 to 2026-02-23 {"Payment":343,"SignerListSet":3,"EscrowCreate":15,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":14}
+#18 rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh: 122 tx, 2017-12-01 to 2026-08-25 {"Payment":82,"SignerListSet":3,"EscrowCreate":18,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":17}
+#19 rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr: 96 tx, 2017-12-01 to 2026-03-26 {"Payment":64,"SignerListSet":3,"EscrowCreate":14,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":13}
+#20 rMhkqz3DeU7GUUJKGZofusbrTwZe6bDyb1: 445 tx, 2017-12-01 to 2026-10-01 {"Payment":402,"SignerListSet":3,"EscrowCreate":17,"EscrowCancel":1,"AccountSet":1,"EscrowFinish":16,"CheckCreate":3,"CheckCancel":2}
+undeclared rMQ98K56yXJbDGv49ZSmW51sLn94Xe1mu1: 127 tx, 2017-12-01 to 2026-08-26 {"Payment":103,"SignerListSet":3,"AccountSet":1,"TrustSet":6,"AccountDelete":2,"EscrowCreate":2,"EscrowCancel":2,"CheckCreate":4,"CheckCancel":4}
+undeclared rKveEyR1SrkWbJX214xcfH43ZsoGMb3PEv: 748 tx, 2017-12-01 to 2026-11-16 {"Payment":727,"SignerListSet":3,"AccountSet":2,"EscrowCreate":2,"EscrowCancel":2,"CheckCreate":6,"CheckCancel":6}
+OTHER r4MoybfgCHDoUByYyMejimaX6a8CEtWtav: 28 tx, 2017-12-01 to 2026-08-29 {"Payment":24,"SignerListSet":3,"AccountSet":1}
+OTHER r93oSNBKuFjuKt8GxhF8VYaGzzwsNDPaX5: 45 tx, 2017-12-01 to 2026-08-25 {"Payment":41,"SignerListSet":3,"AccountSet":1}
+OTHER rDbWJ9C7uExThZYAwV8m6LsZ5YSX3sa6US: 59 tx, 2017-12-01 to 2026-06-17 {"Payment":50,"SignerListSet":3,"AccountSet":2,"TrustSet":4}
+OTHER rLAdBWnD6qufUTByWJXyBtC4hR3GSXaEbn: 60 tx, 2017-12-01 to 2026-06-17 {"Payment":53,"SignerListSet":3,"AccountSet":2,"DepositPreauth":2}
+OTHER rfakn148pevQPbpn38Hnn1mk7WxfdHdfAf: 10 tx, 2017-12-01 to 2026-06-26 {"Payment":5,"SignerListSet":4,"AccountSet":1}
+OTHER rhyp1uMC9Xyj3Px8amUH3xVv6tbjYJkojs: 41 tx, 2017-12-01 to 2026-08-29 {"Payment":37,"SignerListSet":3,"AccountSet":1}
+OTHER rDahLhHJaowRYn4hRkS9S2YpAeiTR8mjBF: 22 tx, 2017-12-01 to 2026-08-25 {"Payment":17,"SignerListSet":4,"AccountSet":1}
+OTHER rEi8BzmV1mMZ9pN1nUd111mmX3zuZuvw8W: 28 tx, 2017-12-01 to 2026-06-17 {"Payment":24,"SignerListSet":3,"AccountSet":1}
+OTHER rGtASNaiZMC2Xvjg2bR6b816TUz1gHgbZk: 54 tx, 2017-12-01 to 2026-08-25 {"Payment":49,"SignerListSet":4,"AccountSet":1}
+OTHER rNuF65SoNFRgi7KomddPeSpLhdB2Y7RnsN: 34 tx, 2017-12-01 to 2026-06-17 {"Payment":29,"SignerListSet":3,"AccountSet":2}
+OTHER rkPA5RwLVPnJgpcsrzYvHwx1HVfDb6zD3: 165 tx, 2017-12-01 to 2023-06-12 {"Payment":149,"SetRegularKey":14,"AccountSet":1}
+OTHER r9oLueGJ78wpDtx5R5Xtfx5P2fjFppcCuS: 1 tx, 2017-12-01 to 2017-12-01 {"Payment":1}
+OTHER rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf: 2 tx, 2017-12-01 to 2025-03-13 {"Payment":2}
+OTHER re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ: 2 tx, 2017-12-01 to 2021-07-22 {"Payment":2}
+OTHER rHH2gS6XikKoEt9i1xAxEBvXLHKFr7oLn8: 3 tx, 2017-12-01 to 2018-10-30 {"Payment":1,"SetRegularKey":1,"AccountSet":1}
+OTHER rMY6Wm2RWQLN4d3Jjz15MKP74GJWVQE2pb: 4 tx, 2017-12-01 to 2022-10-27 {"Payment":1,"SetRegularKey":2}
+OTHER rP5xpZ5KzPih69fLhG3NYvZEDfLmSEViUk: 3 tx, 2017-12-01 to 2020-07-02 {"Payment":1,"SetRegularKey":2}
+OTHER rGo1CzUcLiVBEQSqcf32pz5nEm38jTbhtk: 5 tx, 2017-12-05 to 2017-12-05 {"Payment":2,"SignerListSet":1,"AccountSet":1}
+
+escrows ever created by the family: 447, 192,600,000,060 XRP
+  finished: 328, 161,500,000,000 XRP
+  cancelled: 20, 60 XRP
+  open: 99, 31,100,000,000 XRP
+  open escrows by owner: {"r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp":12,"rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn":12,"rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK":17,"rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op":16,"rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5":16,"rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o":16,"rNASJdZjY9dToHnNURi3HAUku3duPwbtD1":5,"rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T":5}
+  created by an account outside the declared 20: 0
+  destination differs from owner: 0
+  destinations outside the family: []
+  with a cancel time: 104; with a condition: 0; token escrows: 0
+  created per year: 2017: 189 / 109,500,000,060; 2018: 29 / 9,500,000,000; 2019: 31 / 9,400,000,000; 2020: 31 / 10,300,000,000; 2021: 31 / 10,500,000,000; 2022: 27 / 9,000,000,000; 2023: 28 / 9,000,000,000; 2024: 29 / 9,330,000,000; 2025: 27 / 8,370,000,000; 2026: 25 / 7,700,000,000
+  who submitted the finishes and cancels: {"rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq":21,"rraajk5M8u8rUs1Bhwyz2TxGU39BR1AGK2":83,"r91bbvmiegZyaLHsGmVo2qAkcSJxVzn8mR":1,"r3Y6vCE8XqfZmYBRngy22uFYkmz3y9eCRA":1,"rBxQw8gvC5i7GZaeNw4HjKxxyqFS54Cav3":4,"rDxPXLcnWXtDwiL4zsLpTq1JJ6QHKuHxY6":5,"riPpLEAafgiwoQB3gyVDghMTYGvcnzx47":6,"rDLyeQQ6HGLmoK1nYxVo7EV1zUXMwSeksH":4,"rPw6JAdM9BGwH4y4LxJQBDybaGNhFLCspU":18,"rsuUjfWxrACCAwGQDsNeZUhpzXf1n1NK5Z":2,"rjbjnrGBNVidPcnj1QSuscXonRXxgSU5k":5,"r3141595tbHVBLsTYtiSWkmza2nBmFjeZz":4,"r4aXykUNCz6M6Cjmw9yYSqtSJQARqT8j8G":2,"r3d1JiBQrerk8a728T3r9mVJWvuiKDk6Js":1,"rMGkts5ES8tDfENaiPwW7CHddAP6aQZuEr":47,"rJisUpHzCFpzmkS2ESkbBDNqZJoACGW6ae":5,"rf1BiGeXwwQoi8Z2ueFYTEXSwuJYfV2Jpn":1,"rsg5iekgsdWw9D2TzYNuckUoWBJAUgLWSM":1,"rDH2ToBGzAipLXPa5NuLyQgnvswym1z3TU":108,"rngZ9RUfH6qfpY7M4sb4hgtsPddTtXtLeQ":2,"rPrmdaUxCNfbrCuAjKktPtjis1WwFkpa78":2,"r3vw3FnkXn2L7St45tzpySZsXVgG75seNk":4,"rfL4znSWfaFkYj8Jrh9184K8EYAN4574Yd":2,"rBjmYMGHeHbRF7soqienbk8eXU7LJvtLMu":19}
+  escrows created by outsiders that touch the family: 7 [["rHXgaJLpjDe4jsAiF8atNrRfS6eYrjPYPB","rNASJdZjY9dToHnNURi3HAUku3duPwbtD1","token","2026-08-25"],["rHXgaJLpjDe4jsAiF8atNrRfS6eYrjPYPB","rfWPPQBYqYmoFMdVnjzXCagJbz5uajSBXL","token","2026-08-25"],["rHXgaJLpjDe4jsAiF8atNrRfS6eYrjPYPB","rhEwsCWDCVxDiKxGJAKM6VuXC8EFtJP5gQ","token","2026-08-25"],["rHXgaJLpjDe4jsAiF8atNrRfS6eYrjPYPB","rMQ98K56yXJbDGv49ZSmW51sLn94Xe1mu1","token","2026-08-23"],["rHXgaJLpjDe4jsAiF8atNrRfS6eYrjPYPB","rMQ98K56yXJbDGv49ZSmW51sLn94Xe1mu1","token","2026-08-25"]]
+
+outside accounts with XRP payments to or from the family: 260; with 1,000,000 XRP or more: 61
+  rBg2FuZT91C52Nny68houguJ4vt5x1o91m received 25,374,044,769, sent 850,488,797; label Ripple; signers shared 2/8; escrows owned 0 (0 XRP); balance 100,745,081
+  rhT2zX6SqTycCnGfGLKBBjVnvWmuyGFb7A received 0, sent 11,149,758,458; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  radkxo6zoVUyYt2NfRFSnELWnxbHUuuyBp received 0, sent 9,999,999,722; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  r9ZWnxoJajbnyL1W73uYkQbztrwf3qRBTt received 0, sent 9,199,999,657; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  r9Y4AZ5odEaQEJ1ev7wLNbQThBCFnCMBoV received 0, sent 8,785,372,326; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  rLj2CTJC8xPzCRPD2ymPbq2t1BDLj79hd4 received 0, sent 7,349,999,739; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  rGUjeTeVRWsPUSLyEXx9RH9pQnRSu7LNo4 received 0, sent 7,349,999,739; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  r44MMw2oEbYFXSWxPukMyzoqUeBXRF6cNc received 0, sent 7,099,999,938; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  r9kkWNia8PmpR44L7mWZn33Hpff3CCzLjA received 0, sent 4,668,132,964; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  rEhKZcz5Ndjm9BzZmmKrtvhXPnSWByssDv received 4,568,135,480, sent 0; label undefined; signers shared 0/8; escrows owned 0 (0 XRP); balance 177
+  rHYTJDFrbCU1i2yCENTg9yjUrHHGaYTB4D received 0, sent 2,139,999,979; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  rNoHwJ9KtZYvYa5kf9T8j2oaiFUaw1t3f7 received 0, sent 1,949,999,979; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  r9ngmmtxEdeEq7vdvGK35sFpfeq8kZsP59 received 1,222,151,592, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 10
+  rpAFjo8jnzEbQ5cJ6b6efJiMKVV6Tj4xBJ received 909,358,098, sent 130,179,063; label undefined; signers shared undefined/8; escrows owned undefined (0 XRP); balance ?
+  raZt9CZHwHiAPZPWGLZ4bQJG91Jmdbjccm received 0, sent 1,038,862,692; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  rpuJyWaGf6fvWRYEPzV3beGNySfkLTSjNy received 0, sent 999,999,959; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 21
+  rKVUaCmRGMmnzTszKwtamV6P5HhyH5ACRF received 0, sent 850,335,027; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 21
+  rPfSrrKY97EihgZeAwqgR7g1tYzDDJoAys received 736,050,134, sent 52,959,022; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 2,070,539
+  rUEchj8k8jvVXKGhfVYvrs5ntVEtc5F2hK received 785,669,390, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 0
+  rB5pBkPVyk3m9i6TUDHm76hEyFgexcZWuU received 0, sent 749,999,979; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 22
+  rDsbeomae4FXwgQTJp9Rs64Qg9vDiTCdBv received 749,056,285, sent 40; label Bitstamp; signers shared 0/8; escrows owned 0 (0 XRP); balance 18,898,039
+  rhtufNsYfrozs4GvSq4HMYcR9y3dg8FWdC received 600,000,000, sent 0; label Ripple; signers shared 2/8; escrows owned 0 (0 XRP); balance 195,000,080
+  rUS56vqwnwaAKLByqS2Nut3FhH2EeckhkQ received 572,728,095, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 25
+  rBkfkpNQEWhxk1GuTxRcvnuox4SZ7fcYrk received 0, sent 549,999,989; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  rKUy1Ew9VrA8YNm5ArgKup2E6iAwE1iMyC received 463,421,110, sent 0; label undefined; signers shared undefined/8; escrows owned undefined (0 XRP); balance ?
+  r4FZaGzZcrJ3D8CJpd6d2qrnT4jWX4hJND received 438,000,000, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 44
+  rP4X2hTa7A7udDbE6wczXvPz7XZ63sKxv3 received 380,000,000, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 1
+  rLqQA5B4UTxCkjjLYDMSJprycuWh6iyqPr received 350,862,602, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 44
+  rhDXKEpoVnEdRBNd6aYzrJ1rXkzZ6BFvU9 received 343,000,000, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 19
+  rMdG3ju8pgyVh29ELPWaDuA74CpWW6Fxns received 325,000,000, sent 33; label Uphold; signers shared 0/8; escrows owned 0 (0 XRP); balance 1,011,920
+  rshPuu6VZo3DnAaEY5fBe3nA4CB5MKBYcp received 250,000,100, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 44
+  rBUDHw8us7ePyr1Qd1iFFRRZ58TkUUzWGD received 220,000,000, sent 8,680,883; label Ripple; signers shared 0/8; escrows owned 0 (0 XRP); balance 40
+  r3a8tn1ubcP13np3giaLYzkmVKfnhLP2BL received 220,303,137, sent 0; label undefined; signers shared undefined/8; escrows owned undefined (0 XRP); balance ?
+  rPiJFuvYMGh1Bh8EYANPixA2qTwgbVtAhJ received 211,570,602, sent 0; label undefined; signers shared undefined/8; escrows owned undefined (0 XRP); balance ?
+  rNfwFmsgBRrtqQDcWtFAJMzK2P1yCs7XPy received 200,000,000, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 557
+  rE5Ekd2hTy62WNbCfpsN9DEC4bd8utr5Cx received 200,000,000, sent 0; label Ripple; signers shared 0/8; escrows owned 0 (0 XRP); balance 0
+  rpynXLU7rAHtdKmdwgiVqLSfz9xwDvK4hy received 200,000,000, sent 0; label Ripple; signers shared 0/8; escrows owned 0 (0 XRP); balance 0
+  rBZz5VCEXpYzvhN8jWCC2Sb2QVDzsM5WKs received 200,000,000, sent 0; label Ripple; signers shared 0/8; escrows owned 0 (0 XRP); balance 0
+  rwBS6P88HnmTGkRgms78uM51LQL9p6Fcyb received 200,000,000, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 0
+  rDK26ASe17eR4ZJafRzgJxeSJNwAhziAee received 184,000,050, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 14,000,051
+  rG5NJxrKGUgrsoLgBjddvpE8NfqLAgA95q received 166,077,967, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 29,987,510
+  rGBvEZnsKB7EvqA2ZZEXRgdwDMn9G9aBk2 received 160,000,000, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 0
+  rLYb4ymBZnqe4ZJYsXqDC2UYdSA87s87ou received 101,000,000, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 10
+  rhVpb7jDf1Mm7qyVziK1MwMLoMKjkspMDt received 100,000,000, sent 0; label undefined; signers shared undefined/8; escrows owned undefined (0 XRP); balance ?
+  r4LxkCUXYTCUgwquN3BnsUxFacoVLjGFyF received 100,000,000, sent 0; label Ripple; signers shared 2/8; escrows owned 0 (0 XRP); balance 100
+  rHVjfYzTaB8MzSoQGqpzH9barZr85QsZW7 received 80,000,000, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 60
+  rBNZX9nxUDcEKuRyVUMteoMJaXVyTEiRo5 received 0, sent 70,000,000; label undefined; signers shared undefined/8; escrows owned undefined (0 XRP); balance ?
+  rJyc59YcQT8X1z9Zy48doNnb24VFXudHkv received 67,000,000, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 1
+  rHD6n6cnLjq7NZNimE6S18LgZaZZHGxknt received 56,045,766, sent 0; label undefined; signers shared undefined/8; escrows owned undefined (0 XRP); balance ?
+  rNM5Fg7buBqHnoraYFMpwkNzLrSkhdRYaP received 0, sent 48,499,979; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 20
+  r9DAcaGf7Ut73jb5Tw5DJCsV4qP6DeHZuk received 0, sent 30,000,000; label undefined; signers shared undefined/8; escrows owned undefined (0 XRP); balance ?
+  rFvHDrZrLAMijQaS9uDjebM6fQGabsvsL received 26,004,032, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 17,786,501
+  r3a2CFAeoxCNLErP5z7oyL4Voqjp7KR3LG received 20,000,000, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 1
+  rn7d8bZhsdz9ecf586XsvbmVePfxYGrs34 received 17,698,704, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 80
+  r3pEy5SHXL664utfU9W4f3dfkpmEHiPxZe received 12,590,868, sent 0; label undefined; signers shared undefined/8; escrows owned undefined (0 XRP); balance ?
+  rMSjaVtJ2CHABwmX1bmaiVqtuXuDAovWdc received 8,590,420, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 24
+  rs4JXmi79rS4fGvPc6weLVRazmSZ52VbKi received 5,000,000, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 32
+  raZ9f6d7y8WvUnbs2fjH26xZitMXSjdfCT received 0, sent 3,703,704; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 5,000,379
+  rhG5cKCmA7EkFwaLCXLVpR7Df5Ua6uvVVr received 0, sent 3,469,637; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 2
+  rGxoPo8LXEFECqCheBXiVsL1V55GAKZL5J received 1,917,584, sent 0; label null; signers shared 0/8; escrows owned 0 (0 XRP); balance 10
+  rHdjK2EgF6gxZAEB1HrCb8LZgmztmiXNJ1 received 0, sent 1,000,000; label undefined; signers shared undefined/8; escrows owned undefined (0 XRP); balance ?
+
+written escrow-history.json

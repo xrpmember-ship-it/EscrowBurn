@@ -1,0 +1,27 @@
+source tree: git archive dd183c5, sha256 of the tar 591cdc32b63d73b4d9451d30bff467c3e36074949574762c5c5845d3f75f0b74
+tools: Python 3.14.4; cmake version 4.4.3
+files in the tree: 2200
+
+=== check-rename ===
+definitions.sh: exit 0
+copyright.sh: exit 0
+cmake.sh: exit 0
+binary.sh: exit 0
+namespace.sh: exit 0
+config.sh: exit 0
+include.sh: exit 0
+docs.sh: exit 0
+files changed by the rename scripts: 0
+
+=== check-autogen ===
+pip 26.3 sha256 f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13 matches PyPI
+install requirements.txt: exit 0
+Successfully installed mako-1.4.3 markupsafe-3.0.3 pcpp-1.30 pyparsing-3.3.3
+configure: exit 0
+code_gen: exit 0
+[100%] Running protocol code generation...
+-- Protocol autogen: code generation complete
+[100%] Built target code_gen
+files changed by code generation: 0
+generated files in the commit: 224
+of these, written again by this run: 214

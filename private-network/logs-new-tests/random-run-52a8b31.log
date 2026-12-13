@@ -1,0 +1,1005 @@
+with the amendment:    xrpld version 0.0.0-dev+52a8b31
+without the amendment: xrpld version 0.0.0-base+4d9c957
+without the amendment: xrpld version 3.4.1
+seed 1 burn: 260 escrows, 165 owned by listed wallets
+seed 1 plain: 260 escrows, 165 owned by listed wallets
+seed 1 burn on 0.0.0-dev+52a8b31: 1502 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 24,413.685828 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 1 plain on 0.0.0-dev+52a8b31: 1500 transactions in 732 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 1 plain on 0.0.0-base+4d9c957: 1500 transactions in 732 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 1 plain on 3.4.1: 1500 transactions in 732 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 2 burn: 260 escrows, 166 owned by listed wallets
+seed 2 plain: 260 escrows, 166 owned by listed wallets
+seed 2 burn on 0.0.0-dev+52a8b31: 1502 transactions in 674 ledgers, 0 mismatches, 0 audit problems, burned 19,081.139550 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 2 plain on 0.0.0-dev+52a8b31: 1500 transactions in 710 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 2 plain on 0.0.0-base+4d9c957: 1500 transactions in 710 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 2 plain on 3.4.1: 1500 transactions in 710 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 3 burn: 260 escrows, 170 owned by listed wallets
+seed 3 plain: 260 escrows, 170 owned by listed wallets
+seed 3 burn on 0.0.0-dev+52a8b31: 1501 transactions in 696 ledgers, 0 mismatches, 0 audit problems, burned 23,145.367092 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 3 plain on 0.0.0-dev+52a8b31: 1500 transactions in 682 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 3 plain on 0.0.0-base+4d9c957: 1500 transactions in 682 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 3 plain on 3.4.1: 1500 transactions in 682 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 4 burn: 260 escrows, 163 owned by listed wallets
+seed 4 plain: 260 escrows, 163 owned by listed wallets
+seed 4 burn on 0.0.0-dev+52a8b31: 1500 transactions in 727 ledgers, 0 mismatches, 0 audit problems, burned 26,564.715451 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 4 plain on 0.0.0-dev+52a8b31: 1500 transactions in 734 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 4 plain on 0.0.0-base+4d9c957: 1500 transactions in 734 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 4 plain on 3.4.1: 1500 transactions in 734 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 5 burn: 260 escrows, 148 owned by listed wallets
+seed 5 plain: 260 escrows, 148 owned by listed wallets
+seed 5 burn on 0.0.0-dev+52a8b31: 1503 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 24,736.175562 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 5 plain on 0.0.0-dev+52a8b31: 1501 transactions in 716 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 5 plain on 0.0.0-base+4d9c957: 1501 transactions in 716 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 5 plain on 3.4.1: 1501 transactions in 716 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 6 burn: 260 escrows, 165 owned by listed wallets
+seed 6 plain: 260 escrows, 165 owned by listed wallets
+seed 6 burn on 0.0.0-dev+52a8b31: 1501 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 31,967.952123 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 6 plain on 0.0.0-dev+52a8b31: 1500 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 6 plain on 0.0.0-base+4d9c957: 1500 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 6 plain on 3.4.1: 1500 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 7 burn: 260 escrows, 159 owned by listed wallets
+seed 7 plain: 260 escrows, 159 owned by listed wallets
+seed 7 burn on 0.0.0-dev+52a8b31: 1500 transactions in 696 ledgers, 0 mismatches, 0 audit problems, burned 28,410.950098 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 7 plain on 0.0.0-dev+52a8b31: 1501 transactions in 699 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 7 plain on 0.0.0-base+4d9c957: 1501 transactions in 699 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 7 plain on 3.4.1: 1501 transactions in 699 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 8 burn: 260 escrows, 168 owned by listed wallets
+seed 8 plain: 260 escrows, 168 owned by listed wallets
+seed 8 burn on 0.0.0-dev+52a8b31: 1501 transactions in 735 ledgers, 0 mismatches, 0 audit problems, burned 21,555.274476 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 8 plain on 0.0.0-dev+52a8b31: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 8 plain on 0.0.0-base+4d9c957: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 8 plain on 3.4.1: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 9 burn: 260 escrows, 166 owned by listed wallets
+seed 9 plain: 260 escrows, 166 owned by listed wallets
+seed 9 burn on 0.0.0-dev+52a8b31: 1501 transactions in 708 ledgers, 0 mismatches, 0 audit problems, burned 24,967.425963 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 9 plain on 0.0.0-dev+52a8b31: 1501 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 9 plain on 0.0.0-base+4d9c957: 1501 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 9 plain on 3.4.1: 1501 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 10 burn: 260 escrows, 182 owned by listed wallets
+seed 10 plain: 260 escrows, 182 owned by listed wallets
+seed 10 burn on 0.0.0-dev+52a8b31: 1503 transactions in 707 ledgers, 0 mismatches, 0 audit problems, burned 19,899.930969 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 10 plain on 0.0.0-dev+52a8b31: 1501 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 10 plain on 0.0.0-base+4d9c957: 1501 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 10 plain on 3.4.1: 1501 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 11 burn: 260 escrows, 162 owned by listed wallets
+seed 11 plain: 260 escrows, 162 owned by listed wallets
+seed 11 burn on 0.0.0-dev+52a8b31: 1501 transactions in 701 ledgers, 0 mismatches, 0 audit problems, burned 21,656.970275 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 11 plain on 0.0.0-dev+52a8b31: 1502 transactions in 696 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 11 plain on 0.0.0-base+4d9c957: 1502 transactions in 696 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 11 plain on 3.4.1: 1502 transactions in 696 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 12 burn: 260 escrows, 154 owned by listed wallets
+seed 12 plain: 260 escrows, 154 owned by listed wallets
+seed 12 burn on 0.0.0-dev+52a8b31: 1500 transactions in 685 ledgers, 0 mismatches, 0 audit problems, burned 27,318.526853 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 12 plain on 0.0.0-dev+52a8b31: 1501 transactions in 702 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 12 plain on 0.0.0-base+4d9c957: 1501 transactions in 702 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 12 plain on 3.4.1: 1501 transactions in 702 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 13 burn: 260 escrows, 171 owned by listed wallets
+seed 13 plain: 260 escrows, 171 owned by listed wallets
+seed 13 burn on 0.0.0-dev+52a8b31: 1500 transactions in 727 ledgers, 0 mismatches, 0 audit problems, burned 26,662.263384 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 13 plain on 0.0.0-dev+52a8b31: 1500 transactions in 741 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 13 plain on 0.0.0-base+4d9c957: 1500 transactions in 741 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 13 plain on 3.4.1: 1500 transactions in 741 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 14 burn: 260 escrows, 161 owned by listed wallets
+seed 14 plain: 260 escrows, 161 owned by listed wallets
+seed 14 burn on 0.0.0-dev+52a8b31: 1500 transactions in 712 ledgers, 0 mismatches, 0 audit problems, burned 28,774.786654 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 14 plain on 0.0.0-dev+52a8b31: 1501 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 14 plain on 0.0.0-base+4d9c957: 1501 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 14 plain on 3.4.1: 1501 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 15 burn: 260 escrows, 168 owned by listed wallets
+seed 15 plain: 260 escrows, 168 owned by listed wallets
+seed 15 burn on 0.0.0-dev+52a8b31: 1501 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 25,734.393274 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 15 plain on 0.0.0-dev+52a8b31: 1501 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 15 plain on 0.0.0-base+4d9c957: 1501 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 15 plain on 3.4.1: 1501 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 16 burn: 260 escrows, 173 owned by listed wallets
+seed 16 plain: 260 escrows, 173 owned by listed wallets
+seed 16 burn on 0.0.0-dev+52a8b31: 1502 transactions in 707 ledgers, 0 mismatches, 0 audit problems, burned 25,336.671594 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 16 plain on 0.0.0-dev+52a8b31: 1500 transactions in 712 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 16 plain on 0.0.0-base+4d9c957: 1500 transactions in 712 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 16 plain on 3.4.1: 1500 transactions in 712 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 17 burn: 260 escrows, 166 owned by listed wallets
+seed 17 plain: 260 escrows, 166 owned by listed wallets
+seed 17 burn on 0.0.0-dev+52a8b31: 1500 transactions in 733 ledgers, 0 mismatches, 0 audit problems, burned 26,605.169520 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 17 plain on 0.0.0-dev+52a8b31: 1500 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 17 plain on 0.0.0-base+4d9c957: 1500 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 17 plain on 3.4.1: 1500 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 18 burn: 260 escrows, 165 owned by listed wallets
+seed 18 plain: 260 escrows, 165 owned by listed wallets
+seed 18 burn on 0.0.0-dev+52a8b31: 1502 transactions in 705 ledgers, 0 mismatches, 0 audit problems, burned 18,450.882586 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 18 plain on 0.0.0-dev+52a8b31: 1500 transactions in 689 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 18 plain on 0.0.0-base+4d9c957: 1500 transactions in 689 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 18 plain on 3.4.1: 1500 transactions in 689 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 19 burn: 260 escrows, 167 owned by listed wallets
+seed 19 plain: 260 escrows, 167 owned by listed wallets
+seed 19 burn on 0.0.0-dev+52a8b31: 1501 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 30,501.051254 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 19 plain on 0.0.0-dev+52a8b31: 1501 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 19 plain on 0.0.0-base+4d9c957: 1501 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 19 plain on 3.4.1: 1501 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 20 burn: 260 escrows, 169 owned by listed wallets
+seed 20 plain: 260 escrows, 169 owned by listed wallets
+seed 20 burn on 0.0.0-dev+52a8b31: 1503 transactions in 718 ledgers, 0 mismatches, 0 audit problems, burned 24,282.206287 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 20 plain on 0.0.0-dev+52a8b31: 1500 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 20 plain on 0.0.0-base+4d9c957: 1500 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 20 plain on 3.4.1: 1500 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 21 burn: 260 escrows, 168 owned by listed wallets
+seed 21 plain: 260 escrows, 168 owned by listed wallets
+seed 21 burn on 0.0.0-dev+52a8b31: 1503 transactions in 730 ledgers, 0 mismatches, 0 audit problems, burned 24,965.289918 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 21 plain on 0.0.0-dev+52a8b31: 1500 transactions in 733 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 21 plain on 0.0.0-base+4d9c957: 1500 transactions in 733 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 21 plain on 3.4.1: 1500 transactions in 733 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 22 burn: 260 escrows, 162 owned by listed wallets
+seed 22 plain: 260 escrows, 162 owned by listed wallets
+seed 22 burn on 0.0.0-dev+52a8b31: 1500 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 27,501.696281 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 22 plain on 0.0.0-dev+52a8b31: 1501 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 22 plain on 0.0.0-base+4d9c957: 1501 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 22 plain on 3.4.1: 1501 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 23 burn: 260 escrows, 161 owned by listed wallets
+seed 23 plain: 260 escrows, 161 owned by listed wallets
+seed 23 burn on 0.0.0-dev+52a8b31: 1500 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 22,255.230270 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 23 plain on 0.0.0-dev+52a8b31: 1500 transactions in 729 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 23 plain on 0.0.0-base+4d9c957: 1500 transactions in 729 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 23 plain on 3.4.1: 1500 transactions in 729 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 24 burn: 260 escrows, 156 owned by listed wallets
+seed 24 plain: 260 escrows, 156 owned by listed wallets
+seed 24 burn on 0.0.0-dev+52a8b31: 1500 transactions in 724 ledgers, 0 mismatches, 0 audit problems, burned 18,571.955465 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 24 plain on 0.0.0-dev+52a8b31: 1500 transactions in 718 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 24 plain on 0.0.0-base+4d9c957: 1500 transactions in 718 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 24 plain on 3.4.1: 1500 transactions in 718 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 25 burn: 260 escrows, 166 owned by listed wallets
+seed 25 plain: 260 escrows, 166 owned by listed wallets
+seed 25 burn on 0.0.0-dev+52a8b31: 1500 transactions in 724 ledgers, 0 mismatches, 0 audit problems, burned 20,978.641719 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 25 plain on 0.0.0-dev+52a8b31: 1501 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 25 plain on 0.0.0-base+4d9c957: 1501 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 25 plain on 3.4.1: 1501 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 26 burn: 260 escrows, 166 owned by listed wallets
+seed 26 plain: 260 escrows, 166 owned by listed wallets
+seed 26 burn on 0.0.0-dev+52a8b31: 1500 transactions in 710 ledgers, 0 mismatches, 0 audit problems, burned 29,309.585260 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 26 plain on 0.0.0-dev+52a8b31: 1501 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 26 plain on 0.0.0-base+4d9c957: 1501 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 26 plain on 3.4.1: 1501 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 27 burn: 260 escrows, 160 owned by listed wallets
+seed 27 plain: 260 escrows, 160 owned by listed wallets
+seed 27 burn on 0.0.0-dev+52a8b31: 1500 transactions in 718 ledgers, 0 mismatches, 0 audit problems, burned 21,013.935515 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 27 plain on 0.0.0-dev+52a8b31: 1501 transactions in 731 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 27 plain on 0.0.0-base+4d9c957: 1501 transactions in 731 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 27 plain on 3.4.1: 1501 transactions in 731 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 28 burn: 260 escrows, 157 owned by listed wallets
+seed 28 plain: 260 escrows, 157 owned by listed wallets
+seed 28 burn on 0.0.0-dev+52a8b31: 1500 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 19,721.028692 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 28 plain on 0.0.0-dev+52a8b31: 1501 transactions in 710 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 28 plain on 0.0.0-base+4d9c957: 1501 transactions in 710 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 28 plain on 3.4.1: 1501 transactions in 710 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 29 burn: 260 escrows, 160 owned by listed wallets
+seed 29 plain: 260 escrows, 160 owned by listed wallets
+seed 29 burn on 0.0.0-dev+52a8b31: 1503 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 23,086.648560 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 29 plain on 0.0.0-dev+52a8b31: 1500 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 29 plain on 0.0.0-base+4d9c957: 1500 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 29 plain on 3.4.1: 1500 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 30 burn: 260 escrows, 170 owned by listed wallets
+seed 30 plain: 260 escrows, 170 owned by listed wallets
+seed 30 burn on 0.0.0-dev+52a8b31: 1502 transactions in 705 ledgers, 0 mismatches, 0 audit problems, burned 17,340.407673 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 30 plain on 0.0.0-dev+52a8b31: 1501 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 30 plain on 0.0.0-base+4d9c957: 1501 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 30 plain on 3.4.1: 1501 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 31 burn: 260 escrows, 168 owned by listed wallets
+seed 31 plain: 260 escrows, 168 owned by listed wallets
+seed 31 burn on 0.0.0-dev+52a8b31: 1503 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 24,441.441784 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 31 plain on 0.0.0-dev+52a8b31: 1500 transactions in 728 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 31 plain on 0.0.0-base+4d9c957: 1500 transactions in 728 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 31 plain on 3.4.1: 1500 transactions in 728 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 32 burn: 260 escrows, 166 owned by listed wallets
+seed 32 plain: 260 escrows, 166 owned by listed wallets
+seed 32 burn on 0.0.0-dev+52a8b31: 1502 transactions in 697 ledgers, 0 mismatches, 0 audit problems, burned 20,156.032763 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 32 plain on 0.0.0-dev+52a8b31: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 32 plain on 0.0.0-base+4d9c957: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 32 plain on 3.4.1: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 33 burn: 260 escrows, 162 owned by listed wallets
+seed 33 plain: 260 escrows, 162 owned by listed wallets
+seed 33 burn on 0.0.0-dev+52a8b31: 1500 transactions in 731 ledgers, 0 mismatches, 0 audit problems, burned 19,398.187597 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 33 plain on 0.0.0-dev+52a8b31: 1501 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 33 plain on 0.0.0-base+4d9c957: 1501 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 33 plain on 3.4.1: 1501 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 34 burn: 260 escrows, 174 owned by listed wallets
+seed 34 plain: 260 escrows, 174 owned by listed wallets
+seed 34 burn on 0.0.0-dev+52a8b31: 1500 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 19,653.325050 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 34 plain on 0.0.0-dev+52a8b31: 1500 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 34 plain on 0.0.0-base+4d9c957: 1500 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 34 plain on 3.4.1: 1500 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 35 burn: 260 escrows, 166 owned by listed wallets
+seed 35 plain: 260 escrows, 166 owned by listed wallets
+seed 35 burn on 0.0.0-dev+52a8b31: 1501 transactions in 742 ledgers, 0 mismatches, 0 audit problems, burned 25,599.774998 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 35 plain on 0.0.0-dev+52a8b31: 1502 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 35 plain on 0.0.0-base+4d9c957: 1502 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 35 plain on 3.4.1: 1502 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 36 burn: 260 escrows, 159 owned by listed wallets
+seed 36 plain: 260 escrows, 159 owned by listed wallets
+seed 36 burn on 0.0.0-dev+52a8b31: 1503 transactions in 725 ledgers, 0 mismatches, 0 audit problems, burned 23,131.088826 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 36 plain on 0.0.0-dev+52a8b31: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 36 plain on 0.0.0-base+4d9c957: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 36 plain on 3.4.1: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 37 burn: 260 escrows, 162 owned by listed wallets
+seed 37 plain: 260 escrows, 162 owned by listed wallets
+seed 37 burn on 0.0.0-dev+52a8b31: 1500 transactions in 699 ledgers, 0 mismatches, 0 audit problems, burned 22,688.175287 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 37 plain on 0.0.0-dev+52a8b31: 1503 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 37 plain on 0.0.0-base+4d9c957: 1503 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 37 plain on 3.4.1: 1503 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 38 burn: 260 escrows, 167 owned by listed wallets
+seed 38 plain: 260 escrows, 167 owned by listed wallets
+seed 38 burn on 0.0.0-dev+52a8b31: 1500 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 26,459.605675 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 38 plain on 0.0.0-dev+52a8b31: 1500 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 38 plain on 0.0.0-base+4d9c957: 1500 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 38 plain on 3.4.1: 1500 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 39 burn: 260 escrows, 164 owned by listed wallets
+seed 39 plain: 260 escrows, 164 owned by listed wallets
+seed 39 burn on 0.0.0-dev+52a8b31: 1501 transactions in 692 ledgers, 0 mismatches, 0 audit problems, burned 26,635.596955 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 39 plain on 0.0.0-dev+52a8b31: 1502 transactions in 687 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 39 plain on 0.0.0-base+4d9c957: 1502 transactions in 687 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 39 plain on 3.4.1: 1502 transactions in 687 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 40 burn: 260 escrows, 167 owned by listed wallets
+seed 40 plain: 260 escrows, 167 owned by listed wallets
+seed 40 burn on 0.0.0-dev+52a8b31: 1500 transactions in 705 ledgers, 0 mismatches, 0 audit problems, burned 24,637.177636 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 40 plain on 0.0.0-dev+52a8b31: 1500 transactions in 708 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 40 plain on 0.0.0-base+4d9c957: 1500 transactions in 708 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 40 plain on 3.4.1: 1500 transactions in 708 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 41 burn: 260 escrows, 162 owned by listed wallets
+seed 41 plain: 260 escrows, 162 owned by listed wallets
+seed 41 burn on 0.0.0-dev+52a8b31: 1501 transactions in 731 ledgers, 0 mismatches, 0 audit problems, burned 24,999.137397 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 41 plain on 0.0.0-dev+52a8b31: 1501 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 41 plain on 0.0.0-base+4d9c957: 1501 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 41 plain on 3.4.1: 1501 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 42 burn: 260 escrows, 177 owned by listed wallets
+seed 42 plain: 260 escrows, 177 owned by listed wallets
+seed 42 burn on 0.0.0-dev+52a8b31: 1501 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 26,794.419884 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 42 plain on 0.0.0-dev+52a8b31: 1503 transactions in 708 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 42 plain on 0.0.0-base+4d9c957: 1503 transactions in 708 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 42 plain on 3.4.1: 1503 transactions in 708 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 43 burn: 260 escrows, 162 owned by listed wallets
+seed 43 plain: 260 escrows, 162 owned by listed wallets
+seed 43 burn on 0.0.0-dev+52a8b31: 1503 transactions in 702 ledgers, 0 mismatches, 0 audit problems, burned 21,195.365508 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 43 plain on 0.0.0-dev+52a8b31: 1503 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 43 plain on 0.0.0-base+4d9c957: 1503 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 43 plain on 3.4.1: 1503 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 44 burn: 260 escrows, 162 owned by listed wallets
+seed 44 plain: 260 escrows, 162 owned by listed wallets
+seed 44 burn on 0.0.0-dev+52a8b31: 1500 transactions in 694 ledgers, 0 mismatches, 0 audit problems, burned 22,875.306252 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 44 plain on 0.0.0-dev+52a8b31: 1501 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 44 plain on 0.0.0-base+4d9c957: 1501 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 44 plain on 3.4.1: 1501 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 45 burn: 260 escrows, 161 owned by listed wallets
+seed 45 plain: 260 escrows, 161 owned by listed wallets
+seed 45 burn on 0.0.0-dev+52a8b31: 1502 transactions in 703 ledgers, 0 mismatches, 0 audit problems, burned 18,522.520863 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 45 plain on 0.0.0-dev+52a8b31: 1503 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 45 plain on 0.0.0-base+4d9c957: 1503 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 45 plain on 3.4.1: 1503 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 46 burn: 260 escrows, 161 owned by listed wallets
+seed 46 plain: 260 escrows, 161 owned by listed wallets
+seed 46 burn on 0.0.0-dev+52a8b31: 1501 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 23,125.194280 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 46 plain on 0.0.0-dev+52a8b31: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 46 plain on 0.0.0-base+4d9c957: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 46 plain on 3.4.1: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 47 burn: 260 escrows, 163 owned by listed wallets
+seed 47 plain: 260 escrows, 163 owned by listed wallets
+seed 47 burn on 0.0.0-dev+52a8b31: 1500 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 24,880.596477 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 47 plain on 0.0.0-dev+52a8b31: 1501 transactions in 689 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 47 plain on 0.0.0-base+4d9c957: 1501 transactions in 689 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 47 plain on 3.4.1: 1501 transactions in 689 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 48 burn: 260 escrows, 159 owned by listed wallets
+seed 48 plain: 260 escrows, 159 owned by listed wallets
+seed 48 burn on 0.0.0-dev+52a8b31: 1500 transactions in 731 ledgers, 0 mismatches, 0 audit problems, burned 20,808.264628 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 48 plain on 0.0.0-dev+52a8b31: 1501 transactions in 707 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 48 plain on 0.0.0-base+4d9c957: 1501 transactions in 707 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 48 plain on 3.4.1: 1501 transactions in 707 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 49 burn: 260 escrows, 167 owned by listed wallets
+seed 49 plain: 260 escrows, 167 owned by listed wallets
+seed 49 burn on 0.0.0-dev+52a8b31: 1501 transactions in 706 ledgers, 0 mismatches, 0 audit problems, burned 20,749.856393 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 49 plain on 0.0.0-dev+52a8b31: 1500 transactions in 690 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 49 plain on 0.0.0-base+4d9c957: 1500 transactions in 690 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 49 plain on 3.4.1: 1500 transactions in 690 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 50 burn: 260 escrows, 160 owned by listed wallets
+seed 50 plain: 260 escrows, 160 owned by listed wallets
+seed 50 burn on 0.0.0-dev+52a8b31: 1500 transactions in 696 ledgers, 0 mismatches, 0 audit problems, burned 22,494.529957 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 50 plain on 0.0.0-dev+52a8b31: 1502 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 50 plain on 0.0.0-base+4d9c957: 1502 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 50 plain on 3.4.1: 1502 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 51 burn: 260 escrows, 162 owned by listed wallets
+seed 51 plain: 260 escrows, 162 owned by listed wallets
+seed 51 burn on 0.0.0-dev+52a8b31: 1501 transactions in 696 ledgers, 0 mismatches, 0 audit problems, burned 20,564.913030 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 51 plain on 0.0.0-dev+52a8b31: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 51 plain on 0.0.0-base+4d9c957: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 51 plain on 3.4.1: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 52 burn: 260 escrows, 160 owned by listed wallets
+seed 52 plain: 260 escrows, 160 owned by listed wallets
+seed 52 burn on 0.0.0-dev+52a8b31: 1500 transactions in 712 ledgers, 0 mismatches, 0 audit problems, burned 20,556.592068 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 52 plain on 0.0.0-dev+52a8b31: 1500 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 52 plain on 0.0.0-base+4d9c957: 1500 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 52 plain on 3.4.1: 1500 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 53 burn: 260 escrows, 163 owned by listed wallets
+seed 53 plain: 260 escrows, 163 owned by listed wallets
+seed 53 burn on 0.0.0-dev+52a8b31: 1500 transactions in 727 ledgers, 0 mismatches, 0 audit problems, burned 17,971.843175 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 53 plain on 0.0.0-dev+52a8b31: 1501 transactions in 736 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 53 plain on 0.0.0-base+4d9c957: 1501 transactions in 736 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 53 plain on 3.4.1: 1501 transactions in 736 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 54 burn: 260 escrows, 159 owned by listed wallets
+seed 54 plain: 260 escrows, 159 owned by listed wallets
+seed 54 burn on 0.0.0-dev+52a8b31: 1501 transactions in 724 ledgers, 0 mismatches, 0 audit problems, burned 30,875.641136 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 54 plain on 0.0.0-dev+52a8b31: 1501 transactions in 693 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 54 plain on 0.0.0-base+4d9c957: 1501 transactions in 693 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 54 plain on 3.4.1: 1501 transactions in 693 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 55 burn: 260 escrows, 158 owned by listed wallets
+seed 55 plain: 260 escrows, 158 owned by listed wallets
+seed 55 burn on 0.0.0-dev+52a8b31: 1504 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 18,512.123863 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 55 plain on 0.0.0-dev+52a8b31: 1503 transactions in 702 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 55 plain on 0.0.0-base+4d9c957: 1503 transactions in 702 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 55 plain on 3.4.1: 1503 transactions in 702 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 56 burn: 260 escrows, 158 owned by listed wallets
+seed 56 plain: 260 escrows, 158 owned by listed wallets
+seed 56 burn on 0.0.0-dev+52a8b31: 1501 transactions in 729 ledgers, 0 mismatches, 0 audit problems, burned 23,738.698254 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 56 plain on 0.0.0-dev+52a8b31: 1500 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 56 plain on 0.0.0-base+4d9c957: 1500 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 56 plain on 3.4.1: 1500 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 57 burn: 260 escrows, 157 owned by listed wallets
+seed 57 plain: 260 escrows, 157 owned by listed wallets
+seed 57 burn on 0.0.0-dev+52a8b31: 1501 transactions in 707 ledgers, 0 mismatches, 0 audit problems, burned 17,250.455682 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 57 plain on 0.0.0-dev+52a8b31: 1500 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 57 plain on 0.0.0-base+4d9c957: 1500 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 57 plain on 3.4.1: 1500 transactions in 711 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 58 burn: 260 escrows, 171 owned by listed wallets
+seed 58 plain: 260 escrows, 171 owned by listed wallets
+seed 58 burn on 0.0.0-dev+52a8b31: 1502 transactions in 701 ledgers, 0 mismatches, 0 audit problems, burned 24,011.770345 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 58 plain on 0.0.0-dev+52a8b31: 1501 transactions in 704 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 58 plain on 0.0.0-base+4d9c957: 1501 transactions in 704 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 58 plain on 3.4.1: 1501 transactions in 704 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 59 burn: 260 escrows, 157 owned by listed wallets
+seed 59 plain: 260 escrows, 157 owned by listed wallets
+seed 59 burn on 0.0.0-dev+52a8b31: 1500 transactions in 706 ledgers, 0 mismatches, 0 audit problems, burned 22,414.285601 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 59 plain on 0.0.0-dev+52a8b31: 1500 transactions in 705 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 59 plain on 0.0.0-base+4d9c957: 1500 transactions in 705 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 59 plain on 3.4.1: 1500 transactions in 705 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 60 burn: 260 escrows, 158 owned by listed wallets
+seed 60 plain: 260 escrows, 158 owned by listed wallets
+seed 60 burn on 0.0.0-dev+52a8b31: 1500 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 29,472.376753 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 60 plain on 0.0.0-dev+52a8b31: 1500 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 60 plain on 0.0.0-base+4d9c957: 1500 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 60 plain on 3.4.1: 1500 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 61 burn: 260 escrows, 160 owned by listed wallets
+seed 61 plain: 260 escrows, 160 owned by listed wallets
+seed 61 burn on 0.0.0-dev+52a8b31: 1501 transactions in 721 ledgers, 0 mismatches, 0 audit problems, burned 18,705.900783 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 61 plain on 0.0.0-dev+52a8b31: 1501 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 61 plain on 0.0.0-base+4d9c957: 1501 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 61 plain on 3.4.1: 1501 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 62 burn: 260 escrows, 171 owned by listed wallets
+seed 62 plain: 260 escrows, 171 owned by listed wallets
+seed 62 burn on 0.0.0-dev+52a8b31: 1500 transactions in 692 ledgers, 0 mismatches, 0 audit problems, burned 23,390.972655 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 62 plain on 0.0.0-dev+52a8b31: 1502 transactions in 686 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 62 plain on 0.0.0-base+4d9c957: 1502 transactions in 686 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 62 plain on 3.4.1: 1502 transactions in 686 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 63 burn: 260 escrows, 164 owned by listed wallets
+seed 63 plain: 260 escrows, 164 owned by listed wallets
+seed 63 burn on 0.0.0-dev+52a8b31: 1500 transactions in 699 ledgers, 0 mismatches, 0 audit problems, burned 24,236.397497 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 63 plain on 0.0.0-dev+52a8b31: 1501 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 63 plain on 0.0.0-base+4d9c957: 1501 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 63 plain on 3.4.1: 1501 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 64 burn: 260 escrows, 162 owned by listed wallets
+seed 64 plain: 260 escrows, 162 owned by listed wallets
+seed 64 burn on 0.0.0-dev+52a8b31: 1501 transactions in 723 ledgers, 0 mismatches, 0 audit problems, burned 26,003.023496 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 64 plain on 0.0.0-dev+52a8b31: 1502 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 64 plain on 0.0.0-base+4d9c957: 1502 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 64 plain on 3.4.1: 1502 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 65 burn: 260 escrows, 164 owned by listed wallets
+seed 65 plain: 260 escrows, 164 owned by listed wallets
+seed 65 burn on 0.0.0-dev+52a8b31: 1502 transactions in 740 ledgers, 0 mismatches, 0 audit problems, burned 25,417.025816 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 65 plain on 0.0.0-dev+52a8b31: 1503 transactions in 716 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 65 plain on 0.0.0-base+4d9c957: 1503 transactions in 716 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 65 plain on 3.4.1: 1503 transactions in 716 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 66 burn: 260 escrows, 171 owned by listed wallets
+seed 66 plain: 260 escrows, 171 owned by listed wallets
+seed 66 burn on 0.0.0-dev+52a8b31: 1501 transactions in 710 ledgers, 0 mismatches, 0 audit problems, burned 27,274.870265 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 66 plain on 0.0.0-dev+52a8b31: 1500 transactions in 701 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 66 plain on 0.0.0-base+4d9c957: 1500 transactions in 701 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 66 plain on 3.4.1: 1500 transactions in 701 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 67 burn: 260 escrows, 165 owned by listed wallets
+seed 67 plain: 260 escrows, 165 owned by listed wallets
+seed 67 burn on 0.0.0-dev+52a8b31: 1500 transactions in 679 ledgers, 0 mismatches, 0 audit problems, burned 24,485.625124 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 67 plain on 0.0.0-dev+52a8b31: 1500 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 67 plain on 0.0.0-base+4d9c957: 1500 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 67 plain on 3.4.1: 1500 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 68 burn: 260 escrows, 161 owned by listed wallets
+seed 68 plain: 260 escrows, 161 owned by listed wallets
+seed 68 burn on 0.0.0-dev+52a8b31: 1500 transactions in 695 ledgers, 0 mismatches, 0 audit problems, burned 20,452.528136 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 68 plain on 0.0.0-dev+52a8b31: 1502 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 68 plain on 0.0.0-base+4d9c957: 1502 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 68 plain on 3.4.1: 1502 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 69 burn: 260 escrows, 159 owned by listed wallets
+seed 69 plain: 260 escrows, 159 owned by listed wallets
+seed 69 burn on 0.0.0-dev+52a8b31: 1500 transactions in 682 ledgers, 0 mismatches, 0 audit problems, burned 27,911.069582 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 69 plain on 0.0.0-dev+52a8b31: 1500 transactions in 685 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 69 plain on 0.0.0-base+4d9c957: 1500 transactions in 685 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 69 plain on 3.4.1: 1500 transactions in 685 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 70 burn: 260 escrows, 163 owned by listed wallets
+seed 70 plain: 260 escrows, 163 owned by listed wallets
+seed 70 burn on 0.0.0-dev+52a8b31: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 24,698.776134 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 70 plain on 0.0.0-dev+52a8b31: 1500 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 70 plain on 0.0.0-base+4d9c957: 1500 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 70 plain on 3.4.1: 1500 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 71 burn: 260 escrows, 166 owned by listed wallets
+seed 71 plain: 260 escrows, 166 owned by listed wallets
+seed 71 burn on 0.0.0-dev+52a8b31: 1503 transactions in 704 ledgers, 0 mismatches, 0 audit problems, burned 21,123.971131 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 71 plain on 0.0.0-dev+52a8b31: 1500 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 71 plain on 0.0.0-base+4d9c957: 1500 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 71 plain on 3.4.1: 1500 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 72 burn: 260 escrows, 159 owned by listed wallets
+seed 72 plain: 260 escrows, 159 owned by listed wallets
+seed 72 burn on 0.0.0-dev+52a8b31: 1502 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 23,916.061914 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 72 plain on 0.0.0-dev+52a8b31: 1500 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 72 plain on 0.0.0-base+4d9c957: 1500 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 72 plain on 3.4.1: 1500 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 73 burn: 260 escrows, 159 owned by listed wallets
+seed 73 plain: 260 escrows, 159 owned by listed wallets
+seed 73 burn on 0.0.0-dev+52a8b31: 1502 transactions in 713 ledgers, 0 mismatches, 0 audit problems, burned 25,362.198722 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 73 plain on 0.0.0-dev+52a8b31: 1501 transactions in 694 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 73 plain on 0.0.0-base+4d9c957: 1501 transactions in 694 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 73 plain on 3.4.1: 1501 transactions in 694 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 74 burn: 260 escrows, 173 owned by listed wallets
+seed 74 plain: 260 escrows, 173 owned by listed wallets
+seed 74 burn on 0.0.0-dev+52a8b31: 1500 transactions in 719 ledgers, 0 mismatches, 0 audit problems, burned 20,401.697063 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 74 plain on 0.0.0-dev+52a8b31: 1502 transactions in 708 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 74 plain on 0.0.0-base+4d9c957: 1502 transactions in 708 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 74 plain on 3.4.1: 1502 transactions in 708 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 75 burn: 260 escrows, 162 owned by listed wallets
+seed 75 plain: 260 escrows, 162 owned by listed wallets
+seed 75 burn on 0.0.0-dev+52a8b31: 1500 transactions in 718 ledgers, 0 mismatches, 0 audit problems, burned 22,340.496257 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 75 plain on 0.0.0-dev+52a8b31: 1500 transactions in 712 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 75 plain on 0.0.0-base+4d9c957: 1500 transactions in 712 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 75 plain on 3.4.1: 1500 transactions in 712 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 76 burn: 260 escrows, 159 owned by listed wallets
+seed 76 plain: 260 escrows, 159 owned by listed wallets
+seed 76 burn on 0.0.0-dev+52a8b31: 1500 transactions in 695 ledgers, 0 mismatches, 0 audit problems, burned 26,064.852110 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 76 plain on 0.0.0-dev+52a8b31: 1501 transactions in 704 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 76 plain on 0.0.0-base+4d9c957: 1501 transactions in 704 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 76 plain on 3.4.1: 1501 transactions in 704 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 77 burn: 260 escrows, 162 owned by listed wallets
+seed 77 plain: 260 escrows, 162 owned by listed wallets
+seed 77 burn on 0.0.0-dev+52a8b31: 1503 transactions in 710 ledgers, 0 mismatches, 0 audit problems, burned 19,251.040611 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 77 plain on 0.0.0-dev+52a8b31: 1500 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 77 plain on 0.0.0-base+4d9c957: 1500 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 77 plain on 3.4.1: 1500 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 78 burn: 260 escrows, 164 owned by listed wallets
+seed 78 plain: 260 escrows, 164 owned by listed wallets
+seed 78 burn on 0.0.0-dev+52a8b31: 1500 transactions in 704 ledgers, 0 mismatches, 0 audit problems, burned 19,220.315321 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 78 plain on 0.0.0-dev+52a8b31: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 78 plain on 0.0.0-base+4d9c957: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 78 plain on 3.4.1: 1500 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 79 burn: 260 escrows, 162 owned by listed wallets
+seed 79 plain: 260 escrows, 162 owned by listed wallets
+seed 79 burn on 0.0.0-dev+52a8b31: 1500 transactions in 743 ledgers, 0 mismatches, 0 audit problems, burned 15,120.711887 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 79 plain on 0.0.0-dev+52a8b31: 1500 transactions in 739 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 79 plain on 0.0.0-base+4d9c957: 1500 transactions in 739 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 79 plain on 3.4.1: 1500 transactions in 739 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 80 burn: 260 escrows, 158 owned by listed wallets
+seed 80 plain: 260 escrows, 158 owned by listed wallets
+seed 80 burn on 0.0.0-dev+52a8b31: 1500 transactions in 700 ledgers, 0 mismatches, 0 audit problems, burned 23,229.085924 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 80 plain on 0.0.0-dev+52a8b31: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 80 plain on 0.0.0-base+4d9c957: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 80 plain on 3.4.1: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 81 burn: 260 escrows, 167 owned by listed wallets
+seed 81 plain: 260 escrows, 167 owned by listed wallets
+seed 81 burn on 0.0.0-dev+52a8b31: 1500 transactions in 705 ledgers, 0 mismatches, 0 audit problems, burned 24,436.191621 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 81 plain on 0.0.0-dev+52a8b31: 1503 transactions in 702 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 81 plain on 0.0.0-base+4d9c957: 1503 transactions in 702 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 81 plain on 3.4.1: 1503 transactions in 702 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 82 burn: 260 escrows, 159 owned by listed wallets
+seed 82 plain: 260 escrows, 159 owned by listed wallets
+seed 82 burn on 0.0.0-dev+52a8b31: 1502 transactions in 688 ledgers, 0 mismatches, 0 audit problems, burned 23,574.706417 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 82 plain on 0.0.0-dev+52a8b31: 1501 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 82 plain on 0.0.0-base+4d9c957: 1501 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 82 plain on 3.4.1: 1501 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 83 burn: 260 escrows, 169 owned by listed wallets
+seed 83 plain: 260 escrows, 169 owned by listed wallets
+seed 83 burn on 0.0.0-dev+52a8b31: 1501 transactions in 716 ledgers, 0 mismatches, 0 audit problems, burned 26,321.829055 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 83 plain on 0.0.0-dev+52a8b31: 1500 transactions in 697 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 83 plain on 0.0.0-base+4d9c957: 1500 transactions in 697 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 83 plain on 3.4.1: 1500 transactions in 697 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 84 burn: 260 escrows, 165 owned by listed wallets
+seed 84 plain: 260 escrows, 165 owned by listed wallets
+seed 84 burn on 0.0.0-dev+52a8b31: 1503 transactions in 698 ledgers, 0 mismatches, 0 audit problems, burned 24,319.209252 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 84 plain on 0.0.0-dev+52a8b31: 1501 transactions in 718 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 84 plain on 0.0.0-base+4d9c957: 1501 transactions in 718 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 84 plain on 3.4.1: 1501 transactions in 718 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 85 burn: 260 escrows, 164 owned by listed wallets
+seed 85 plain: 260 escrows, 164 owned by listed wallets
+seed 85 burn on 0.0.0-dev+52a8b31: 1500 transactions in 701 ledgers, 0 mismatches, 0 audit problems, burned 17,147.885305 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 85 plain on 0.0.0-dev+52a8b31: 1503 transactions in 704 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 85 plain on 0.0.0-base+4d9c957: 1503 transactions in 704 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 85 plain on 3.4.1: 1503 transactions in 704 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 86 burn: 260 escrows, 170 owned by listed wallets
+seed 86 plain: 260 escrows, 170 owned by listed wallets
+seed 86 burn on 0.0.0-dev+52a8b31: 1500 transactions in 729 ledgers, 0 mismatches, 0 audit problems, burned 21,864.579173 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 86 plain on 0.0.0-dev+52a8b31: 1502 transactions in 724 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 86 plain on 0.0.0-base+4d9c957: 1502 transactions in 724 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 86 plain on 3.4.1: 1502 transactions in 724 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 87 burn: 260 escrows, 158 owned by listed wallets
+seed 87 plain: 260 escrows, 158 owned by listed wallets
+seed 87 burn on 0.0.0-dev+52a8b31: 1500 transactions in 725 ledgers, 0 mismatches, 0 audit problems, burned 23,424.931179 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 87 plain on 0.0.0-dev+52a8b31: 1500 transactions in 699 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 87 plain on 0.0.0-base+4d9c957: 1500 transactions in 699 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 87 plain on 3.4.1: 1500 transactions in 699 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 88 burn: 260 escrows, 163 owned by listed wallets
+seed 88 plain: 260 escrows, 163 owned by listed wallets
+seed 88 burn on 0.0.0-dev+52a8b31: 1500 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 23,029.655317 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 88 plain on 0.0.0-dev+52a8b31: 1500 transactions in 725 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 88 plain on 0.0.0-base+4d9c957: 1500 transactions in 725 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 88 plain on 3.4.1: 1500 transactions in 725 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 89 burn: 260 escrows, 160 owned by listed wallets
+seed 89 plain: 260 escrows, 160 owned by listed wallets
+seed 89 burn on 0.0.0-dev+52a8b31: 1500 transactions in 720 ledgers, 0 mismatches, 0 audit problems, burned 15,659.012056 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 89 plain on 0.0.0-dev+52a8b31: 1501 transactions in 700 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 89 plain on 0.0.0-base+4d9c957: 1501 transactions in 700 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 89 plain on 3.4.1: 1501 transactions in 700 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 90 burn: 260 escrows, 164 owned by listed wallets
+seed 90 plain: 260 escrows, 164 owned by listed wallets
+seed 90 burn on 0.0.0-dev+52a8b31: 1503 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 21,138.952436 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 90 plain on 0.0.0-dev+52a8b31: 1500 transactions in 703 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 90 plain on 0.0.0-base+4d9c957: 1500 transactions in 703 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 90 plain on 3.4.1: 1500 transactions in 703 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 91 burn: 260 escrows, 162 owned by listed wallets
+seed 91 plain: 260 escrows, 162 owned by listed wallets
+seed 91 burn on 0.0.0-dev+52a8b31: 1502 transactions in 725 ledgers, 0 mismatches, 0 audit problems, burned 22,919.518777 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 91 plain on 0.0.0-dev+52a8b31: 1500 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 91 plain on 0.0.0-base+4d9c957: 1500 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 91 plain on 3.4.1: 1500 transactions in 714 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 92 burn: 260 escrows, 161 owned by listed wallets
+seed 92 plain: 260 escrows, 161 owned by listed wallets
+seed 92 burn on 0.0.0-dev+52a8b31: 1501 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 24,907.597591 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 92 plain on 0.0.0-dev+52a8b31: 1500 transactions in 736 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 92 plain on 0.0.0-base+4d9c957: 1500 transactions in 736 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 92 plain on 3.4.1: 1500 transactions in 736 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 93 burn: 260 escrows, 158 owned by listed wallets
+seed 93 plain: 260 escrows, 158 owned by listed wallets
+seed 93 burn on 0.0.0-dev+52a8b31: 1503 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 23,543.612421 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 93 plain on 0.0.0-dev+52a8b31: 1500 transactions in 705 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 93 plain on 0.0.0-base+4d9c957: 1500 transactions in 705 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 93 plain on 3.4.1: 1500 transactions in 705 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 94 burn: 260 escrows, 160 owned by listed wallets
+seed 94 plain: 260 escrows, 160 owned by listed wallets
+seed 94 burn on 0.0.0-dev+52a8b31: 1500 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 29,600.841210 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 94 plain on 0.0.0-dev+52a8b31: 1501 transactions in 692 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 94 plain on 0.0.0-base+4d9c957: 1501 transactions in 692 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 94 plain on 3.4.1: 1501 transactions in 692 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 95 burn: 260 escrows, 170 owned by listed wallets
+seed 95 plain: 260 escrows, 170 owned by listed wallets
+seed 95 burn on 0.0.0-dev+52a8b31: 1501 transactions in 709 ledgers, 0 mismatches, 0 audit problems, burned 28,022.588483 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 95 plain on 0.0.0-dev+52a8b31: 1502 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 95 plain on 0.0.0-base+4d9c957: 1502 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 95 plain on 3.4.1: 1502 transactions in 717 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 96 burn: 260 escrows, 157 owned by listed wallets
+seed 96 plain: 260 escrows, 157 owned by listed wallets
+seed 96 burn on 0.0.0-dev+52a8b31: 1500 transactions in 724 ledgers, 0 mismatches, 0 audit problems, burned 25,941.867359 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 96 plain on 0.0.0-dev+52a8b31: 1502 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 96 plain on 0.0.0-base+4d9c957: 1502 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 96 plain on 3.4.1: 1502 transactions in 715 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 97 burn: 260 escrows, 163 owned by listed wallets
+seed 97 plain: 260 escrows, 163 owned by listed wallets
+seed 97 burn on 0.0.0-dev+52a8b31: 1501 transactions in 710 ledgers, 0 mismatches, 0 audit problems, burned 22,238.956705 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 97 plain on 0.0.0-dev+52a8b31: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 97 plain on 0.0.0-base+4d9c957: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 97 plain on 3.4.1: 1500 transactions in 722 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 98 burn: 260 escrows, 161 owned by listed wallets
+seed 98 plain: 260 escrows, 161 owned by listed wallets
+seed 98 burn on 0.0.0-dev+52a8b31: 1501 transactions in 718 ledgers, 0 mismatches, 0 audit problems, burned 19,280.739514 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 98 plain on 0.0.0-dev+52a8b31: 1501 transactions in 738 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 98 plain on 0.0.0-base+4d9c957: 1501 transactions in 738 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 98 plain on 3.4.1: 1501 transactions in 738 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 99 burn: 260 escrows, 168 owned by listed wallets
+seed 99 plain: 260 escrows, 168 owned by listed wallets
+seed 99 burn on 0.0.0-dev+52a8b31: 1501 transactions in 738 ledgers, 0 mismatches, 0 audit problems, burned 26,277.965146 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 99 plain on 0.0.0-dev+52a8b31: 1501 transactions in 721 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 99 plain on 0.0.0-base+4d9c957: 1501 transactions in 721 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 99 plain on 3.4.1: 1501 transactions in 721 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 100 burn: 260 escrows, 164 owned by listed wallets
+seed 100 plain: 260 escrows, 164 owned by listed wallets
+seed 100 burn on 0.0.0-dev+52a8b31: 1500 transactions in 726 ledgers, 0 mismatches, 0 audit problems, burned 20,150.915962 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 100 plain on 0.0.0-dev+52a8b31: 1500 transactions in 730 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 100 plain on 0.0.0-base+4d9c957: 1500 transactions in 730 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+seed 100 plain on 3.4.1: 1500 transactions in 730 ledgers, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+   log: 0 invariant failures, 0 fatal, 0 errors
+runs 400, transactions 600329, failed runs 0, seeds compared between builds 100, seeds that differ 0 -> PASS
+all server logs together: 0 invariant failures, 0 fatal, 0 errors

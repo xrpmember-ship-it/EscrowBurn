@@ -1,0 +1,28 @@
+validator 1: xrpld version 3.5.0-rc1+escrowburn.6fc9450
+validator 2: xrpld version 3.5.0-rc1+escrowburn.6fc9450
+validator 3: xrpld version 3.5.0-rc1+escrowburn.6fc9450
+validator 4: xrpld version 3.5.0-rc1+escrowburn.6fc9450
+validator 5: xrpld version 3.5.0-rc1+escrowburn.6fc9450
+seed 501 burn: 260 escrows, 154 owned by listed wallets
+5 validators started
+validators 5: proposing 5
+validated ledger 203 to 203; 5 are on 203 with 1 hash(es); quorum 4; peers per validator 4 to 4
+processes: 5
+memory (rss, counts shared pages): 459 MB in total, 92 MB largest; cpu since start: 5% of one core in total; threads: 120
+machine: 768 MB used, 7078 MB available of 7847 MB
+network files: 2.9M; drive C: free 5353M
+load average: 0.60, 1.51, 1.76
+=== 20:09:36 random transactions for 7200 seconds
+seed 501 burn on 3.5.0-rc1+escrowburn.6fc9450: 26960 transactions in 1923 groups, 0 mismatches, 0 audit problems, burned 30,751.273847 XRP -> PASS
+=== 22:09:38 done
+validators 5: proposing 5
+validated ledger 2556 to 2556; 5 are on 2556 with 1 hash(es); quorum 4; peers per validator 4 to 4
+processes: 5
+memory (rss, counts shared pages): 1122 MB in total, 237 MB largest; cpu since start: 20% of one core in total; threads: 120
+machine: 1256 MB used, 6591 MB available of 7847 MB
+network files: 610M; drive C: free 4862M
+load average: 1.12, 0.97, 1.08
+validators running: 5 of 5; all agree on ledger 2556: True; builds: ['3.5.0-rc1+escrowburn.6fc9450']
+logs: {'v1': (0, 0, 0), 'v2': (0, 0, 0), 'v3': (0, 0, 0), 'v4': (0, 0, 0), 'v5': (0, 0, 0)}
+RESULT: PASS - 26960 transactions, 0 mismatches, 0 audit problems
+stopped

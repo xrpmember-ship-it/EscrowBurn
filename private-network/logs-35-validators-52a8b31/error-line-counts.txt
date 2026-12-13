@@ -1,0 +1,9 @@
+Lines of the 35 server logs (net35/v1 to v35, debug.log) that are errors, fatal messages or invariant failures.
+Searched for ':ERR ', ':FTL ' and 'Invariant failed' on 2026-11-25 after the run.
+
+error lines:       0
+fatal lines:       0
+invariant failures: 0
+warning lines:     3457
+all lines:         827523
+log files read:    35

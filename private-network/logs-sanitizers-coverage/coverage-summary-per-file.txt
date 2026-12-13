@@ -1,0 +1,20 @@
+File '~/xrpburn/rippled/src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp'
+Lines executed:87.45% of 239
+Branches executed:90.88% of 680
+Taken at least once:56.03% of 680
+Calls executed:83.90% of 2093
+File '~/xrpburn/rippled/src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp'
+Lines executed:53.12% of 96
+Branches executed:71.17% of 222
+Taken at least once:40.99% of 222
+Calls executed:59.19% of 838
+File '~/xrpburn/rippled/src/libxrpl/tx/invariants/InvariantCheck.cpp'
+Lines executed:93.77% of 787
+Branches executed:89.29% of 2316
+Taken at least once:56.52% of 2316
+Calls executed:80.85% of 4668
+File '~/xrpburn/rippled/src/libxrpl/protocol/BurnedEscrowAccounts.cpp'
+Lines executed:78.95% of 19
+Branches executed:71.43% of 56
+Taken at least once:44.64% of 56
+Calls executed:58.43% of 89

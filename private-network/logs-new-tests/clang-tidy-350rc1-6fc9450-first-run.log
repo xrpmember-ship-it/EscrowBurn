@@ -1,0 +1,31 @@
+##### tidy: clang-tidy on the changed translation units of 3.5.0-rc1+escrowburn.6fc9450, started 2026-11-28_11:20:26 UTC
+differences between the branch tip and the stock tree: 0
+  LLVM version 23.1.4
+.clang-tidy: sha256 f83b35fba1d5eef532966553508dddfd5fd7fa7a300a3e51d2f6d17dff4d7dcb
+src/libxrpl/protocol/BurnedEscrowAccounts.cpp: exit 1 in 9 s, 1 diagnostics, C: free 2923 MB
+~/xrpburn/rippled-base/src/libxrpl/protocol/BurnedEscrowAccounts.cpp:7:1: error: included header STAccount.h is not used directly [misc-include-cleaner,-warnings-as-errors]
+16283 warnings generated.
+Suppressed 16441 warnings (16282 in non-user code, 159 NOLINT).
+src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp: exit 1 in 13 s, 1 diagnostics, C: free 2911 MB
+~/xrpburn/rippled-base/.build/modules/xrpl.libxrpl.tx/xrpl/tx/ApplyContext.h:147:26: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+25472 warnings generated.
+Suppressed 25884 warnings (25471 in non-user code, 413 NOLINT).
+src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp: exit 1 in 12 s, 1 diagnostics, C: free 2889 MB
+~/xrpburn/rippled-base/.build/modules/xrpl.libxrpl.tx/xrpl/tx/ApplyContext.h:147:26: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+25340 warnings generated.
+Suppressed 25746 warnings (25339 in non-user code, 407 NOLINT).
+src/libxrpl/tx/invariants/InvariantCheck.cpp: exit 0 in 10 s, 0 diagnostics, C: free 2879 MB
+19330 warnings generated.
+Suppressed 19724 warnings (19330 in non-user code, 394 NOLINT).
+src/test/jtx/impl/escrow.cpp: exit 0 in 17 s, 0 diagnostics, C: free 2870 MB
+27530 warnings generated.
+Suppressed 28493 warnings (27530 in non-user code, 963 NOLINT).
+src/test/app/EscrowBurn_test.cpp: exit 1 in 20 s, 1 diagnostics, C: free 2874 MB
+~/xrpburn/rippled-base/.build/modules/xrpl.libxrpl.tx/xrpl/tx/ApplyContext.h:147:26: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+29272 warnings generated.
+Suppressed 30261 warnings (29271 in non-user code, 990 NOLINT).
+src/tests/libxrpl/protocol/BurnedEscrowAccounts.cpp: exit 0 in 8 s, 0 diagnostics, C: free 2861 MB
+16721 warnings generated.
+Suppressed 16882 warnings (16721 in non-user code, 161 NOLINT).
+clang-tidy: 7 translation units, 4 diagnostics, 4 not clean; logs in ~/xrpburn/tidy-350rc1-6fc9450
+##### stage tidy ended with 1 at 2026-11-28_11:21:57 UTC

@@ -1,0 +1,113 @@
+##### base: upstream 3.5.0 without the amendment, started 2026-12-12_16:19:38 UTC
+extracted into rippled-base: 2260 files, 4 with CR line ends, EscrowBurn mentioned in 0 files
+xrpl-rpc-spec/0.1.28: Downloaded package revision b070c3d63d5ecb9d4f0f3831f01beaee
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+Install finished successfully
+conan install exit code: 0
+-- Using explicitly provided '3.5.0' as xrpld version
+-- Build version: 3.5.0
+CMAKE_BUILD_TYPE:STRING=Release
+assert:STRING=OFF
+tests:STRING=ON
+xrpld:STRING=ON
+attempt 1 with 2 jobs, C: free 9924 MB, 2026-12-12_16:21:37 UTC
+build exit code: 0 at 2026-12-12_18:06:55 UTC
+[1033/1034] Linking CXX executable xrpld
+base with unit tests: xrpld version 3.5.0 | sha256 e5e83f9d2d12ec9dd7e9b3dba98d91b644744bef5767381ba25aeddbd14df40a | 1908180952 bytes
+9.0G
+C:\             238G  230G  7.9G  97% /mnt/c
+stripped copy xrpld-350: sha256 526b90d43da2662e08d828f10f15017e359468e651bce01e6dd6c32623428903, knows EscrowBurn: 0
+all Beast suites: exit 0, 402 s, log all.log
+   32.9s xrpl.app.NFTokenDisallowIncoming
+402.2s, 268 suites, 5479 cases, 1349355 tests total, 0 failures
+all xrpl_tests cases: exit 0, 23 s
+[==========] Running 1320 tests from 265 test suites.
+[==========] 1320 tests from 265 test suites ran. (23305 ms total)
+[  PASSED  ] 1319 tests.
+escrow and invariant suites:
+0> xrpl.app.EscrowSmart had 0 failures.
+3> xrpl.app.Escrow had 0 failures.
+3> xrpl.app.InvariantsAMM had 0 failures.
+3> xrpl.app.InvariantsEscrowNFT had 0 failures.
+1> xrpl.app.InvariantsMisc had 0 failures.
+3> xrpl.app.InvariantsMPT had 0 failures.
+3> xrpl.app.InvariantsTransactionProposal had 0 failures.
+1> xrpl.app.InvariantsPermissioned had 0 failures.
+3> xrpl.app.InvariantsTrustLine had 0 failures.
+2> xrpl.app.InvariantsPseudoAccount had 0 failures.
+1> xrpl.app.InvariantsVault had 0 failures.
+0> xrpl.app.EscrowToken had 0 failures.
+unit tests finished at 2026-12-12_18:16:18 UTC: Beast 0, gtest 0
+##### stock: 3.5.0+escrowburn.1cb8ea4, started 2026-12-12_18:16:19 UTC
+extracted into src-escrowburn-350: 2264 files, 4 with CR line ends, EscrowBurn mentioned in 9 files
+  copied API-CHANGELOG.md
+  copied include/xrpl/tx/invariants/InvariantCheck.h
+  copied include/xrpl/protocol/BurnedEscrowAccounts.h
+  copied include/xrpl/protocol/detail/features.macro
+  copied src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp
+  copied src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp
+  copied src/libxrpl/tx/invariants/InvariantCheck.cpp
+  copied src/libxrpl/protocol/BurnedEscrowAccounts.cpp
+  copied src/tests/libxrpl/protocol/BurnedEscrowAccounts.cpp
+  copied src/test/jtx/impl/escrow.cpp
+  copied src/test/jtx/escrow.h
+  copied src/test/app/EscrowBurn_test.cpp
+files copied: 12
+differences left between the branch tip and the build tree: 0
+-- Using explicitly provided '3.5.0+escrowburn.1cb8ea4' as xrpld version
+-- Build version: 3.5.0+escrowburn.1cb8ea4
+CMAKE_BUILD_TYPE:STRING=Release
+assert:STRING=OFF
+tests:STRING=ON
+xrpld:STRING=ON
+attempt 1 with 2 jobs, C: free 7483 MB, 2026-12-12_18:17:37 UTC
+build exit code: 0 at 2026-12-12_19:17:08 UTC
+[417/418] Linking CXX executable xrpld
+stock with unit tests: xrpld version 3.5.0+escrowburn.1cb8ea4 | sha256 8ee4654e83f14b7a95ef7bc20d2c6906b2863b6fb06e7cbeaf7d184f979f0764 | 1912620288 bytes
+9.0G
+C:\             238G  232G  5.7G  98% /mnt/c
+all Beast suites: exit 0, 369 s, log all.log
+   28.8s xrpl.app.ConfidentialTransferExtended
+367.4s, 269 suites, 5541 cases, 1351775 tests total, 0 failures
+all xrpl_tests cases: exit 0, 24 s
+[==========] Running 1323 tests from 266 test suites.
+[==========] 1323 tests from 266 test suites ran. (23610 ms total)
+[  PASSED  ] 1322 tests.
+escrow and invariant suites:
+1> xrpl.app.EscrowBurn had 0 failures.
+3> xrpl.app.EscrowSmart had 0 failures.
+2> xrpl.app.Escrow had 0 failures.
+2> xrpl.app.InvariantsAMM had 0 failures.
+2> xrpl.app.InvariantsEscrowNFT had 0 failures.
+3> xrpl.app.InvariantsMisc had 0 failures.
+2> xrpl.app.InvariantsMPT had 0 failures.
+0> xrpl.app.InvariantsPermissioned had 0 failures.
+2> xrpl.app.InvariantsTransactionProposal had 0 failures.
+0> xrpl.app.InvariantsTrustLine had 0 failures.
+3> xrpl.app.InvariantsPseudoAccount had 0 failures.
+2> xrpl.app.InvariantsVault had 0 failures.
+1> xrpl.app.EscrowToken had 0 failures.
+unit tests finished at 2026-12-12_19:24:43 UTC: Beast 0, gtest 0
+##### variant: 3.5.0+escrowburn.1cb8ea4 with assertions and reduced memory blocks, started 2026-12-12_19:24:43 UTC
+extracted into rippled: 2264 files, 4 with CR line ends, EscrowBurn mentioned in 9 files
+patching file include/xrpl/shamap/SHAMapItem.h
+Hunk #1 succeeded at 108 (offset 6 lines).
+files that differ from the branch tip (one expected):
+Files ~/xrpburn/src-escrowburn-350/include/xrpl/shamap/SHAMapItem.h and ~/xrpburn/rippled/include/xrpl/shamap/SHAMapItem.h differ
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+Install finished successfully
+conan install exit code: 0
+-- Using explicitly provided '3.5.0+escrowburn.1cb8ea4' as xrpld version
+-- Build version: 3.5.0+escrowburn.1cb8ea4
+CMAKE_BUILD_TYPE:STRING=Release
+assert:STRING=ON
+tests:STRING=ON
+xrpld:STRING=ON
+attempt 1 with 2 jobs, C: free 5398 MB, 2026-12-12_19:25:00 UTC
+drive C: down to 274 MB at 2026-12-12_19:43:12, interrupting
+attempt 2 with 1 jobs, C: free 3198 MB, 2026-12-12_19:44:22 UTC
+drive C: down to 253 MB at 2026-12-12_19:51:35, interrupting
+space did not come back: 5 MB
+build exit code: 130 at 2026-12-12_20:01:37 UTC
+ninja: build stopped: interrupted by user.
+##### stage all ended with 1 at 2026-12-12_20:01:37 UTC

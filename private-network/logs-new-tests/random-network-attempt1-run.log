@@ -1,0 +1,46 @@
+##### 14:33:58 randomized test on a network, amendment enabled (5 validators, test variant, 2 hours)
+started 2026-11-20 11:33:58 UTC
+5 validators; validator 1 dials: 2 3 4 5 
+validator 1: xrpld version 0.0.0-dev+dd183c5
+validator 2: xrpld version 0.0.0-dev+dd183c5
+validator 3: xrpld version 0.0.0-dev+dd183c5
+validator 4: xrpld version 0.0.0-dev+dd183c5
+validator 5: xrpld version 0.0.0-dev+dd183c5
+seed 501 burn: 260 escrows, 154 owned by listed wallets
+5 validators started
+validators 5: proposing 5
+validated ledger 203 to 203; 5 are on 203 with 1 hash(es); quorum 4; peers per validator 4 to 4
+processes: 5
+memory (rss, counts shared pages): 457 MB in total, 92 MB largest; cpu since start: 5% of one core in total; threads: 120
+machine: 862 MB used, 6984 MB available of 7847 MB
+network files: 2.9M; drive C: free 10174M
+load average: 0.79, 1.68, 1.79
+=== 11:35:11 random transactions for 7200 seconds
+Traceback (most recent call last):
+  File "private-network/random_test.py", line 517, in <module>
+    run(a[1], a[2], int(a[3]), 0, a[5], seconds=int(a[4]))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "private-network/random_test.py", line 431, in run
+    want = m.apply(op)
+  File "private-network/random_test.py", line 179, in apply
+    getattr(self, "_" + kind)(op, check_only=False)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "private-network/random_test.py", line 244, in _create
+    "owner": op["signer"], "seq": op["sequence"], "dest": op["dest"], "drops": op["drops"],
+                                  ~~^^^^^^^^^^^^
+KeyError: 'sequence'
+=== 12:03:01 done
+validators 5: proposing 5
+validated ledger 752 to 752; 5 are on 752 with 1 hash(es); quorum 4; peers per validator 4 to 4
+processes: 5
+memory (rss, counts shared pages): 845 MB in total, 175 MB largest; cpu since start: 18% of one core in total; threads: 120
+machine: 1261 MB used, 6586 MB available of 7847 MB
+network files: 169M; drive C: free 10000M
+load average: 0.64, 0.63, 0.82
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '~/xrpburn/netrandom-burn/random-result.json'
+stopped
+run exit code: 0
+finished 2026-11-20 12:03:06 UTC
+

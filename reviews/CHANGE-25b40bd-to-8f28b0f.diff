@@ -1,0 +1,419 @@
+diff --git a/src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp b/src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp
+index 2ca0b7ce4..8e3b74caf 100644
+--- a/src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp
++++ b/src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp
+@@ -326,6 +326,14 @@ burnEscrow(ApplyContext& ctx, EscrowEntryW& escrow)
+     if (auto const ter = checkEscrowCondition(ctx, *escrow); !isTesSuccess(ter))
+         return ter;
+ 
++    // An ordinary finish rejects an expired credential while it checks the
++    // destination's deposit authorization. A burn skips that check, so the
++    // expiry has to be looked at here: a transaction that names a credential
++    // is refused once it has expired, whatever the transaction does.
++    if (auto const ter = cleanupExpiredCredentials(ctx.tx, ctx.view(), ctx.journal);
++        !isTesSuccess(ter))
++        return ter;
++
+     AccountID const account = (*escrow)[sfAccount];
+ 
+     if (!ctx.view().dirRemove(
+diff --git a/src/test/app/EscrowBurn_test.cpp b/src/test/app/EscrowBurn_test.cpp
+index 9a4385c0f..0138ae665 100644
+--- a/src/test/app/EscrowBurn_test.cpp
++++ b/src/test/app/EscrowBurn_test.cpp
+@@ -8,6 +8,8 @@
+ #include <test/jtx/fee.h>
+ #include <test/jtx/flags.h>
+ #include <test/jtx/mpt.h>
++#include <test/jtx/pay.h>
++#include <test/jtx/sig.h>
+ #include <test/jtx/ter.h>
+ 
+ #include <xrpld/app/ledger/LedgerMaster.h>
+@@ -22,6 +24,7 @@
+ #include <xrpl/ledger/ApplyView.h>
+ #include <xrpl/ledger/Ledger.h>
+ #include <xrpl/ledger/OpenView.h>
++#include <xrpl/ledger/ReadView.h>
+ #include <xrpl/ledger/Sandbox.h>
+ #include <xrpl/ledger/helpers/DirectoryHelpers.h>
+ #include <xrpl/protocol/AccountID.h>
+@@ -30,6 +33,7 @@
+ #include <xrpl/protocol/Fees.h>
+ #include <xrpl/protocol/Indexes.h>
+ #include <xrpl/protocol/Keylet.h>
++#include <xrpl/protocol/LedgerFormats.h>
+ #include <xrpl/protocol/SField.h>
+ #include <xrpl/protocol/STAmount.h>
+ #include <xrpl/protocol/STLedgerEntry.h>
+@@ -61,13 +65,19 @@ namespace xrpl::test {
+  * Tests of the EscrowBurn amendment.
+  *
+  * The amendment names real accounts, and no test holds their keys, so an
+- * escrow owned by one of them cannot be created with an EscrowCreate. The
+- * tests write the owner's account root and the escrow straight into a ledger
+- * instead ("planting"), then finish or cancel it from an ordinary account,
+- * which the protocol allows for anyone.
++ * escrow owned by one of them cannot be created with an EscrowCreate signed
++ * by its owner. Most cases write the owner's account root and the escrow
++ * straight into a ledger instead ("planting"), then finish or cancel it from
++ * an ordinary account, which the protocol allows for anyone.
+  *
+  * Planted state lives in the open ledger only and is lost when it closes, so
+- * each case plants and then submits without closing in between.
++ * each case plants and then submits without closing in between. A planted
++ * balance is not taken from any other account, so these cases check how a
++ * transaction changes the XRP supply and not the supply itself.
++ *
++ * testLifecycle plants nothing but a regular key: the account is funded by a
++ * Payment and its escrow is made by an EscrowCreate, and the case checks that
++ * the ledger's XRP still adds up after the burn.
+  *
+  * The suite derives from InvariantsBase for its invariant-check harness.
+  */
+@@ -110,8 +120,9 @@ class EscrowBurn_test : public InvariantsBase
+         return time->time_since_epoch().count();
+     }
+ 
+-    // Writes an account root for an account that no transaction can fund,
+-    // because the test cannot sign for it.
++    // Writes the account root of a listed account. A Payment could create the
++    // account as well, and testLifecycle does that. Planting keeps the other
++    // cases to one open ledger each.
+     static void
+     plantAccount(ApplyView& view, AccountID const& id)
+     {
+@@ -192,6 +203,51 @@ class EscrowBurn_test : public InvariantsBase
+         });
+     }
+ 
++    // Gives an existing account a regular key that the test holds, so that the
++    // test can send transactions signed for a listed account. Nothing else
++    // about the account is written by hand.
++    static void
++    plantRegularKey(OpenView& base, AccountID const& id, AccountID const& key)
++    {
++        Sandbox view(&base, TapNone);
++
++        auto const root = view.peek(keylet::account(id));
++        if (!root)
++            Throw<std::runtime_error>("plantRegularKey: the account does not exist");
++        (*root)[sfRegularKey] = key;
++        view.update(root);
++
++        view.apply(base);
++    }
++
++    // Adds up the XRP held by every entry of a ledger. The sum equals the
++    // total in the ledger's header unless XRP was created, or destroyed
++    // without being taken off that total.
++    static XRPAmount
++    totalXrp(ReadView const& view)
++    {
++        XRPAmount total{0};
++        for (auto const& sle : view.sles)
++        {
++            switch (sle->getType())
++            {
++                case ltACCOUNT_ROOT:
++                    total += (*sle)[sfBalance].xrp();
++                    break;
++                case ltESCROW:
++                    if (isXRP((*sle)[sfAmount]))
++                        total += (*sle)[sfAmount].xrp();
++                    break;
++                case ltPAYCHAN:
++                    total += ((*sle)[sfAmount] - (*sle)[sfBalance]).xrp();
++                    break;
++                default:
++                    break;
++            }
++        }
++        return total;
++    }
++
+     // Takes the escrow out of the ledger the way EscrowFinish does, and either
+     // delivers its XRP or lets it vanish.
+     static bool
+@@ -471,6 +527,132 @@ class EscrowBurn_test : public InvariantsBase
+             dropsBefore - first.amount.xrp() - second.amount.xrp() - batchFee);
+     }
+ 
++    void
++    testBatchRollback(FeatureBitset features)
++    {
++        testcase("A Batch that fails takes its burn back");
++
++        using namespace jtx;
++
++        Env env(*this, features);
++        Account const alice{"alice"};
++        Account const bob{"bob"};
++        auto const times = setup(env, alice, bob);
++
++        auto const closed = env.app().getLedgerMaster().getClosedLedger();
++        auto const next = std::make_shared<Ledger>(*closed, env.app().getTimeKeeper().closeTime());
++
++        EscrowSpec const spec{
++            .owner = burnOwner(),
++            .dest = bob.id(),
++            .amount = XRP(1000),
++            .finishAfter = times.future,
++        };
++
++        // The first inner transaction burns the escrow. The second names an
++        // escrow that does not exist and fails, so the whole Batch must leave
++        // nothing behind: the XRP the first one destroyed has to come back.
++        auto const seq = env.seq(alice);
++        auto const batchFee = batch::calcBatchFee(env, 0, 2);
++        auto const jt = env.jt(
++            batch::outer(alice, seq, batchFee, tfAllOrNothing),
++            batch::Inner(escrow::finish(alice.id(), spec.owner, spec.seq), seq + 1),
++            batch::Inner(escrow::finish(alice.id(), spec.owner, spec.seq + 1), seq + 2));
++        auto const dropsBefore = next->header().drops;
++        {
++            OpenView accum(&*next);
++            plantEscrow(accum, spec);
++
++            BEAST_EXPECT(
++                applyTransaction(env.app(), accum, *jt.stx, true, TapNone, env.journal) ==
++                ApplyTransactionResult::Success);
++
++            accum.apply(*next);
++        }
++
++        BEAST_EXPECT(next->exists(spec.key()));
++        auto const owner = next->read(keylet::account(spec.owner));
++        BEAST_EXPECT(owner && (*owner)[sfOwnerCount] == 1);
++        BEAST_EXPECT(next->header().drops == dropsBefore - batchFee);
++    }
++
++    void
++    testLifecycle(FeatureBitset features)
++    {
++        testcase("An escrow made by EscrowCreate is burned and the supply adds up");
++
++        using namespace jtx;
++
++        Env env(*this, features);
++        Account const alice{"alice"};
++        Account const bob{"bob"};
++        // Stands in for the key the owner of a listed account signs with.
++        Account const key{"listedKey"};
++        auto const times = setup(env, alice, bob);
++
++        AccountID const listed = burnOwner();
++        STAmount const funded = XRP(2000);
++        STAmount const escrowed = XRP(500);
++
++        // The account comes into being the ordinary way, by a payment to it.
++        env(pay(alice.id(), listed, funded));
++        env.close();
++
++        auto const closed = env.app().getLedgerMaster().getClosedLedger();
++        auto const next = std::make_shared<Ledger>(*closed, env.app().getTimeKeeper().closeTime());
++        BEAST_EXPECT(totalXrp(*closed) == closed->header().drops);
++
++        auto const rootBefore = closed->read(keylet::account(listed));
++        if (!BEAST_EXPECT(rootBefore))
++            return;
++        std::uint32_t const escrowSeq = (*rootBefore)[sfSequence];
++        auto const escrowKey = keylet::escrow(listed, SeqProxy::rawSequence(escrowSeq));
++
++        auto const baseFee = next->fees().base;
++        // The owner pays for its EscrowCreate, and nothing after that.
++        auto const ownerLeft = funded.xrp() - escrowed.xrp() - baseFee;
++        auto const create = env.jt(
++            escrow::create(listed, bob.id(), escrowed),
++            escrow::kFinishTime(times.future),
++            Sig(key));
++        auto const finish = env.jt(escrow::finish(alice.id(), listed, escrowSeq));
++        auto const dropsBefore = next->header().drops;
++        {
++            OpenView accum(&*next);
++            plantRegularKey(accum, listed, key.id());
++
++            auto const created = xrpl::apply(env.app(), accum, *create.stx, TapNone, env.journal);
++            BEAST_EXPECT(isTesSuccess(created.ter));
++            BEAST_EXPECT(created.applied);
++
++            // EscrowCreate took the XRP from the owner, counted the escrow
++            // against its reserve and listed it with the destination.
++            auto const escrow = accum.read(escrowKey);
++            BEAST_EXPECT(escrow && escrow->isFieldPresent(sfDestinationNode));
++            auto const root = accum.read(keylet::account(listed));
++            BEAST_EXPECT(root && (*root)[sfOwnerCount] == 1);
++            BEAST_EXPECT(root && (*root)[sfBalance].xrp() == ownerLeft);
++
++            // Ten years before its finish time, by an account that has nothing
++            // to do with it.
++            auto const burned = xrpl::apply(env.app(), accum, *finish.stx, TapNone, env.journal);
++            BEAST_EXPECT(isTesSuccess(burned.ter));
++            BEAST_EXPECT(burned.applied);
++
++            accum.apply(*next);
++        }
++
++        BEAST_EXPECT(!next->exists(escrowKey));
++        auto const rootAfter = next->read(keylet::account(listed));
++        BEAST_EXPECT(rootAfter && (*rootAfter)[sfOwnerCount] == 0);
++        BEAST_EXPECT(rootAfter && (*rootAfter)[sfBalance].xrp() == ownerLeft);
++
++        // The escrowed XRP and the two fees left the supply, and what the
++        // ledger's entries hold is exactly what its header says exists.
++        BEAST_EXPECT(next->header().drops == dropsBefore - escrowed.xrp() - baseFee - baseFee);
++        BEAST_EXPECT(totalXrp(*next) == next->header().drops);
++    }
++
+     // Plants a token escrow of a listed owner that is still locked, and
+     // finishes it. Only the burn path ignores the lock, and it must not take a
+     // token escrow, so the ordinary finish has to answer and refuse.
+@@ -488,14 +670,16 @@ class EscrowBurn_test : public InvariantsBase
+             OpenView accum(&*next);
+             plantEscrow(accum, spec);
+ 
++            // Refused with the fee charged, and nothing else.
+             auto const result = xrpl::apply(env.app(), accum, *jt.stx, TapNone, env.journal);
+             BEAST_EXPECT(result.ter == tecNO_PERMISSION);
++            BEAST_EXPECT(result.applied);
+ 
+             accum.apply(*next);
+         }
+ 
+         BEAST_EXPECT(next->exists(spec.key()));
+-        BEAST_EXPECT(next->header().drops >= dropsBefore - next->fees().base);
++        BEAST_EXPECT(next->header().drops == dropsBefore - next->fees().base);
+     }
+ 
+     void
+@@ -621,13 +805,14 @@ class EscrowBurn_test : public InvariantsBase
+         auto const times = setup(env, alice, bob);
+ 
+         // Past its cancel time: an ordinary escrow could now only be
+-        // cancelled, which would return the XRP to its owner.
++        // cancelled, which would return the XRP to its owner. The cancel time
++        // is later than the finish time, as EscrowCreate requires.
+         EscrowSpec const spec{
+             .owner = burnOwner(),
+             .dest = bob.id(),
+             .amount = XRP(1000),
+             .finishAfter = times.past,
+-            .cancelAfter = times.past,
++            .cancelAfter = times.past + std::chrono::seconds{1},
+         };
+         plantEscrow(env, spec);
+ 
+@@ -745,6 +930,70 @@ class EscrowBurn_test : public InvariantsBase
+         BEAST_EXPECT(env.balance(bob) == bobBefore);
+     }
+ 
++    void
++    testExpiredCredential(FeatureBitset features)
++    {
++        testcase("An expired credential stops a burn");
++
++        using namespace jtx;
++
++        Env env(*this, features);
++        Account const alice{"alice"};
++        Account const bob{"bob"};
++        Account const zelda{"zelda"};
++        auto const times = setup(env, alice, bob, zelda);
++        auto const baseFee = env.current()->fees().base;
++
++        // Accepted while it is valid. Each close moves the clock by ten
++        // seconds, so it has expired by the time of the finish.
++        char const credType[] = "abcde";
++        auto create = credentials::create(alice, zelda, credType);
++        std::uint32_t const expiration =
++            env.current()->header().parentCloseTime.time_since_epoch().count() + 25;
++        create[sfExpiration.jsonName] = expiration;
++        env(create);
++        env(credentials::accept(alice, zelda, credType));
++        env.close();
++        auto const jv = credentials::ledgerEntry(env, alice, zelda, credType);
++        std::string const credIdx = jv[jss::result][jss::index].asString();
++        env.close();
++        env.close();
++        env.close();
++
++        auto const credKey = credentials::keylet(alice, zelda, credType);
++        BEAST_EXPECT(env.le(credKey));
++
++        EscrowSpec const spec{
++            .owner = burnOwner(),
++            .dest = bob.id(),
++            .amount = XRP(1000),
++            .finishAfter = times.future,
++        };
++        plantEscrow(env, spec);
++
++        // An ordinary finish finds the expired credential while it checks the
++        // destination's deposit authorization. A burn skips that check and
++        // must refuse all the same: the escrow stays, the fee is charged, and
++        // the expired credential is removed as by any other transaction.
++        auto const aliceBefore = env.balance(alice);
++        auto const ownerBefore = balance(env, spec.owner);
++        env(escrow::finish(alice.id(), spec.owner, spec.seq),
++            credentials::Ids({credIdx}),
++            Ter(tecEXPIRED));
++        BEAST_EXPECT(env.le(spec.key()));
++        BEAST_EXPECT(ownerCount(env, spec.owner) == 1);
++        BEAST_EXPECT(balance(env, spec.owner) == ownerBefore);
++        BEAST_EXPECT(env.balance(alice) == aliceBefore - drops(baseFee));
++        BEAST_EXPECT(!env.le(credKey));
++
++        // The credential was never needed, so the same finish without it burns
++        // the escrow.
++        auto const bobBefore = env.balance(bob);
++        env(escrow::finish(alice.id(), spec.owner, spec.seq));
++        BEAST_EXPECT(!env.le(spec.key()));
++        BEAST_EXPECT(env.balance(bob) == bobBefore);
++    }
++
+     void
+     testBytecode(FeatureBitset features)
+     {
+@@ -764,13 +1013,15 @@ class EscrowBurn_test : public InvariantsBase
+ 
+         // Nothing in this build can run a release function, so an ordinary
+         // escrow that carries one cannot be finished at all. The content
+-        // does not matter here.
++        // does not matter here. EscrowCreate gives such an escrow a cancel
++        // time, so this one has it too.
+         static constexpr std::array<std::uint8_t, 64> kCode{0x00, 0x61, 0x73, 0x6D, 0x01};
+         EscrowSpec const spec{
+             .owner = burnOwner(),
+             .dest = bob.id(),
+             .amount = XRP(1000),
+             .finishAfter = times.future,
++            .cancelAfter = times.future + std::chrono::seconds{1},
+             .bytecode = makeSlice(kCode),
+         };
+         plantEscrow(env, spec);
+@@ -932,7 +1183,7 @@ class EscrowBurn_test : public InvariantsBase
+             .dest = bob.id(),
+             .amount = XRP(3000),
+             .finishAfter = times.past,
+-            .cancelAfter = times.past,
++            .cancelAfter = times.past + std::chrono::seconds{1},
+             .seq = 9,
+         };
+         plantEscrow(env, locked);
+@@ -1098,6 +1349,8 @@ class EscrowBurn_test : public InvariantsBase
+         testSupply(features);
+         testBatch(features);
+         testBatchSigners(features);
++        testBatchRollback(features);
++        testLifecycle(features);
+         testTokenEscrow(features);
+         testMPTEscrow(features);
+         testDestination(features);
+@@ -1105,6 +1358,7 @@ class EscrowBurn_test : public InvariantsBase
+         testUnlocked(features);
+         testCondition(features);
+         testCredentials(features);
++        testExpiredCredential(features);
+         if (features[featureSmartEscrow])
+             testBytecode(features);
+         // An object can only name a sponsor once the Sponsor amendment is on.

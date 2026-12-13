@@ -1,0 +1,49 @@
+all Beast suites: exit 0, 365 s
+   27.3s xrpl.app.SHAMapStore
+   26.9s xrpl.tx.LoanLifecycle
+365.1s, 258 suites, 5376 cases, 1304054 tests total, 0 failures
+53:3> xrpl.app.Flow had 0 failures.
+57:2> xrpl.app.AccountDelete had 0 failures.
+94:1> xrpl.app.TheoreticalQuality had 0 failures.
+151:3> xrpl.app.FlowMPT had 0 failures.
+172:3> xrpl.app.NFTokenAuth had 0 failures.
+192:0> xrpl.app.NFTokenBurn had 0 failures.
+272:1> xrpl.app.NFTokenAllFeatures had 0 failures.
+333:3> xrpl.app.NFTokenBaseUtil had 0 failures.
+367:0> xrpl.app.NFTokenDisallowIncoming had 0 failures.
+539:1> xrpl.app.NFTokenWOMintOffer had 0 failures.
+594:0> xrpl.app.OfferBaseUtil had 0 failures.
+607:3> xrpl.app.NFTokenWOModify had 0 failures.
+670:1> xrpl.app.ReducedOffer had 0 failures.
+728:2> xrpl.app.MPToken had 0 failures.
+962:3> xrpl.tx.OfferMPT had 0 failures.
+966:0> xrpl.app.ValidatorSite had 0 failures.
+1026:2> xrpl.app.AMMExtended had 0 failures.
+1066:2> xrpl.app.LedgerReplayer had 0 failures.
+1085:2> xrpl.app.NFTokenDir had 0 failures.
+1111:2> xrpl.app.TxQMetaInfo had 0 failures.
+1135:2> xrpl.app.TxQPosNegFlows had 0 failures.
+1225:2> xrpl.app.VaultClawback had 0 failures.
+1244:2> xrpl.app.VaultClosedEnded had 0 failures.
+1404:3> xrpl.app.AMMExtendedMPT had 0 failures.
+1410:2> xrpl.app.VaultLifecycle had 0 failures.
+1424:2> xrpl.consensus.NegativeUNLVoteGoodScore had 0 failures.
+1466:2> xrpl.consensus.NegativeUNLVoteRetiredValidator had 0 failures.
+1469:3> xrpl.app.VaultScale had 0 failures.
+1510:2> xrpl.ledger.Directory had 0 failures.
+1512:3> xrpl.rpc.Book had 0 failures.
+1514:3> beast.beast.CurrentThreadName had 0 failures.
+1521:3> beast.beast.IPEndpoint had 0 failures.
+1529:3> beast.beast.PropertyStream had 0 failures.
+1544:3> beast.beast.aged_map had 0 failures.
+1557:3> beast.beast.aged_multimap had 0 failures.
+1571:3> beast.beast.aged_multiset had 0 failures.
+1584:3> beast.beast.aged_set had 0 failures.
+1597:3> beast.beast.aged_unordered_map had 0 failures.
+1608:3> beast.beast.aged_unordered_multimap had 0 failures.
+1620:3> beast.beast.aged_unordered_multiset had 0 failures.
+all xrpl_tests gtest cases: exit 0, 23 s
+[==========] Running 1226 tests from 246 test suites.
+[==========] 1226 tests from 246 test suites ran. (22863 ms total)
+[  PASSED  ] 1225 tests.
+C:\             238G  232G  6.1G  98% /mnt/c

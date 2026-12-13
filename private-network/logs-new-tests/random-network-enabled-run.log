@@ -1,0 +1,29 @@
+validator 1: xrpld version 0.0.0-dev+dd183c5
+validator 2: xrpld version 0.0.0-dev+dd183c5
+validator 3: xrpld version 0.0.0-dev+dd183c5
+validator 4: xrpld version 0.0.0-dev+dd183c5
+validator 5: xrpld version 0.0.0-dev+dd183c5
+seed 501 burn: 260 escrows, 154 owned by listed wallets
+5 validators started
+validators 5: proposing 5
+validated ledger 203 to 203; 5 are on 203 with 1 hash(es); quorum 4; peers per validator 4 to 4
+processes: 5
+memory (rss, counts shared pages): 456 MB in total, 91 MB largest; cpu since start: 5% of one core in total; threads: 120
+machine: 831 MB used, 7016 MB available of 7847 MB
+network files: 2.9M; drive C: free 9942M
+load average: 0.18, 0.52, 0.72
+=== 12:10:15 random transactions for 7200 seconds
+seed 501 burn on 0.0.0-dev+dd183c5: 27232 transactions in 1939 groups, 0 mismatches, 0 audit problems, burned 30,813.086753 XRP -> PASS
+=== 14:10:21 done
+validators 5: proposing 5
+validated ledger 2559 to 2559; 5 are on 2559 with 1 hash(es); quorum 4; peers per validator 4 to 4
+processes: 5
+memory (rss, counts shared pages): 1121 MB in total, 234 MB largest; cpu since start: 19% of one core in total; threads: 120
+machine: 1364 MB used, 6483 MB available of 7847 MB
+network files: 612M; drive C: free 9323M
+load average: 0.59, 0.74, 0.88
+validators running: 5 of 5; all agree on ledger 2559: True; builds: ['0.0.0-dev+dd183c5']
+logs: {'v1': (0, 0, 1), 'v2': (0, 0, 0), 'v3': (0, 0, 0), 'v4': (0, 0, 0), 'v5': (0, 0, 0)}
+   v1 1 Server:ERR RPC request processing duration = 10303288 microseconds. request =
+RESULT: PASS - 27232 transactions, 0 mismatches, 0 audit problems
+stopped

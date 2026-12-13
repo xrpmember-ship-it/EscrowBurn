@@ -1,0 +1,35 @@
+report totals: lines-covered=123785 lines-valid=151690 line-rate=0.81603929065858 branch-rate=0.6986678524221696
+
+include/xrpl/protocol/BurnedEscrowAccounts.h
+   not in the coverage report (added lines: 45)
+
+include/xrpl/tx/invariants/InvariantCheck.h
+   not in the coverage report (added lines: 8)
+
+src/libxrpl/protocol/BurnedEscrowAccounts.cpp
+   whole file: 17 of 17 lines executed (100.0%)
+   added lines: 92 in the diff, 17 executable, 17 executed, 0 not executed
+
+src/libxrpl/tx/invariants/InvariantCheck.cpp
+   whole file: 676 of 686 lines executed (98.5%)
+   added lines: 43 in the diff, 17 executable, 17 executed, 0 not executed
+
+src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp
+   whole file: 70 of 70 lines executed (100.0%)
+   added lines: 6 in the diff, 2 executable, 2 executed, 0 not executed
+
+src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp
+   whole file: 205 of 207 lines executed (99.0%)
+   added lines: 131 in the diff, 35 executable, 35 executed, 0 not executed
+
+src/test/app/EscrowBurn_test.cpp
+   not in the coverage report (added lines: 1752)
+
+src/test/jtx/escrow.h
+   not in the coverage report (added lines: 3)
+
+src/test/jtx/impl/escrow.cpp
+   not in the coverage report (added lines: 8)
+
+src/tests/libxrpl/protocol/BurnedEscrowAccounts.cpp
+   not in the coverage report (added lines: 104)

@@ -1,0 +1,20 @@
+Kernel messages of the test machine (WSL 2) for the stopped unit-test run of the stock build.
+The build finished at 00:03:35 UTC, 2538 seconds after the WSL system started, and the
+run began straight after it; the three test processes ended at 2551 seconds. Times below are
+seconds since the WSL system started.
+No out-of-memory kill was recorded (oom_kill counter: 0).
+
+[ 2551.732828] xrpld-main[23102]: segfault at 5d8f507ca4e8 ip 00005d89371119aa sp 00007fffb98bb900 error 4
+[ 2551.938784] xrpld-main[23100]: segfault at 589fb424bbe8 ip 000058992c8a49aa sp 00007ffc10b69300 error 4
+[ 2551.949108] j:RPC-Client[23239]: segfault at 11a0 ip 00005e637bd64438 sp 0000707dac4530a0 error 4 in xrpld[4ebf438,5e6378b46000+4e08000] likely on CPU 7 (core 3, socket 0)
+[ 2552.008251]  in xrpld[23d59aa,5d89369dd000+4e08000] likely on CPU 0 (core 0, socket 0)
+[ 2552.083653]  in xrpld[23d59aa,58992c170000+4e08000] likely on CPU 3 (core 1, socket 0)
+[ 2552.083659] Code: 83 d8 00 00 00 48 8b 43 58 48 85 c0 0f 84 fb 00 00 00 0f 1f 00 66 66 2e 0f 1f 84 00 00 00 00 00 48 63 00 48 c1 e0 04 4c 01 e0 <48> 8b 78 08 48 8b 10 48 83 43 68 01 48 01 df f6 c2 01 74 08 48 8b
+[ 2552.153351] Code: 44 24 30 e9 b6 00 00 00 66 2e 0f 1f 84 00 00 00 00 00 83 ff 0f 75 09 83 f8 01 0f 84 89 03 00 00 c1 e7 10 09 c7 e8 18 dd fc ff <44> 8b 28 48 89 04 24 41 83 fd ff 0f 84 c6 02 00 00 41 39 dd 7f 0b
+[ 2552.153365] Code: 83 d8 00 00 00 48 8b 43 58 48 85 c0 0f 84 fb 00 00 00 0f 1f 00 66 66 2e 0f 1f 84 00 00 00 00 00 48 63 00 48 c1 e0 04 4c 01 e0 <48> 8b 78 08 48 8b 10 48 83 43 68 01 48 01 df f6 c2 01 74 08 48 8b
+[ 2552.083726] xrpld: xrpld-main: potentially unexpected fatal signal 11.
+[ 2553.789842] Code: 83 d8 00 00 00 48 8b 43 58 48 85 c0 0f 84 fb 00 00 00 0f 1f 00 66 66 2e 0f 1f 84 00 00 00 00 00 48 63 00 48 c1 e0 04 4c 01 e0 <48> 8b 78 08 48 8b 10 48 83 43 68 01 48 01 df f6 c2 01 74 08 48 8b
+
+The two code addresses, resolved with the build's symbol table:
+  0x23d59aa  boost::re_detail_600::perl_matcher<...> (Boost.Regex), main thread, in two processes
+  0x4ebf438  xrpl::STObject::set(xrpl::SerialIter&, int, bool), thread RPC-Client, in one process

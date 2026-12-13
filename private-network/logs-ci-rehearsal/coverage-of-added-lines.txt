@@ -1,0 +1,42 @@
+Coverage of the lines the amendment added, from the coverage report of the CI rehearsal
+(run 44877103557, job ubuntu-gcc-debug-amd64-coverage, commit dd183c5 against base 4d9c957).
+Made by: python coverage_of_added_lines.py coverage.xml <clone> 4d9c957 dd183c5
+Files "not in the coverage report" are headers and test files, which the project's coverage settings leave out.
+
+report totals: lines-covered=120935 lines-valid=148211 line-rate=0.8159650768161607 branch-rate=0.697129013324675
+
+include/xrpl/protocol/BurnedEscrowAccounts.h
+   not in the coverage report (added lines: 45)
+
+include/xrpl/tx/invariants/InvariantCheck.h
+   not in the coverage report (added lines: 7)
+
+src/libxrpl/protocol/BurnedEscrowAccounts.cpp
+   whole file: 17 of 19 lines executed (89.5%)
+   added lines: 83 in the diff, 19 executable, 17 executed, 2 not executed
+         52:                 logicError(std::string{"EscrowBurn: invalid account "} + address);
+         55:                 logicError(std::string{"EscrowBurn: duplicate account "} + address);
+
+src/libxrpl/tx/invariants/InvariantCheck.cpp
+   whole file: 676 of 686 lines executed (98.5%)
+   added lines: 39 in the diff, 17 executable, 17 executed, 0 not executed
+
+src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp
+   whole file: 70 of 70 lines executed (100.0%)
+   added lines: 6 in the diff, 2 executable, 2 executed, 0 not executed
+
+src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp
+   whole file: 202 of 204 lines executed (99.0%)
+   added lines: 116 in the diff, 32 executable, 32 executed, 0 not executed
+
+src/test/app/EscrowBurn_test.cpp
+   not in the coverage report (added lines: 1025)
+
+src/test/jtx/escrow.h
+   not in the coverage report (added lines: 3)
+
+src/test/jtx/impl/escrow.cpp
+   not in the coverage report (added lines: 8)
+
+src/tests/libxrpl/protocol/BurnedEscrowAccounts.cpp
+   not in the coverage report (added lines: 100)

@@ -1,0 +1,25 @@
+   2108 UTC Validations:WRN Ledger N:NDNEFNENBNECDANFNBNFDNECECNCNFNBNANCN missing recent ancestor
+    603 UTC Validations:WRN getLedgerByHash took N ms
+    580 UTC SQLiteDatabase:WRN checkoutDb took N ms
+    419 UTC LoadMonitor:WRN Job: checkPropose run: Nms wait: Nms
+    355 UTC LoadMonitor:WRN Job: ChkTrust run: Nms wait: Nms
+    328 UTC LoadMonitor:WRN Job: WAL run: Nms wait: Nms
+    214 UTC NetworkOPs:WRN Submitted transaction invalid: Empty SigningPubKey.
+    147 UTC LoadMonitor:WRN Job: AdvanceLedger run: Nms wait: Nms
+    114 UTC LoadMonitor:WRN Job: RcvGetLedger run: Nms wait: Nms
+    107 UTC LoadMonitor:WRN Job: sweep run: Nms wait: Nms
+     79 UTC LoadMonitor:WRN Job: NetHeart run: Nms wait: Nms
+     44 UTC TxQ:WRN Ledger N has N transactions. Ledgers are processing slowly. Expected transacti
+     38 UTC Application:WRN Server stopping: RPC
+     38 UTC Application:WRN Manifest counts: max_untrusted_count N (default), max_trusted_count N 
+     38 UTC Application:WRN *** xrpld.
+     38 UTC Application:WRN *** standalone signing solution as soon as possible.
+     38 UTC Application:WRN *** configuration file and remove the [enable_signing] stanza.
+     38 UTC Application:WRN *** commands. These commands have security implications and have
+     38 UTC Application:WRN *** been deprecated. They will be removed in a future release of
+     38 UTC Application:WRN *** The server is configured to allow the 'sign' and 'sign_for'
+     38 UTC Application:WRN *** If you do use them to sign transactions please migrate to a
+     38 UTC Application:WRN *** If you do not use them to sign transactions please edit your
+     35 UTC LedgerMaster:WRN Candidate for current ledger has close time N-Jan-N N:N:N.N UTC at ne
+     35 UTC LedgerConsensus:WRN Threading to non-existent account: rBrjRSqrbmNPzTYecoNLNxWaNPanSxs
+     35 UTC LedgerConsensus:WRN ApplyStateTable::getForMod: key not found

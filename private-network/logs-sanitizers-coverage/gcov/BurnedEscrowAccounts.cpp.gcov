@@ -1,0 +1,237 @@
+        -:    0:Source:~/xrpburn/rippled/src/libxrpl/protocol/BurnedEscrowAccounts.cpp
+        -:    0:Graph:~/xrpburn/san/obj/src_libxrpl_protocol_BurnedEscrowAccounts.cpp.gcno
+        -:    0:Data:~/xrpburn/san/obj/src_libxrpl_protocol_BurnedEscrowAccounts.cpp.gcda
+        -:    0:Runs:1
+        -:    1:#include <xrpl/protocol/BurnedEscrowAccounts.h>
+        -:    2:
+        -:    3:#include <xrpl/basics/contract.h>
+        -:    4:#include <xrpl/protocol/AccountID.h>
+        -:    5:#include <xrpl/protocol/LedgerFormats.h>
+        -:    6:#include <xrpl/protocol/SField.h>
+        -:    7:#include <xrpl/protocol/STAmount.h>
+        -:    8:#include <xrpl/protocol/STLedgerEntry.h>
+        -:    9:
+        -:   10:#include <array>
+        -:   11:#include <cstddef>
+        -:   12:#include <set>
+        -:   13:#include <string>
+        -:   14:
+        -:   15:namespace xrpl {
+        -:   16:
+        -:   17:namespace {
+        -:   18:
+        -:   19:// These are the accounts that Ripple declares as "Ripple Escrow Wallet #01"
+        -:   20:// to "#20" in https://ripple.com/.well-known/xrp-ledger.toml, in that order,
+        -:   21:// as that file read on 2026-11-18.
+        -:   22://
+        -:   23:// The list is consensus-critical: two servers that disagree on it disagree on
+        -:   24:// transaction results. Never edit it in place; a different list needs a new
+        -:   25:// amendment.
+        -:   26:constexpr std::array<char const*, 20> kBurnTargetEscrowOwners = {
+        -:   27:    "r9NpyVfLfUG8hatuCCHKzosyDtKnBdsEN3", "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp",
+        -:   28:    "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn", "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+        -:   29:    "rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op", "rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5",
+        -:   30:    "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o", "rNASJdZjY9dToHnNURi3HAUku3duPwbtD1",
+        -:   31:    "rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T", "rfWPPQBYqYmoFMdVnjzXCagJbz5uajSBXL",
+        -:   32:    "rh2EsAe2xVE71ZBjx7oEL2zpD4zmSs3sY9", "rhEwsCWDCVxDiKxGJAKM6VuXC8EFtJP5gQ",
+        -:   33:    "rncKvRcdDq9hVJpdLdTcKoxsS3NSkXsvfM", "rp6aTJmW3nq1aKt3Jmuz4DPRxksT5PBjpH",
+        -:   34:    "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG", "rw2hzLZgiQ9q62KCuaTWuFHWfiX7JWg3wY",
+        -:   35:    "rDqGA2GfveHypDguQ1KXrJzYymFZmKxEsF", "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+        -:   36:    "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr", "rMhkqz3DeU7GUUJKGZofusbrTwZe6bDyb1",
+        -:   37:};
+        -:   38:
+        -:   39:// Built on first use, so it cannot run before the base58 tables it depends on.
+        -:   40:std::set<AccountID> const&
+function _ZN4xrpl12_GLOBAL__N_1L22burnTargetEscrowOwnersEv called 2550 returned 100% blocks executed 73%
+     2550:   41:burnTargetEscrowOwners()
+        -:   42:{
+function _ZZN4xrpl12_GLOBAL__N_1L22burnTargetEscrowOwnersEvENKUlvE_clEv called 1 returned 100% blocks executed 36%
+        1:   43:    static std::set<AccountID> const kOwners = [] {
+call    0 returned 1
+call    1 never executed
+        1:   44:        std::set<AccountID> owners;
+call    0 returned 1
+       21:   45:        for (char const* const address : kBurnTargetEscrowOwners)
+call    0 returned 1
+call    1 returned 20
+call    2 returned 20
+branch  3 taken 20
+branch  4 taken 1 (fallthrough)
+        -:   46:        {
+       60:   47:            auto const id = parseBase58<AccountID>(std::string{address});
+call    0 returned 20
+call    1 returned 20
+call    2 returned 20
+call    3 returned 20
+branch  4 taken 20 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 20
+call    7 returned 20
+branch  8 taken 20 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 20
+call   11 returned 20
+call   12 returned 20
+call   13 never executed
+call   14 never executed
+call   15 never executed
+        -:   48:
+        -:   49:            // A silently skipped entry would shrink the set on this server
+        -:   50:            // only, so a bad list must stop the server instead.
+       20:   51:            if (!id)
+call    0 returned 20
+branch  1 taken 0 (fallthrough)
+branch  2 taken 20
+    #####:   52:                logicError(std::string{"EscrowBurn: invalid account "} + address);
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed (throw)
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+        -:   53:
+      20*:   54:            if (!owners.insert(*id).second)
+call    0 returned 20
+call    1 returned 20
+call    2 returned 20
+branch  3 taken 20 (fallthrough)
+branch  4 taken 0 (throw)
+branch  5 taken 0 (fallthrough)
+branch  6 taken 20
+branch  7 taken 0 (fallthrough)
+branch  8 taken 20
+    #####:   55:                logicError(std::string{"EscrowBurn: duplicate account "} + address);
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed (throw)
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+        -:   56:        }
+        1:   57:        return owners;
+     2550:   58:    }();
+branch  0 taken 1 (fallthrough)
+branch  1 taken 2549
+call    2 returned 1
+branch  3 taken 1 (fallthrough)
+branch  4 taken 0
+call    5 returned 1
+call    6 returned 1
+branch  7 taken 1 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 1
+call   10 returned 1
+branch 11 never executed (fallthrough)
+branch 12 never executed
+call   13 never executed
+call   14 never executed
+     2550:   59:    return kOwners;
+        -:   60:}
+        -:   61:
+        -:   62:}  // namespace
+        -:   63:
+        -:   64:bool
+function _ZN4xrpl23isBurnTargetEscrowOwnerERKNS_8BaseUIntILm160ENS_6detail12AccountIDTagEEE called 2550 returned 100% blocks executed 100%
+     2550:   65:isBurnTargetEscrowOwner(AccountID const& owner)
+        -:   66:{
+     2550:   67:    return burnTargetEscrowOwners().contains(owner);
+call    0 returned 2550
+call    1 returned 2550
+call    2 returned 2550
+call    3 returned 2550
+        -:   68:}
+        -:   69:
+        -:   70:std::size_t
+function _ZN4xrpl26burnTargetEscrowOwnerCountEv called 0 returned 0% blocks executed 0%
+    #####:   71:burnTargetEscrowOwnerCount()
+        -:   72:{
+    #####:   73:    return burnTargetEscrowOwners().size();
+call    0 never executed
+call    1 never executed
+call    2 never executed
+        -:   74:}
+        -:   75:
+        -:   76:bool
+function _ZN4xrpl18isBurnTargetEscrowERKNS_13STLedgerEntryE called 2567 returned 100% blocks executed 76%
+     2567:   77:isBurnTargetEscrow(SLE const& escrow)
+        -:   78:{
+    10250:   79:    return escrow.getType() == ltESCROW && isXRP(escrow[sfAmount]) &&
+call    0 returned 2567
+call    1 returned 2567
+call    2 returned 2567
+call    3 returned 2567
+branch  4 taken 2567 (fallthrough)
+branch  5 taken 0 (throw)
+branch  6 taken 2567 (fallthrough)
+branch  7 taken 0
+call    8 returned 2567
+call    9 returned 2567
+call   10 returned 2567
+call   11 returned 2567
+branch 12 taken 2567 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 2567
+call   15 returned 2567
+branch 16 taken 2549 (fallthrough)
+branch 17 taken 18
+branch 18 taken 2567 (fallthrough)
+branch 19 taken 0
+call   20 returned 2567
+call   21 returned 2567
+branch 22 taken 0 (fallthrough)
+branch 23 taken 2567
+call   24 returned 2567
+branch 25 never executed (fallthrough)
+branch 26 never executed
+call   27 never executed
+call   28 never executed
+branch 29 never executed (fallthrough)
+branch 30 never executed
+call   31 never executed
+     7683:   80:        isBurnTargetEscrowOwner(escrow[sfAccount]);
+call    0 returned 2549
+call    1 returned 2549
+call    2 returned 2549
+call    3 returned 2549
+call    4 returned 2549
+call    5 returned 2549
+call    6 returned 2549
+call    7 returned 2549
+call    8 returned 2549
+branch  9 taken 2549 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 2549
+call   12 returned 2549
+branch 13 taken 2549 (fallthrough)
+branch 14 taken 0 (throw)
+branch 15 taken 98 (fallthrough)
+branch 16 taken 2451
+branch 17 taken 2549 (fallthrough)
+branch 18 taken 18
+call   19 returned 2549
+branch 20 never executed (fallthrough)
+branch 21 never executed
+call   22 never executed
+        -:   81:}
+        -:   82:
+        -:   83:}  // namespace xrpl

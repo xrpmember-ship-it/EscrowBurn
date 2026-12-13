@@ -1,0 +1,3484 @@
+Full text of the existing source files that the EscrowBurn change modifies.
+AFTER = at commit 22a38a2f2cf2dfd6bd6402396888047c15b22074 (the change). BEFORE = at upstream commit 4d9c95720a323ab9d1618603ff2ccc301d41b105 (the base).
+Every line carries its line number in that file. Each file starts at a line beginning with '===== FILE:'.
+Files the change adds (the account list, its header, and the test files) are complete in the diff and are not repeated here.
+
+===== FILE: src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp | AFTER | 574 lines =====
+    1  #include <xrpl/tx/transactors/escrow/EscrowFinish.h>
+    2  
+    3  #include <xrpl/basics/Log.h>
+    4  #include <xrpl/basics/Slice.h>
+    5  #include <xrpl/basics/chrono.h>
+    6  #include <xrpl/conditions/Condition.h>
+    7  #include <xrpl/conditions/Fulfillment.h>
+    8  #include <xrpl/core/HashRouter.h>
+    9  #include <xrpl/ledger/ApplyView.h>
+   10  #include <xrpl/ledger/ReadView.h>
+   11  #include <xrpl/ledger/View.h>
+   12  #include <xrpl/ledger/entries/EscrowEntry.h>
+   13  #include <xrpl/ledger/helpers/AccountRootHelpers.h>
+   14  #include <xrpl/ledger/helpers/CredentialHelpers.h>
+   15  #include <xrpl/ledger/helpers/EscrowHelpers.h>
+   16  #include <xrpl/protocol/AccountID.h>
+   17  #include <xrpl/protocol/BurnedEscrowAccounts.h>
+   18  #include <xrpl/protocol/Concepts.h>
+   19  #include <xrpl/protocol/Feature.h>
+   20  #include <xrpl/protocol/Fees.h>
+   21  #include <xrpl/protocol/Indexes.h>
+   22  #include <xrpl/protocol/Rate.h>
+   23  #include <xrpl/protocol/SField.h>
+   24  #include <xrpl/protocol/STAmount.h>
+   25  #include <xrpl/protocol/STLedgerEntry.h>
+   26  #include <xrpl/protocol/STTx.h>
+   27  #include <xrpl/protocol/SeqProxy.h>
+   28  #include <xrpl/protocol/TER.h>
+   29  #include <xrpl/protocol/XRPAmount.h>
+   30  #include <xrpl/tx/ApplyContext.h>
+   31  #include <xrpl/tx/Transactor.h>
+   32  
+   33  #include <cstdint>
+   34  #include <optional>
+   35  #include <system_error>
+   36  #include <variant>
+   37  
+   38  namespace xrpl {
+   39  
+   40  // During an EscrowFinish, the transaction must specify both
+   41  // a condition and a fulfillment. We track whether that
+   42  // fulfillment matches and validates the condition.
+   43  constexpr HashRouterFlags kSfCfInvalid = HashRouterFlags::PRIVATE5;
+   44  constexpr HashRouterFlags kSfCfValid = HashRouterFlags::PRIVATE6;
+   45  
+   46  //------------------------------------------------------------------------------
+   47  
+   48  static bool
+   49  checkCondition(Slice f, Slice c)
+   50  {
+   51      using namespace xrpl::cryptoconditions;
+   52  
+   53      std::error_code ec;
+   54  
+   55      auto const condition = Condition::deserialize(c, ec);
+   56      if (!condition)
+   57          return false;
+   58  
+   59      auto const fulfillment = Fulfillment::deserialize(f, ec);
+   60      if (!fulfillment)
+   61          return false;
+   62  
+   63      return validate(*fulfillment, *condition);
+   64  }
+   65  
+   66  bool
+   67  EscrowFinish::checkExtraFeatures(PreflightContext const& ctx)
+   68  {
+   69      if (ctx.tx.isFieldPresent(sfCredentialIDs) && !ctx.rules.enabled(featureCredentials))
+   70          return false;
+   71  
+   72      if (ctx.tx.isFieldPresent(sfGas) && !ctx.rules.enabled(featureSmartEscrow))
+   73          return false;
+   74  
+   75      return true;
+   76  }
+   77  
+   78  NotTEC
+   79  EscrowFinish::preflight(PreflightContext const& ctx)
+   80  {
+   81      auto const cb = ctx.tx[~sfCondition];
+   82      auto const fb = ctx.tx[~sfFulfillment];
+   83  
+   84      // If you specify a condition, then you must also specify
+   85      // a fulfillment.
+   86      if (static_cast<bool>(cb) != static_cast<bool>(fb))
+   87      {
+   88          JLOG(ctx.j.debug()) << "Condition != Fulfillment";
+   89          return temMALFORMED;
+   90      }
+   91  
+   92      if (auto const allowance = ctx.tx[~sfGas]; allowance)
+   93      {
+   94          // Protocol ceiling only; `preflight` has no view.
+   95          if (*allowance == 0)
+   96          {
+   97              return temBAD_LIMIT;
+   98          }
+   99          if (*allowance > kMaxGasLimit)
+  100          {
+  101              JLOG(ctx.j.debug()) << "Gas too large: " << *allowance;
+  102              return temBAD_LIMIT;
+  103          }
+  104      }
+  105  
+  106      return tesSUCCESS;
+  107  }
+  108  
+  109  NotTEC
+  110  EscrowFinish::preflightSigValidated(PreflightContext const& ctx)
+  111  {
+  112      auto const cb = ctx.tx[~sfCondition];
+  113      auto const fb = ctx.tx[~sfFulfillment];
+  114  
+  115      if (cb && fb)
+  116      {
+  117          auto& router = ctx.registry.get().getHashRouter();
+  118  
+  119          auto const id = ctx.tx.getTransactionID();
+  120          auto flags = router.getFlags(id);
+  121  
+  122          // If we haven't checked the condition, check it
+  123          // now. Other than a malformed condition, whether
+  124          // it passes or not isn't important in preflight.
+  125          if (!any(flags & (kSfCfInvalid | kSfCfValid)))
+  126          {
+  127              if (checkCondition(*fb, *cb))
+  128              {
+  129                  router.setFlags(id, kSfCfValid);
+  130                  flags = kSfCfValid;
+  131              }
+  132              else
+  133              {
+  134                  router.setFlags(id, kSfCfInvalid);
+  135                  flags = kSfCfInvalid;
+  136              }
+  137          }
+  138  
+  139          // The invalid flag also covers a bad fulfillment, so
+  140          // check the condition itself. This runs whether or not
+  141          // the flag was cached, so the result is the same on
+  142          // every node.
+  143          if (any(flags & kSfCfInvalid) && ctx.rules.enabled(fixCleanup3_5_0))
+  144          {
+  145              using namespace xrpl::cryptoconditions;
+  146  
+  147              std::error_code ec;
+  148  
+  149              auto const condition = Condition::deserialize(*cb, ec);
+  150              if (!condition)
+  151              {
+  152                  JLOG(ctx.j.debug()) << "Malformed condition during escrow finish: " << ec.message();
+  153                  return temMALFORMED;
+  154              }
+  155          }
+  156      }
+  157  
+  158      if (auto const err = credentials::checkFields(ctx.tx, ctx.rules, ctx.j); !isTesSuccess(err))
+  159          return err;
+  160  
+  161      return tesSUCCESS;
+  162  }
+  163  
+  164  XRPAmount
+  165  EscrowFinish::calculateBaseFee(ReadView const& view, STTx const& tx)
+  166  {
+  167      XRPAmount extraFee{0};
+  168  
+  169      if (auto const fb = tx[~sfFulfillment])
+  170      {
+  171          extraFee += view.fees().base * (32 + (fb->size() / 16));
+  172      }
+  173      if (auto const allowance = tx[~sfGas]; allowance)
+  174      {
+  175          // The extra fee is the allowance in drops, rounded up to the nearest
+  176          // whole drop. Widen before multiplying: both factors are 32-bit.
+  177          std::uint64_t const allowanceFee =
+  178              ((std::uint64_t{*allowance} * view.fees().gasPrice) + microDropsPerDrop - 1) /
+  179              microDropsPerDrop;
+  180          extraFee += allowanceFee;
+  181      }
+  182      return Transactor::calculateBaseFee(view, tx) + extraFee;
+  183  }
+  184  
+  185  TER
+  186  EscrowFinish::preclaim(PreclaimContext const& ctx)
+  187  {
+  188      if (ctx.view.rules().enabled(featureCredentials))
+  189      {
+  190          if (auto const err = credentials::valid(ctx.tx, ctx.view, ctx.tx[sfAccount], ctx.j);
+  191              !isTesSuccess(err))
+  192              return err;
+  193      }
+  194  
+  195      if (ctx.view.rules().enabled(featureTokenEscrow) ||
+  196          ctx.view.rules().enabled(featureSmartEscrow))
+  197      {
+  198          // this check is done in doApply before this amendment is enabled
+  199          auto const seqProxy = SeqProxy::rawSequence(ctx.tx[sfOfferSequence]);
+  200          EscrowEntryR const escrow(ctx.tx[sfOwner], seqProxy, ctx.view);
+  201          if (!escrow)
+  202              return tecNO_TARGET;
+  203  
+  204          if (ctx.view.rules().enabled(featureSmartEscrow))
+  205          {
+  206              if (escrow->isFieldPresent(sfBytecode))
+  207              {
+  208                  if (!ctx.tx.isFieldPresent(sfGas))
+  209                  {
+  210                      JLOG(ctx.j.debug()) << "Bytecode requires Gas";
+  211                      return tefBYTECODE_NOT_INCLUDED;
+  212                  }
+  213  
+  214                  // The limits are voted, so they can change between ledgers.
+  215                  // A `tef`, unlike a `tem`, does not mark the transaction bad
+  216                  // for the hold time.
+  217                  auto const& fees = ctx.view.fees();
+  218                  if (isBytecodeExecutionDisabled(fees))
+  219                  {
+  220                      JLOG(ctx.j.debug()) << "WASM runtime deactivated by fee voting";
+  221                      return tefTEMP_DISABLED;
+  222                  }
+  223  
+  224                  if (ctx.tx[sfGas] > fees.gasLimit)
+  225                  {
+  226                      JLOG(ctx.j.debug()) << "Gas over voted limit: " << ctx.tx[sfGas];
+  227                      return tefEXCEEDS_LIMIT;
+  228                  }
+  229              }
+  230              else
+  231              {
+  232                  if (ctx.tx.isFieldPresent(sfGas))
+  233                  {
+  234                      JLOG(ctx.j.debug()) << "Bytecode not present, "
+  235                                             "Gas present";
+  236                      return tefNO_BYTECODE;
+  237                  }
+  238              }
+  239          }
+  240          if (ctx.view.rules().enabled(featureTokenEscrow))
+  241          {
+  242              AccountID const dest = (*escrow)[sfDestination];
+  243              STAmount const amount = (*escrow)[sfAmount];
+  244  
+  245              if (!isXRP(amount))
+  246              {
+  247                  if (auto const ret = std::visit(
+  248                          [&]<typename T>(T const&) {
+  249                              return escrowUnlockPreclaimHelper<T>(ctx.view, dest, amount);
+  250                          },
+  251                          amount.asset().value());
+  252                      !isTesSuccess(ret))
+  253                      return ret;
+  254              }
+  255          }
+  256      }
+  257      return tesSUCCESS;
+  258  }
+  259  
+  260  // Checks the transaction's crypto-condition against the one the escrow was
+  261  // created with. Whether the fulfillment satisfies the condition was settled in
+  262  // preflight and is cached in the hash router.
+  263  static TER
+  264  checkEscrowCondition(ApplyContext const& ctx, SLE const& escrow)
+  265  {
+  266      auto const id = ctx.tx.getTransactionID();
+  267      auto flags = ctx.registry.get().getHashRouter().getFlags(id);
+  268  
+  269      auto const cb = ctx.tx[~sfCondition];
+  270  
+  271      // It's unlikely that the results of the check will
+  272      // expire from the hash router, but if it happens,
+  273      // simply re-run the check.
+  274      if (cb && !any(flags & (kSfCfInvalid | kSfCfValid)))
+  275      {
+  276          // LCOV_EXCL_START
+  277          auto const fb = ctx.tx[~sfFulfillment];
+  278  
+  279          if (!fb)
+  280              return tecINTERNAL;
+  281  
+  282          if (checkCondition(*fb, *cb))
+  283          {
+  284              flags = kSfCfValid;
+  285          }
+  286          else
+  287          {
+  288              flags = kSfCfInvalid;
+  289          }
+  290  
+  291          ctx.registry.get().getHashRouter().setFlags(id, flags);
+  292          // LCOV_EXCL_STOP
+  293      }
+  294  
+  295      // If the check failed, then simply return an error
+  296      // and don't look at anything else.
+  297      if (any(flags & kSfCfInvalid))
+  298          return tecCRYPTOCONDITION_ERROR;
+  299  
+  300      // Check against condition in the ledger entry:
+  301      auto const cond = escrow[~sfCondition];
+  302  
+  303      // If a condition wasn't specified during creation,
+  304      // one shouldn't be included now.
+  305      if (!cond && cb)
+  306          return tecCRYPTOCONDITION_ERROR;
+  307  
+  308      // If a condition was specified during creation of
+  309      // the suspended payment, the identical condition
+  310      // must be presented again. We don't check if the
+  311      // fulfillment matches the condition since we did
+  312      // that in preflight.
+  313      if (cond && (cond != cb))
+  314          return tecCRYPTOCONDITION_ERROR;
+  315  
+  316      return tesSUCCESS;
+  317  }
+  318  
+  319  // Finishes an escrow that the EscrowBurn amendment names: its XRP is destroyed
+  320  // instead of delivered. Nothing reaches the destination, so the time locks, the
+  321  // destination's state and a release function are not consulted. The
+  322  // crypto-condition still is, because it restricts who may finish the escrow.
+  323  static TER
+  324  burnEscrow(ApplyContext& ctx, EscrowEntryW& escrow)
+  325  {
+  326      if (auto const ter = checkEscrowCondition(ctx, *escrow); !isTesSuccess(ter))
+  327          return ter;
+  328  
+  329      // An ordinary finish rejects an expired credential while it checks the
+  330      // destination's deposit authorization. A burn skips that check, so the
+  331      // expiry has to be looked at here: a transaction that names a credential
+  332      // is refused once it has expired, whatever the transaction does.
+  333      //
+  334      // The crypto-condition is checked first, so its error wins when both
+  335      // apply. That is the order of the ordinary finish without
+  336      // featureSmartEscrow, which is the order on every network today.
+  337      // TODO(SmartEscrow): with that amendment the ordinary finish looks at the
+  338      // credentials before the condition. Settle which order a burn follows
+  339      // before the amendment is supported.
+  340      if (auto const ter = cleanupExpiredCredentials(ctx.tx, ctx.view(), ctx.journal);
+  341          !isTesSuccess(ter))
+  342          return ter;
+  343  
+  344      AccountID const account = (*escrow)[sfAccount];
+  345  
+  346      if (!ctx.view().dirRemove(
+  347              keylet::ownerDir(account), (*escrow)[sfOwnerNode], escrow.key(), true))
+  348      {
+  349          // LCOV_EXCL_START
+  350          JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from owner.";
+  351          return tefBAD_LEDGER;
+  352          // LCOV_EXCL_STOP
+  353      }
+  354  
+  355      // The destination's directory lists the escrow only if that account
+  356      // existed when the escrow was created. It may not exist now either.
+  357      if (auto const optPage = (*escrow)[~sfDestinationNode])
+  358      {
+  359          if (!ctx.view().dirRemove(
+  360                  keylet::ownerDir((*escrow)[sfDestination]), *optPage, escrow.key(), true))
+  361          {
+  362              // LCOV_EXCL_START
+  363              JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from recipient.";
+  364              return tefBAD_LEDGER;
+  365              // LCOV_EXCL_STOP
+  366          }
+  367      }
+  368  
+  369      decreaseOwnerCountForObject(
+  370          ctx.view(),
+  371          account,
+  372          escrow.mutableRawSle(),
+  373          calculateAdditionalReserve((*escrow)[~sfBytecode]),
+  374          ctx.journal);
+  375  
+  376      // The escrowed XRP leaves the supply the same way a fee does. The
+  377      // XRPNotCreated invariant expects exactly this amount on top of the fee.
+  378      ctx.destroyXRP(escrow->getFieldAmount(sfAmount).xrp());
+  379  
+  380      escrow.erase();
+  381      return tesSUCCESS;
+  382  }
+  383  
+  384  TER
+  385  EscrowFinish::doApply()
+  386  {
+  387      auto const seqProxy = SeqProxy::rawSequence(ctx_.tx[sfOfferSequence]);
+  388      EscrowEntryW escrow(ctx_.tx[sfOwner], seqProxy, ctx_.view(), j_);
+  389      if (!escrow)
+  390      {
+  391          if (ctx_.view().rules().enabled(featureTokenEscrow) ||
+  392              ctx_.view().rules().enabled(featureSmartEscrow))
+  393              return tecINTERNAL;  // LCOV_EXCL_LINE
+  394  
+  395          return tecNO_TARGET;
+  396      }
+  397  
+  398      if (ctx_.view().rules().enabled(featureEscrowBurn) && isBurnTargetEscrow(*escrow))
+  399          return burnEscrow(ctx_, escrow);
+  400  
+  401      // If a cancel time is present, a finish operation should only succeed prior
+  402      // to that time.
+  403      auto const now = ctx_.view().header().parentCloseTime;
+  404  
+  405      // Too soon: can't execute before the finish time
+  406      if ((*escrow)[~sfFinishAfter] && !after(now, (*escrow)[sfFinishAfter]))
+  407          return tecNO_PERMISSION;
+  408  
+  409      // Too late: can't execute after the cancel time
+  410      if ((*escrow)[~sfCancelAfter] && after(now, (*escrow)[sfCancelAfter]))
+  411          return tecNO_PERMISSION;
+  412  
+  413      AccountID const destID = (*escrow)[sfDestination];
+  414      auto const sled = ctx_.view().peek(keylet::account(destID));
+  415      if (ctx_.view().rules().enabled(featureSmartEscrow))
+  416      {
+  417          // NOTE: Escrow payments cannot be used to fund accounts.
+  418          if (!sled)
+  419              return tecNO_DST;
+  420  
+  421          if (auto err =
+  422                  verifyDepositPreauth(ctx_.tx, ctx_.view(), accountID_, destID, sled, ctx_.journal);
+  423              !isTesSuccess(err))
+  424              return err;
+  425      }
+  426  
+  427      if (auto const ter = checkEscrowCondition(ctx_, *escrow); !isTesSuccess(ter))
+  428          return ter;
+  429  
+  430      if (!ctx_.view().rules().enabled(featureSmartEscrow))
+  431      {
+  432          // NOTE: Escrow payments cannot be used to fund accounts.
+  433          if (!sled)
+  434              return tecNO_DST;
+  435  
+  436          if (auto err =
+  437                  verifyDepositPreauth(ctx_.tx, ctx_.view(), accountID_, destID, sled, ctx_.journal);
+  438              !isTesSuccess(err))
+  439              return err;
+  440      }
+  441  
+  442      // Execute custom release function
+  443      if ((*escrow)[~sfBytecode])
+  444      {
+  445          // TODO(SmartEscrow): run the escrow's contract here once the WASM
+  446          // engine lands. That change also brings with it the reporting the run
+  447          // produces - the gas it consumed and the code it returned, in the
+  448          // transaction metadata - and the tecBYTECODE_REJECTED result that lets
+  449          // a rejected escrow survive with the data the contract wrote.
+  450          //
+  451          // Until then an escrow carrying bytecode can be created, funded and
+  452          // cancelled, but not finished. Reachable only under featureSmartEscrow,
+  453          // which is Supported::No.
+  454          JLOG(j_.debug()) << "EscrowFinish: no WASM engine to run the escrow's bytecode";
+  455          return tecFAILED_PROCESSING;
+  456      }
+  457  
+  458      AccountID const account = (*escrow)[sfAccount];
+  459  
+  460      // Remove escrow from owner directory
+  461      {
+  462          auto const page = (*escrow)[sfOwnerNode];
+  463          if (!ctx_.view().dirRemove(keylet::ownerDir(account), page, escrow.key(), true))
+  464          {
+  465              // LCOV_EXCL_START
+  466              JLOG(j_.fatal()) << "Unable to delete Escrow from owner.";
+  467              return tefBAD_LEDGER;
+  468              // LCOV_EXCL_STOP
+  469          }
+  470      }
+  471  
+  472      // Remove escrow from recipient's owner directory, if present.
+  473      if (auto const optPage = (*escrow)[~sfDestinationNode])
+  474      {
+  475          if (!ctx_.view().dirRemove(keylet::ownerDir(destID), *optPage, escrow.key(), true))
+  476          {
+  477              // LCOV_EXCL_START
+  478              JLOG(j_.fatal()) << "Unable to delete Escrow from recipient.";
+  479              return tefBAD_LEDGER;
+  480              // LCOV_EXCL_STOP
+  481          }
+  482      }
+  483  
+  484      auto const reserveToSubtract = calculateAdditionalReserve((*escrow)[~sfBytecode]);
+  485  
+  486      // Delivery can auto-create the destination's holding; the removed escrow
+  487      // must not be counted against its reserve. The two share a reserve payer
+  488      // for a self-escrow, or when one sponsor covers both.
+  489      bool const recycleReserve =
+  490          ctx_.view().rules().enabled(featureSponsor) || ctx_.view().rules().enabled(fixCleanup3_4_0);
+  491      if (recycleReserve)
+  492      {
+  493          decreaseOwnerCountForObject(
+  494              ctx_.view(), account, escrow.mutableRawSle(), reserveToSubtract, ctx_.journal);
+  495      }
+  496  
+  497      STAmount const amount = escrow->getFieldAmount(sfAmount);
+  498      // Transfer amount to destination
+  499      if (isXRP(amount))
+  500      {
+  501          (*sled)[sfBalance] = (*sled)[sfBalance] + amount;
+  502      }
+  503      else
+  504      {
+  505          if (!ctx_.view().rules().enabled(featureTokenEscrow))
+  506              return temDISABLED;  // LCOV_EXCL_LINE
+  507  
+  508          Rate lockedRate = escrow->isFieldPresent(sfTransferRate)
+  509              ? xrpl::Rate(escrow->getFieldU32(sfTransferRate))
+  510              : kParityRate;
+  511          auto const issuer = amount.getIssuer();
+  512          bool const createAsset = destID == accountID_;
+  513          if (auto const ret = std::visit(
+  514                  [&]<typename T>(T const&) {
+  515                      return escrowUnlockApplyHelper<T>(
+  516                          ctx_.getApplyViewContext(),
+  517                          lockedRate,
+  518                          sled,
+  519                          preFeeBalance_,
+  520                          amount,
+  521                          issuer,
+  522                          account,
+  523                          destID,
+  524                          createAsset,
+  525                          j_);
+  526                  },
+  527                  amount.asset().value());
+  528              !isTesSuccess(ret))
+  529              return ret;
+  530  
+  531          // Remove escrow from issuers owner directory, if present.
+  532          if (auto const optPage = (*escrow)[~sfIssuerNode]; optPage)
+  533          {
+  534              if (!ctx_.view().dirRemove(keylet::ownerDir(issuer), *optPage, escrow.key(), true))
+  535              {
+  536                  // LCOV_EXCL_START
+  537                  JLOG(j_.fatal()) << "Unable to delete Escrow from recipient.";
+  538                  return tefBAD_LEDGER;
+  539                  // LCOV_EXCL_STOP
+  540              }
+  541          }
+  542      }
+  543  
+  544      ctx_.view().update(sled);
+  545  
+  546      if (!recycleReserve)
+  547      {
+  548          decreaseOwnerCountForObject(
+  549              ctx_.view(), account, escrow.mutableRawSle(), reserveToSubtract, ctx_.journal);
+  550      }
+  551  
+  552      // Remove escrow from ledger
+  553      escrow.erase();
+  554      return tesSUCCESS;
+  555  }
+  556  
+  557  void
+  558  EscrowFinish::visitInvariantEntry(bool, SLE::ConstRef, SLE::ConstRef)
+  559  {
+  560      // No transaction-specific invariants yet (future work).
+  561  }
+  562  
+  563  bool
+  564  EscrowFinish::finalizeInvariants(
+  565      STTx const&,
+  566      TER,
+  567      XRPAmount,
+  568      ReadView const&,
+  569      beast::Journal const&)
+  570  {
+  571      // No transaction-specific invariants yet (future work).
+  572      return true;
+  573  }
+  574  }  // namespace xrpl
+
+===== FILE: src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp | BEFORE | 495 lines =====
+    1  #include <xrpl/tx/transactors/escrow/EscrowFinish.h>
+    2  
+    3  #include <xrpl/basics/Log.h>
+    4  #include <xrpl/basics/Slice.h>
+    5  #include <xrpl/basics/chrono.h>
+    6  #include <xrpl/conditions/Condition.h>
+    7  #include <xrpl/conditions/Fulfillment.h>
+    8  #include <xrpl/core/HashRouter.h>
+    9  #include <xrpl/ledger/ApplyView.h>
+   10  #include <xrpl/ledger/ReadView.h>
+   11  #include <xrpl/ledger/View.h>
+   12  #include <xrpl/ledger/entries/EscrowEntry.h>
+   13  #include <xrpl/ledger/helpers/AccountRootHelpers.h>
+   14  #include <xrpl/ledger/helpers/CredentialHelpers.h>
+   15  #include <xrpl/ledger/helpers/EscrowHelpers.h>
+   16  #include <xrpl/protocol/AccountID.h>
+   17  #include <xrpl/protocol/Concepts.h>
+   18  #include <xrpl/protocol/Feature.h>
+   19  #include <xrpl/protocol/Fees.h>
+   20  #include <xrpl/protocol/Indexes.h>
+   21  #include <xrpl/protocol/Rate.h>
+   22  #include <xrpl/protocol/SField.h>
+   23  #include <xrpl/protocol/STAmount.h>
+   24  #include <xrpl/protocol/STLedgerEntry.h>
+   25  #include <xrpl/protocol/STTx.h>
+   26  #include <xrpl/protocol/SeqProxy.h>
+   27  #include <xrpl/protocol/TER.h>
+   28  #include <xrpl/protocol/XRPAmount.h>
+   29  #include <xrpl/tx/Transactor.h>
+   30  
+   31  #include <cstdint>
+   32  #include <optional>
+   33  #include <system_error>
+   34  #include <variant>
+   35  
+   36  namespace xrpl {
+   37  
+   38  // During an EscrowFinish, the transaction must specify both
+   39  // a condition and a fulfillment. We track whether that
+   40  // fulfillment matches and validates the condition.
+   41  constexpr HashRouterFlags kSfCfInvalid = HashRouterFlags::PRIVATE5;
+   42  constexpr HashRouterFlags kSfCfValid = HashRouterFlags::PRIVATE6;
+   43  
+   44  //------------------------------------------------------------------------------
+   45  
+   46  static bool
+   47  checkCondition(Slice f, Slice c)
+   48  {
+   49      using namespace xrpl::cryptoconditions;
+   50  
+   51      std::error_code ec;
+   52  
+   53      auto const condition = Condition::deserialize(c, ec);
+   54      if (!condition)
+   55          return false;
+   56  
+   57      auto const fulfillment = Fulfillment::deserialize(f, ec);
+   58      if (!fulfillment)
+   59          return false;
+   60  
+   61      return validate(*fulfillment, *condition);
+   62  }
+   63  
+   64  bool
+   65  EscrowFinish::checkExtraFeatures(PreflightContext const& ctx)
+   66  {
+   67      if (ctx.tx.isFieldPresent(sfCredentialIDs) && !ctx.rules.enabled(featureCredentials))
+   68          return false;
+   69  
+   70      if (ctx.tx.isFieldPresent(sfGas) && !ctx.rules.enabled(featureSmartEscrow))
+   71          return false;
+   72  
+   73      return true;
+   74  }
+   75  
+   76  NotTEC
+   77  EscrowFinish::preflight(PreflightContext const& ctx)
+   78  {
+   79      auto const cb = ctx.tx[~sfCondition];
+   80      auto const fb = ctx.tx[~sfFulfillment];
+   81  
+   82      // If you specify a condition, then you must also specify
+   83      // a fulfillment.
+   84      if (static_cast<bool>(cb) != static_cast<bool>(fb))
+   85      {
+   86          JLOG(ctx.j.debug()) << "Condition != Fulfillment";
+   87          return temMALFORMED;
+   88      }
+   89  
+   90      if (auto const allowance = ctx.tx[~sfGas]; allowance)
+   91      {
+   92          // Protocol ceiling only; `preflight` has no view.
+   93          if (*allowance == 0)
+   94          {
+   95              return temBAD_LIMIT;
+   96          }
+   97          if (*allowance > kMaxGasLimit)
+   98          {
+   99              JLOG(ctx.j.debug()) << "Gas too large: " << *allowance;
+  100              return temBAD_LIMIT;
+  101          }
+  102      }
+  103  
+  104      return tesSUCCESS;
+  105  }
+  106  
+  107  NotTEC
+  108  EscrowFinish::preflightSigValidated(PreflightContext const& ctx)
+  109  {
+  110      auto const cb = ctx.tx[~sfCondition];
+  111      auto const fb = ctx.tx[~sfFulfillment];
+  112  
+  113      if (cb && fb)
+  114      {
+  115          auto& router = ctx.registry.get().getHashRouter();
+  116  
+  117          auto const id = ctx.tx.getTransactionID();
+  118          auto flags = router.getFlags(id);
+  119  
+  120          // If we haven't checked the condition, check it
+  121          // now. Other than a malformed condition, whether
+  122          // it passes or not isn't important in preflight.
+  123          if (!any(flags & (kSfCfInvalid | kSfCfValid)))
+  124          {
+  125              if (checkCondition(*fb, *cb))
+  126              {
+  127                  router.setFlags(id, kSfCfValid);
+  128                  flags = kSfCfValid;
+  129              }
+  130              else
+  131              {
+  132                  router.setFlags(id, kSfCfInvalid);
+  133                  flags = kSfCfInvalid;
+  134              }
+  135          }
+  136  
+  137          // The invalid flag also covers a bad fulfillment, so
+  138          // check the condition itself. This runs whether or not
+  139          // the flag was cached, so the result is the same on
+  140          // every node.
+  141          if (any(flags & kSfCfInvalid) && ctx.rules.enabled(fixCleanup3_5_0))
+  142          {
+  143              using namespace xrpl::cryptoconditions;
+  144  
+  145              std::error_code ec;
+  146  
+  147              auto const condition = Condition::deserialize(*cb, ec);
+  148              if (!condition)
+  149              {
+  150                  JLOG(ctx.j.debug()) << "Malformed condition during escrow finish: " << ec.message();
+  151                  return temMALFORMED;
+  152              }
+  153          }
+  154      }
+  155  
+  156      if (auto const err = credentials::checkFields(ctx.tx, ctx.rules, ctx.j); !isTesSuccess(err))
+  157          return err;
+  158  
+  159      return tesSUCCESS;
+  160  }
+  161  
+  162  XRPAmount
+  163  EscrowFinish::calculateBaseFee(ReadView const& view, STTx const& tx)
+  164  {
+  165      XRPAmount extraFee{0};
+  166  
+  167      if (auto const fb = tx[~sfFulfillment])
+  168      {
+  169          extraFee += view.fees().base * (32 + (fb->size() / 16));
+  170      }
+  171      if (auto const allowance = tx[~sfGas]; allowance)
+  172      {
+  173          // The extra fee is the allowance in drops, rounded up to the nearest
+  174          // whole drop. Widen before multiplying: both factors are 32-bit.
+  175          std::uint64_t const allowanceFee =
+  176              ((std::uint64_t{*allowance} * view.fees().gasPrice) + microDropsPerDrop - 1) /
+  177              microDropsPerDrop;
+  178          extraFee += allowanceFee;
+  179      }
+  180      return Transactor::calculateBaseFee(view, tx) + extraFee;
+  181  }
+  182  
+  183  TER
+  184  EscrowFinish::preclaim(PreclaimContext const& ctx)
+  185  {
+  186      if (ctx.view.rules().enabled(featureCredentials))
+  187      {
+  188          if (auto const err = credentials::valid(ctx.tx, ctx.view, ctx.tx[sfAccount], ctx.j);
+  189              !isTesSuccess(err))
+  190              return err;
+  191      }
+  192  
+  193      if (ctx.view.rules().enabled(featureTokenEscrow) ||
+  194          ctx.view.rules().enabled(featureSmartEscrow))
+  195      {
+  196          // this check is done in doApply before this amendment is enabled
+  197          auto const seqProxy = SeqProxy::rawSequence(ctx.tx[sfOfferSequence]);
+  198          EscrowEntryR const escrow(ctx.tx[sfOwner], seqProxy, ctx.view);
+  199          if (!escrow)
+  200              return tecNO_TARGET;
+  201  
+  202          if (ctx.view.rules().enabled(featureSmartEscrow))
+  203          {
+  204              if (escrow->isFieldPresent(sfBytecode))
+  205              {
+  206                  if (!ctx.tx.isFieldPresent(sfGas))
+  207                  {
+  208                      JLOG(ctx.j.debug()) << "Bytecode requires Gas";
+  209                      return tefBYTECODE_NOT_INCLUDED;
+  210                  }
+  211  
+  212                  // The limits are voted, so they can change between ledgers.
+  213                  // A `tef`, unlike a `tem`, does not mark the transaction bad
+  214                  // for the hold time.
+  215                  auto const& fees = ctx.view.fees();
+  216                  if (isBytecodeExecutionDisabled(fees))
+  217                  {
+  218                      JLOG(ctx.j.debug()) << "WASM runtime deactivated by fee voting";
+  219                      return tefTEMP_DISABLED;
+  220                  }
+  221  
+  222                  if (ctx.tx[sfGas] > fees.gasLimit)
+  223                  {
+  224                      JLOG(ctx.j.debug()) << "Gas over voted limit: " << ctx.tx[sfGas];
+  225                      return tefEXCEEDS_LIMIT;
+  226                  }
+  227              }
+  228              else
+  229              {
+  230                  if (ctx.tx.isFieldPresent(sfGas))
+  231                  {
+  232                      JLOG(ctx.j.debug()) << "Bytecode not present, "
+  233                                             "Gas present";
+  234                      return tefNO_BYTECODE;
+  235                  }
+  236              }
+  237          }
+  238          if (ctx.view.rules().enabled(featureTokenEscrow))
+  239          {
+  240              AccountID const dest = (*escrow)[sfDestination];
+  241              STAmount const amount = (*escrow)[sfAmount];
+  242  
+  243              if (!isXRP(amount))
+  244              {
+  245                  if (auto const ret = std::visit(
+  246                          [&]<typename T>(T const&) {
+  247                              return escrowUnlockPreclaimHelper<T>(ctx.view, dest, amount);
+  248                          },
+  249                          amount.asset().value());
+  250                      !isTesSuccess(ret))
+  251                      return ret;
+  252              }
+  253          }
+  254      }
+  255      return tesSUCCESS;
+  256  }
+  257  
+  258  TER
+  259  EscrowFinish::doApply()
+  260  {
+  261      auto const seqProxy = SeqProxy::rawSequence(ctx_.tx[sfOfferSequence]);
+  262      EscrowEntryW escrow(ctx_.tx[sfOwner], seqProxy, ctx_.view(), j_);
+  263      if (!escrow)
+  264      {
+  265          if (ctx_.view().rules().enabled(featureTokenEscrow) ||
+  266              ctx_.view().rules().enabled(featureSmartEscrow))
+  267              return tecINTERNAL;  // LCOV_EXCL_LINE
+  268  
+  269          return tecNO_TARGET;
+  270      }
+  271  
+  272      // If a cancel time is present, a finish operation should only succeed prior
+  273      // to that time.
+  274      auto const now = ctx_.view().header().parentCloseTime;
+  275  
+  276      // Too soon: can't execute before the finish time
+  277      if ((*escrow)[~sfFinishAfter] && !after(now, (*escrow)[sfFinishAfter]))
+  278          return tecNO_PERMISSION;
+  279  
+  280      // Too late: can't execute after the cancel time
+  281      if ((*escrow)[~sfCancelAfter] && after(now, (*escrow)[sfCancelAfter]))
+  282          return tecNO_PERMISSION;
+  283  
+  284      AccountID const destID = (*escrow)[sfDestination];
+  285      auto const sled = ctx_.view().peek(keylet::account(destID));
+  286      if (ctx_.view().rules().enabled(featureSmartEscrow))
+  287      {
+  288          // NOTE: Escrow payments cannot be used to fund accounts.
+  289          if (!sled)
+  290              return tecNO_DST;
+  291  
+  292          if (auto err =
+  293                  verifyDepositPreauth(ctx_.tx, ctx_.view(), accountID_, destID, sled, ctx_.journal);
+  294              !isTesSuccess(err))
+  295              return err;
+  296      }
+  297  
+  298      // Check cryptocondition fulfillment
+  299      {
+  300          auto const id = ctx_.tx.getTransactionID();
+  301          auto flags = ctx_.registry.get().getHashRouter().getFlags(id);
+  302  
+  303          auto const cb = ctx_.tx[~sfCondition];
+  304  
+  305          // It's unlikely that the results of the check will
+  306          // expire from the hash router, but if it happens,
+  307          // simply re-run the check.
+  308          if (cb && !any(flags & (kSfCfInvalid | kSfCfValid)))
+  309          {
+  310              // LCOV_EXCL_START
+  311              auto const fb = ctx_.tx[~sfFulfillment];
+  312  
+  313              if (!fb)
+  314                  return tecINTERNAL;
+  315  
+  316              if (checkCondition(*fb, *cb))
+  317              {
+  318                  flags = kSfCfValid;
+  319              }
+  320              else
+  321              {
+  322                  flags = kSfCfInvalid;
+  323              }
+  324  
+  325              ctx_.registry.get().getHashRouter().setFlags(id, flags);
+  326              // LCOV_EXCL_STOP
+  327          }
+  328  
+  329          // If the check failed, then simply return an error
+  330          // and don't look at anything else.
+  331          if (any(flags & kSfCfInvalid))
+  332              return tecCRYPTOCONDITION_ERROR;
+  333  
+  334          // Check against condition in the ledger entry:
+  335          auto const cond = (*escrow)[~sfCondition];
+  336  
+  337          // If a condition wasn't specified during creation,
+  338          // one shouldn't be included now.
+  339          if (!cond && cb)
+  340              return tecCRYPTOCONDITION_ERROR;
+  341  
+  342          // If a condition was specified during creation of
+  343          // the suspended payment, the identical condition
+  344          // must be presented again. We don't check if the
+  345          // fulfillment matches the condition since we did
+  346          // that in preflight.
+  347          if (cond && (cond != cb))
+  348              return tecCRYPTOCONDITION_ERROR;
+  349      }
+  350  
+  351      if (!ctx_.view().rules().enabled(featureSmartEscrow))
+  352      {
+  353          // NOTE: Escrow payments cannot be used to fund accounts.
+  354          if (!sled)
+  355              return tecNO_DST;
+  356  
+  357          if (auto err =
+  358                  verifyDepositPreauth(ctx_.tx, ctx_.view(), accountID_, destID, sled, ctx_.journal);
+  359              !isTesSuccess(err))
+  360              return err;
+  361      }
+  362  
+  363      // Execute custom release function
+  364      if ((*escrow)[~sfBytecode])
+  365      {
+  366          // TODO(SmartEscrow): run the escrow's contract here once the WASM
+  367          // engine lands. That change also brings with it the reporting the run
+  368          // produces - the gas it consumed and the code it returned, in the
+  369          // transaction metadata - and the tecBYTECODE_REJECTED result that lets
+  370          // a rejected escrow survive with the data the contract wrote.
+  371          //
+  372          // Until then an escrow carrying bytecode can be created, funded and
+  373          // cancelled, but not finished. Reachable only under featureSmartEscrow,
+  374          // which is Supported::No.
+  375          JLOG(j_.debug()) << "EscrowFinish: no WASM engine to run the escrow's bytecode";
+  376          return tecFAILED_PROCESSING;
+  377      }
+  378  
+  379      AccountID const account = (*escrow)[sfAccount];
+  380  
+  381      // Remove escrow from owner directory
+  382      {
+  383          auto const page = (*escrow)[sfOwnerNode];
+  384          if (!ctx_.view().dirRemove(keylet::ownerDir(account), page, escrow.key(), true))
+  385          {
+  386              // LCOV_EXCL_START
+  387              JLOG(j_.fatal()) << "Unable to delete Escrow from owner.";
+  388              return tefBAD_LEDGER;
+  389              // LCOV_EXCL_STOP
+  390          }
+  391      }
+  392  
+  393      // Remove escrow from recipient's owner directory, if present.
+  394      if (auto const optPage = (*escrow)[~sfDestinationNode])
+  395      {
+  396          if (!ctx_.view().dirRemove(keylet::ownerDir(destID), *optPage, escrow.key(), true))
+  397          {
+  398              // LCOV_EXCL_START
+  399              JLOG(j_.fatal()) << "Unable to delete Escrow from recipient.";
+  400              return tefBAD_LEDGER;
+  401              // LCOV_EXCL_STOP
+  402          }
+  403      }
+  404  
+  405      auto const reserveToSubtract = calculateAdditionalReserve((*escrow)[~sfBytecode]);
+  406  
+  407      // Delivery can auto-create the destination's holding; the removed escrow
+  408      // must not be counted against its reserve. The two share a reserve payer
+  409      // for a self-escrow, or when one sponsor covers both.
+  410      bool const recycleReserve =
+  411          ctx_.view().rules().enabled(featureSponsor) || ctx_.view().rules().enabled(fixCleanup3_4_0);
+  412      if (recycleReserve)
+  413      {
+  414          decreaseOwnerCountForObject(
+  415              ctx_.view(), account, escrow.mutableRawSle(), reserveToSubtract, ctx_.journal);
+  416      }
+  417  
+  418      STAmount const amount = escrow->getFieldAmount(sfAmount);
+  419      // Transfer amount to destination
+  420      if (isXRP(amount))
+  421      {
+  422          (*sled)[sfBalance] = (*sled)[sfBalance] + amount;
+  423      }
+  424      else
+  425      {
+  426          if (!ctx_.view().rules().enabled(featureTokenEscrow))
+  427              return temDISABLED;  // LCOV_EXCL_LINE
+  428  
+  429          Rate lockedRate = escrow->isFieldPresent(sfTransferRate)
+  430              ? xrpl::Rate(escrow->getFieldU32(sfTransferRate))
+  431              : kParityRate;
+  432          auto const issuer = amount.getIssuer();
+  433          bool const createAsset = destID == accountID_;
+  434          if (auto const ret = std::visit(
+  435                  [&]<typename T>(T const&) {
+  436                      return escrowUnlockApplyHelper<T>(
+  437                          ctx_.getApplyViewContext(),
+  438                          lockedRate,
+  439                          sled,
+  440                          preFeeBalance_,
+  441                          amount,
+  442                          issuer,
+  443                          account,
+  444                          destID,
+  445                          createAsset,
+  446                          j_);
+  447                  },
+  448                  amount.asset().value());
+  449              !isTesSuccess(ret))
+  450              return ret;
+  451  
+  452          // Remove escrow from issuers owner directory, if present.
+  453          if (auto const optPage = (*escrow)[~sfIssuerNode]; optPage)
+  454          {
+  455              if (!ctx_.view().dirRemove(keylet::ownerDir(issuer), *optPage, escrow.key(), true))
+  456              {
+  457                  // LCOV_EXCL_START
+  458                  JLOG(j_.fatal()) << "Unable to delete Escrow from recipient.";
+  459                  return tefBAD_LEDGER;
+  460                  // LCOV_EXCL_STOP
+  461              }
+  462          }
+  463      }
+  464  
+  465      ctx_.view().update(sled);
+  466  
+  467      if (!recycleReserve)
+  468      {
+  469          decreaseOwnerCountForObject(
+  470              ctx_.view(), account, escrow.mutableRawSle(), reserveToSubtract, ctx_.journal);
+  471      }
+  472  
+  473      // Remove escrow from ledger
+  474      escrow.erase();
+  475      return tesSUCCESS;
+  476  }
+  477  
+  478  void
+  479  EscrowFinish::visitInvariantEntry(bool, SLE::ConstRef, SLE::ConstRef)
+  480  {
+  481      // No transaction-specific invariants yet (future work).
+  482  }
+  483  
+  484  bool
+  485  EscrowFinish::finalizeInvariants(
+  486      STTx const&,
+  487      TER,
+  488      XRPAmount,
+  489      ReadView const&,
+  490      beast::Journal const&)
+  491  {
+  492      // No transaction-specific invariants yet (future work).
+  493      return true;
+  494  }
+  495  }  // namespace xrpl
+
+===== FILE: src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp | AFTER | 202 lines =====
+    1  #include <xrpl/tx/transactors/escrow/EscrowCancel.h>
+    2  
+    3  #include <xrpl/basics/Log.h>
+    4  #include <xrpl/ledger/ApplyView.h>
+    5  #include <xrpl/ledger/View.h>
+    6  #include <xrpl/ledger/entries/EscrowEntry.h>
+    7  #include <xrpl/ledger/helpers/AccountRootHelpers.h>
+    8  #include <xrpl/ledger/helpers/EscrowHelpers.h>
+    9  #include <xrpl/protocol/AccountID.h>
+   10  #include <xrpl/protocol/BurnedEscrowAccounts.h>
+   11  #include <xrpl/protocol/Concepts.h>
+   12  #include <xrpl/protocol/Feature.h>
+   13  #include <xrpl/protocol/Indexes.h>
+   14  #include <xrpl/protocol/Rate.h>
+   15  #include <xrpl/protocol/SField.h>
+   16  #include <xrpl/protocol/STAmount.h>
+   17  #include <xrpl/protocol/STLedgerEntry.h>
+   18  #include <xrpl/protocol/STTx.h>
+   19  #include <xrpl/protocol/SeqProxy.h>
+   20  #include <xrpl/protocol/TER.h>
+   21  #include <xrpl/protocol/XRPAmount.h>
+   22  #include <xrpl/tx/Transactor.h>
+   23  
+   24  #include <variant>
+   25  
+   26  namespace xrpl {
+   27  
+   28  NotTEC
+   29  EscrowCancel::preflight(PreflightContext const& ctx)
+   30  {
+   31      return tesSUCCESS;
+   32  }
+   33  
+   34  TER
+   35  EscrowCancel::preclaim(PreclaimContext const& ctx)
+   36  {
+   37      if (ctx.view.rules().enabled(featureTokenEscrow))
+   38      {
+   39          auto const seqProxy = SeqProxy::rawSequence(ctx.tx[sfOfferSequence]);
+   40          EscrowEntryR const escrow(ctx.tx[sfOwner], seqProxy, ctx.view);
+   41          if (!escrow)
+   42              return tecNO_TARGET;
+   43  
+   44          AccountID const account = (*escrow)[sfAccount];
+   45          STAmount const amount = (*escrow)[sfAmount];
+   46  
+   47          if (!isXRP(amount))
+   48          {
+   49              if (auto const ret = std::visit(
+   50                      [&]<typename T>(T const&) {
+   51                          return escrowUnlockPreclaimHelper<T>(ctx.view, account, amount, false);
+   52                      },
+   53                      amount.asset().value());
+   54                  !isTesSuccess(ret))
+   55                  return ret;
+   56          }
+   57      }
+   58      return tesSUCCESS;
+   59  }
+   60  
+   61  TER
+   62  EscrowCancel::doApply()
+   63  {
+   64      auto const seqProxy = SeqProxy::rawSequence(ctx_.tx[sfOfferSequence]);
+   65      EscrowEntryW escrow(ctx_.tx[sfOwner], seqProxy, ctx_.view(), j_);
+   66      if (!escrow)
+   67      {
+   68          if (ctx_.view().rules().enabled(featureTokenEscrow))
+   69              return tecINTERNAL;  // LCOV_EXCL_LINE
+   70  
+   71          return tecNO_TARGET;
+   72      }
+   73  
+   74      // Cancelling would hand the XRP back to the owner, which is the one thing
+   75      // a burn target must never do.
+   76      if (ctx_.view().rules().enabled(featureEscrowBurn) && isBurnTargetEscrow(*escrow))
+   77          return tecNO_PERMISSION;
+   78  
+   79      auto const now = ctx_.view().header().parentCloseTime;
+   80  
+   81      // No cancel time specified: can't execute at all.
+   82      if (!(*escrow)[~sfCancelAfter])
+   83          return tecNO_PERMISSION;
+   84  
+   85      // Too soon: can't execute before the cancel time.
+   86      if (!after(now, (*escrow)[sfCancelAfter]))
+   87          return tecNO_PERMISSION;
+   88  
+   89      AccountID const account = (*escrow)[sfAccount];
+   90  
+   91      // Remove escrow from owner directory
+   92      {
+   93          auto const page = (*escrow)[sfOwnerNode];
+   94          if (!ctx_.view().dirRemove(keylet::ownerDir(account), page, escrow.key(), true))
+   95          {
+   96              // LCOV_EXCL_START
+   97              JLOG(j_.fatal()) << "Unable to delete Escrow from owner.";
+   98              return tefBAD_LEDGER;
+   99              // LCOV_EXCL_STOP
+  100          }
+  101      }
+  102  
+  103      // Remove escrow from recipient's owner directory, if present.
+  104      if (auto const optPage = (*escrow)[~sfDestinationNode]; optPage)
+  105      {
+  106          if (!ctx_.view().dirRemove(
+  107                  keylet::ownerDir((*escrow)[sfDestination]), *optPage, escrow.key(), true))
+  108          {
+  109              // LCOV_EXCL_START
+  110              JLOG(j_.fatal()) << "Unable to delete Escrow from recipient.";
+  111              return tefBAD_LEDGER;
+  112              // LCOV_EXCL_STOP
+  113          }
+  114      }
+  115  
+  116      auto const sle = ctx_.view().peek(keylet::account(account));
+  117      STAmount const amount = escrow->getFieldAmount(sfAmount);
+  118  
+  119      auto const reserveToSubtract = calculateAdditionalReserve((*escrow)[~sfBytecode]);
+  120  
+  121      // The return can re-create a holding the owner deleted while the escrow
+  122      // was pending; the removed escrow must not be counted against its reserve.
+  123      bool const recycleReserve = ctx_.view().rules().enabled(fixCleanup3_4_0);
+  124      if (recycleReserve)
+  125      {
+  126          decreaseOwnerCountForObject(
+  127              ctx_.view(), sle, escrow.mutableRawSle(), reserveToSubtract, ctx_.journal);
+  128      }
+  129  
+  130      // Transfer amount back to the owner
+  131      if (isXRP(amount))
+  132      {
+  133          (*sle)[sfBalance] = (*sle)[sfBalance] + amount;
+  134      }
+  135      else
+  136      {
+  137          if (!ctx_.view().rules().enabled(featureTokenEscrow))
+  138              return temDISABLED;  // LCOV_EXCL_LINE
+  139  
+  140          auto const issuer = amount.getIssuer();
+  141          bool const createAsset = account == accountID_;
+  142          if (auto const ret = std::visit(
+  143                  [&]<typename T>(T const&) {
+  144                      return escrowUnlockApplyHelper<T>(
+  145                          ctx_.getApplyViewContext(),
+  146                          kParityRate,
+  147                          ctx_.view().rules().enabled(fixCleanup3_2_0) ? sle : escrow.mutableRawSle(),
+  148                          preFeeBalance_,
+  149                          amount,
+  150                          issuer,
+  151                          account,  // sender and receiver are the same
+  152                          account,
+  153                          createAsset,
+  154                          j_);
+  155                  },
+  156                  amount.asset().value());
+  157              !isTesSuccess(ret))
+  158              return ret;  // LCOV_EXCL_LINE
+  159  
+  160          // Remove escrow from issuers owner directory, if present.
+  161          if (auto const optPage = (*escrow)[~sfIssuerNode]; optPage)
+  162          {
+  163              if (!ctx_.view().dirRemove(keylet::ownerDir(issuer), *optPage, escrow.key(), true))
+  164              {
+  165                  // LCOV_EXCL_START
+  166                  JLOG(j_.fatal()) << "Unable to delete Escrow from recipient.";
+  167                  return tefBAD_LEDGER;
+  168                  // LCOV_EXCL_STOP
+  169              }
+  170          }
+  171      }
+  172  
+  173      if (!recycleReserve)
+  174      {
+  175          decreaseOwnerCountForObject(
+  176              ctx_.view(), sle, escrow.mutableRawSle(), reserveToSubtract, ctx_.journal);
+  177      }
+  178  
+  179      // Remove escrow from ledger
+  180      escrow.erase();
+  181  
+  182      return tesSUCCESS;
+  183  }
+  184  
+  185  void
+  186  EscrowCancel::visitInvariantEntry(bool, SLE::ConstRef, SLE::ConstRef)
+  187  {
+  188      // No transaction-specific invariants yet (future work).
+  189  }
+  190  
+  191  bool
+  192  EscrowCancel::finalizeInvariants(
+  193      STTx const&,
+  194      TER,
+  195      XRPAmount,
+  196      ReadView const&,
+  197      beast::Journal const&)
+  198  {
+  199      // No transaction-specific invariants yet (future work).
+  200      return true;
+  201  }
+  202  }  // namespace xrpl
+
+===== FILE: src/libxrpl/tx/invariants/InvariantCheck.cpp | AFTER | 1526 lines =====
+    1  #include <xrpl/tx/invariants/InvariantCheck.h>
+    2  
+    3  #include <xrpl/basics/Log.h>
+    4  #include <xrpl/basics/base_uint.h>
+    5  #include <xrpl/beast/utility/Journal.h>
+    6  #include <xrpl/beast/utility/Zero.h>
+    7  #include <xrpl/beast/utility/instrumentation.h>
+    8  #include <xrpl/ledger/ReadView.h>
+    9  #include <xrpl/ledger/helpers/AccountRootHelpers.h>
+   10  #include <xrpl/ledger/helpers/TokenHelpers.h>
+   11  #include <xrpl/protocol/AccountID.h>
+   12  #include <xrpl/protocol/Asset.h>
+   13  #include <xrpl/protocol/BurnedEscrowAccounts.h>
+   14  #include <xrpl/protocol/Feature.h>
+   15  #include <xrpl/protocol/Indexes.h>
+   16  #include <xrpl/protocol/Issue.h>
+   17  #include <xrpl/protocol/Keylet.h>
+   18  #include <xrpl/protocol/LedgerFormats.h>
+   19  #include <xrpl/protocol/MPTIssue.h>
+   20  #include <xrpl/protocol/Protocol.h>
+   21  #include <xrpl/protocol/Rules.h>
+   22  #include <xrpl/protocol/SField.h>
+   23  #include <xrpl/protocol/STAmount.h>
+   24  #include <xrpl/protocol/STLedgerEntry.h>
+   25  #include <xrpl/protocol/STNumber.h>  // IWYU pragma: keep
+   26  #include <xrpl/protocol/STTx.h>
+   27  #include <xrpl/protocol/STVector256.h>
+   28  #include <xrpl/protocol/SystemParameters.h>
+   29  #include <xrpl/protocol/TER.h>
+   30  #include <xrpl/protocol/TxFormats.h>
+   31  #include <xrpl/protocol/TxSettings.h>
+   32  #include <xrpl/protocol/UintTypes.h>
+   33  #include <xrpl/protocol/XRPAmount.h>
+   34  #include <xrpl/tx/invariants/InvariantCheckPrivilege.h>
+   35  
+   36  #include <algorithm>
+   37  #include <cstdint>
+   38  #include <functional>
+   39  #include <memory>
+   40  #include <optional>
+   41  #include <sstream>
+   42  #include <string>
+   43  #include <vector>
+   44  
+   45  namespace xrpl {
+   46  
+   47  #pragma push_macro("UNWRAP")
+   48  #undef UNWRAP
+   49  #pragma push_macro("TRANSACTION")
+   50  #undef TRANSACTION
+   51  
+   52  #define UNWRAP(...) __VA_ARGS__
+   53  #define TRANSACTION(tag, value, name, settings, ...)                                  \
+   54      case tag: {                                                                       \
+   55          return ((TxSettings UNWRAP settings).privileges & priv) != Privilege::NoPriv; \
+   56      }
+   57  
+   58  bool
+   59  hasPrivilege(STTx const& tx, Privilege priv)
+   60  {
+   61      switch (tx.getTxnType())
+   62      {
+   63  #include <xrpl/protocol/detail/transactions.macro>
+   64  
+   65          // Deprecated types
+   66          default:
+   67              return false;
+   68      }
+   69  };
+   70  
+   71  #undef TRANSACTION
+   72  #pragma pop_macro("TRANSACTION")
+   73  #undef UNWRAP
+   74  #pragma pop_macro("UNWRAP")
+   75  
+   76  // Returns the human-readable name of a ledger entry's type, falling back to
+   77  // the numeric type if the format is somehow unknown.
+   78  static std::string
+   79  ledgerEntryTypeName(SLE const& sle)
+   80  {
+   81      auto const item = LedgerFormats::getInstance().findByType(sle.getType());
+   82  
+   83      if (item == nullptr)
+   84      {
+   85          // LCOV_EXCL_START
+   86          UNREACHABLE("xrpl::ledgerEntryTypeName : ledger entry has no known ledger format");
+   87          return std::to_string(sle.getType());
+   88          // LCOV_EXCL_STOP
+   89      }
+   90      return item->getName();
+   91  }
+   92  
+   93  void
+   94  TransactionFeeCheck::visitEntry(bool, SLE::ConstRef, SLE::ConstRef)
+   95  {
+   96      // nothing to do
+   97  }
+   98  
+   99  bool
+  100  TransactionFeeCheck::finalize(
+  101      STTx const& tx,
+  102      TER const,
+  103      XRPAmount const fee,
+  104      ReadView const&,
+  105      beast::Journal const& j)
+  106  {
+  107      // We should never charge a negative fee
+  108      if (fee.drops() < 0)
+  109      {
+  110          JLOG(j.fatal()) << "Invariant failed: fee paid was negative: " << fee.drops();
+  111          return false;
+  112      }
+  113  
+  114      // We should never charge a fee that's greater than or equal to the
+  115      // entire XRP supply.
+  116      if (fee >= kInitialXrp)
+  117      {
+  118          JLOG(j.fatal()) << "Invariant failed: fee paid exceeds system limit: " << fee.drops();
+  119          return false;
+  120      }
+  121  
+  122      // We should never charge more for a transaction than the transaction
+  123      // authorizes. It's possible to charge less in some circumstances.
+  124      if (fee > tx.getFieldAmount(sfFee).xrp())
+  125      {
+  126          JLOG(j.fatal()) << "Invariant failed: fee paid is " << fee.drops()
+  127                          << " exceeds fee specified in transaction.";
+  128          return false;
+  129      }
+  130  
+  131      return true;
+  132  }
+  133  
+  134  //------------------------------------------------------------------------------
+  135  
+  136  void
+  137  XRPNotCreated::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef after)
+  138  {
+  139      /* We go through all modified ledger entries, looking only at account roots,
+  140       * escrow payments, and payment channels. We remove from the total any
+  141       * previous XRP values and add to the total any new XRP values. The net
+  142       * balance of a payment channel is computed from two fields (amount and
+  143       * balance) and deletions are ignored for paychan and escrow because the
+  144       * amount fields have not been adjusted for those in the case of deletion.
+  145       */
+  146      if (before)
+  147      {
+  148          switch (before->getType())
+  149          {
+  150              case ltACCOUNT_ROOT:
+  151                  drops_ -= (*before)[sfBalance].xrp().drops();
+  152                  break;
+  153              case ltPAYCHAN:
+  154                  drops_ -= ((*before)[sfAmount] - (*before)[sfBalance]).xrp().drops();
+  155                  break;
+  156              case ltESCROW:
+  157                  if (isXRP((*before)[sfAmount]))
+  158                      drops_ -= (*before)[sfAmount].xrp().drops();
+  159  
+  160                  // Tracked whether or not the amendment is enabled: finalize
+  161                  // decides if destroying this XRP was allowed.
+  162                  if (isDelete && isBurnTargetEscrow(*before))
+  163                      burnedEscrowDrops_ += (*before)[sfAmount].xrp().drops();
+  164                  break;
+  165              case ltSPONSORSHIP:
+  166                  if (before->isFieldPresent(sfFeeAmount))
+  167                  {
+  168                      XRPL_ASSERT(
+  169                          isXRP((*before)[sfFeeAmount]),
+  170                          "XRPNotCreated::visitEntry : Sponsorship.FeeAmount is XRP");
+  171                      drops_ -= (*before)[sfFeeAmount].xrp().drops();
+  172                  }
+  173                  break;
+  174              default:
+  175                  break;
+  176          }
+  177      }
+  178  
+  179      if (!after)
+  180      {
+  181          // LCOV_EXCL_START
+  182          UNREACHABLE("xrpl::XRPNotCreated::visitEntry : after can't be null");
+  183          return;
+  184          // LCOV_EXCL_STOP
+  185      }
+  186      switch (after->getType())
+  187      {
+  188          case ltACCOUNT_ROOT:
+  189              drops_ += (*after)[sfBalance].xrp().drops();
+  190              break;
+  191          case ltPAYCHAN:
+  192              if (!isDelete)
+  193                  drops_ += ((*after)[sfAmount] - (*after)[sfBalance]).xrp().drops();
+  194              break;
+  195          case ltESCROW:
+  196              if (!isDelete && isXRP((*after)[sfAmount]))
+  197                  drops_ += (*after)[sfAmount].xrp().drops();
+  198              break;
+  199          case ltSPONSORSHIP:
+  200              if (!isDelete && after->isFieldPresent(sfFeeAmount))
+  201              {
+  202                  XRPL_ASSERT(
+  203                      isXRP((*after)[sfFeeAmount]),
+  204                      "XRPNotCreated::visitEntry : Sponsorship.FeeAmount is XRP");
+  205                  drops_ += (*after)[sfFeeAmount].xrp().drops();
+  206              }
+  207              break;
+  208          default:
+  209              break;
+  210      }
+  211  }
+  212  
+  213  bool
+  214  XRPNotCreated::finalize(
+  215      STTx const& tx,
+  216      TER const,
+  217      XRPAmount const fee,
+  218      ReadView const& view,
+  219      beast::Journal const& j) const
+  220  {
+  221      // drops_ is a full-width running total, so a value that would have wrapped a
+  222      // 64-bit accumulator is caught here.
+  223  
+  224      // The net change should never be positive, as this would mean that the
+  225      // transaction created XRP out of thin air. That's not possible.
+  226      if (drops_ > 0)
+  227      {
+  228          JLOG(j.fatal()) << "Invariant failed: XRP net change was positive: " << drops_;
+  229          return false;
+  230      }
+  231  
+  232      // Finishing a burn-target escrow must destroy exactly its XRP on top of
+  233      // the fee: delivering it instead fails here just as destroying anything
+  234      // else does. Every other transaction may still destroy only the fee.
+  235      boost::multiprecision::int128_t burned = 0;
+  236      if (view.rules().enabled(featureEscrowBurn))
+  237      {
+  238          if (tx.getTxnType() == ttESCROW_FINISH)
+  239          {
+  240              burned = burnedEscrowDrops_;
+  241          }
+  242          else if (burnedEscrowDrops_ != 0)
+  243          {
+  244              // The sums below would still balance if another transaction
+  245              // removed the escrow and returned its XRP to someone.
+  246              JLOG(j.fatal()) << "Invariant failed: burn-target escrow holding " << burnedEscrowDrops_
+  247                              << " drops was removed by a transaction other than EscrowFinish";
+  248              return false;
+  249          }
+  250      }
+  251  
+  252      // The negative of the net change should be equal to actual fee charged.
+  253      if (-drops_ != fee.drops() + burned)
+  254      {
+  255          if (burned != 0)
+  256          {
+  257              JLOG(j.fatal()) << "Invariant failed: XRP net change of " << drops_
+  258                              << " doesn't match fee " << fee.drops() << " plus burned escrow XRP "
+  259                              << burned;
+  260          }
+  261          else
+  262          {
+  263              JLOG(j.fatal()) << "Invariant failed: XRP net change of " << drops_
+  264                              << " doesn't match fee " << fee.drops();
+  265          }
+  266          return false;
+  267      }
+  268  
+  269      return true;
+  270  }
+  271  
+  272  //------------------------------------------------------------------------------
+  273  
+  274  void
+  275  XRPBalanceChecks::visitEntry(bool, SLE::ConstRef before, SLE::ConstRef after)
+  276  {
+  277      auto const isBad = [](STAmount const& balance) {
+  278          if (!balance.native())
+  279              return true;
+  280  
+  281          auto const drops = balance.xrp();
+  282  
+  283          // Can't have more than the number of drops instantiated
+  284          // in the genesis ledger.
+  285          if (drops > kInitialXrp)
+  286              return true;
+  287  
+  288          // Can't have a negative balance (0 is OK)
+  289          if (drops < XRPAmount{0})
+  290              return true;
+  291  
+  292          return false;
+  293      };
+  294  
+  295      if (before && before->getType() == ltACCOUNT_ROOT)
+  296          bad_ |= isBad((*before)[sfBalance]);
+  297  
+  298      if (after && after->getType() == ltACCOUNT_ROOT)
+  299          bad_ |= isBad((*after)[sfBalance]);
+  300  }
+  301  
+  302  bool
+  303  XRPBalanceChecks::finalize(
+  304      STTx const&,
+  305      TER const,
+  306      XRPAmount const,
+  307      ReadView const&,
+  308      beast::Journal const& j) const
+  309  {
+  310      if (bad_)
+  311      {
+  312          JLOG(j.fatal()) << "Invariant failed: incorrect account XRP balance";
+  313          return false;
+  314      }
+  315  
+  316      return true;
+  317  }
+  318  
+  319  //------------------------------------------------------------------------------
+  320  
+  321  void
+  322  NoBadOffers::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef after)
+  323  {
+  324      auto const isBad = [](STAmount const& pays, STAmount const& gets) {
+  325          // An offer should never be negative
+  326          if (pays < beast::kZero)
+  327              return true;
+  328  
+  329          if (gets < beast::kZero)
+  330              return true;
+  331  
+  332          // Can't have an XRP to XRP offer:
+  333          return pays.native() && gets.native();
+  334      };
+  335  
+  336      if (before && before->getType() == ltOFFER)
+  337          bad_ |= isBad((*before)[sfTakerPays], (*before)[sfTakerGets]);
+  338  
+  339      if (after && after->getType() == ltOFFER)
+  340          bad_ |= isBad((*after)[sfTakerPays], (*after)[sfTakerGets]);
+  341  }
+  342  
+  343  bool
+  344  NoBadOffers::finalize(
+  345      STTx const&,
+  346      TER const,
+  347      XRPAmount const,
+  348      ReadView const&,
+  349      beast::Journal const& j) const
+  350  {
+  351      if (bad_)
+  352      {
+  353          JLOG(j.fatal()) << "Invariant failed: offer with a bad amount";
+  354          return false;
+  355      }
+  356  
+  357      return true;
+  358  }
+  359  
+  360  //------------------------------------------------------------------------------
+  361  
+  362  void
+  363  NoZeroEscrow::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef after)
+  364  {
+  365      auto const isBad = [](STAmount const& amount) {
+  366          // XRP case
+  367          if (amount.native())
+  368          {
+  369              if (amount.xrp() <= XRPAmount{0})
+  370                  return true;
+  371  
+  372              if (amount.xrp() >= kInitialXrp)
+  373                  return true;
+  374          }
+  375          else
+  376          {
+  377              return amount.asset().visit(
+  378                  [&](Issue const& issue) {
+  379                      // IOU case
+  380                      if (amount <= beast::kZero)
+  381                          return true;
+  382  
+  383                      if (badCurrency() == issue.currency)
+  384                          return true;
+  385  
+  386                      return false;
+  387                  }
+  388  
+  389                  // MPT case
+  390                  ,
+  391                  [&](MPTIssue const&) {
+  392                      if (amount <= beast::kZero)
+  393                          return true;
+  394  
+  395                      if (amount.mpt() > MPTAmount{kMaxMpTokenAmount})
+  396                          return true;  // LCOV_EXCL_LINE
+  397  
+  398                      return false;
+  399                  });
+  400          }
+  401          return false;
+  402      };
+  403  
+  404      if (before && before->getType() == ltESCROW)
+  405          bad_ |= isBad((*before)[sfAmount]);
+  406  
+  407      if (after && after->getType() == ltESCROW)
+  408          bad_ |= isBad((*after)[sfAmount]);
+  409  
+  410      auto const checkAmount = [this](std::int64_t amount) {
+  411          if (amount > kMaxMpTokenAmount || amount < 0)
+  412              bad_ |= true;
+  413      };
+  414  
+  415      bool const overwriteFixEnabled = isFeatureEnabled(fixCleanup3_1_3, true);
+  416  
+  417      if (after && after->getType() == ltMPTOKEN_ISSUANCE)
+  418      {
+  419          auto const outstanding = (*after)[sfOutstandingAmount];
+  420          checkAmount(outstanding);
+  421          if (auto const locked = (*after)[~sfLockedAmount])
+  422          {
+  423              checkAmount(*locked);
+  424              bool const isBad = outstanding < *locked;
+  425              if (overwriteFixEnabled)
+  426              {
+  427                  bad_ |= isBad;
+  428              }
+  429              else
+  430              {
+  431                  bad_ = isBad;
+  432              }
+  433          }
+  434      }
+  435  
+  436      if (after && after->getType() == ltMPTOKEN)
+  437      {
+  438          auto const mptAmount = (*after)[sfMPTAmount];
+  439          checkAmount(mptAmount);
+  440          if (auto const locked = (*after)[~sfLockedAmount])
+  441          {
+  442              checkAmount(*locked);
+  443          }
+  444      }
+  445  }
+  446  
+  447  bool
+  448  NoZeroEscrow::finalize(
+  449      STTx const& txn,
+  450      TER const,
+  451      XRPAmount const,
+  452      ReadView const&,
+  453      beast::Journal const& j) const
+  454  {
+  455      if (bad_)
+  456      {
+  457          JLOG(j.fatal()) << "Invariant failed: escrow specifies invalid amount";
+  458          return false;
+  459      }
+  460  
+  461      return true;
+  462  }
+  463  
+  464  //------------------------------------------------------------------------------
+  465  
+  466  void
+  467  AccountRootsNotDeleted::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef)
+  468  {
+  469      if (isDelete && before && before->getType() == ltACCOUNT_ROOT)
+  470          accountsDeleted_++;
+  471  }
+  472  
+  473  bool
+  474  AccountRootsNotDeleted::finalize(
+  475      STTx const& tx,
+  476      TER const result,
+  477      XRPAmount const,
+  478      ReadView const&,
+  479      beast::Journal const& j) const
+  480  {
+  481      // AMM account root can be deleted as the result of AMM withdraw/delete
+  482      // transaction when the total AMM LP Tokens balance goes to 0.
+  483      // A successful AccountDelete or AMMDelete MUST delete exactly
+  484      // one account root.
+  485      if (hasPrivilege(tx, Privilege::MustDeleteAcct) && isTesSuccess(result))
+  486      {
+  487          if (accountsDeleted_ == 1)
+  488              return true;
+  489  
+  490          if (accountsDeleted_ == 0)
+  491          {
+  492              JLOG(j.fatal()) << "Invariant failed: account deletion "
+  493                                 "succeeded without deleting an account";
+  494          }
+  495          else
+  496          {
+  497              JLOG(j.fatal()) << "Invariant failed: account deletion "
+  498                                 "succeeded but deleted multiple accounts!";
+  499          }
+  500          return false;
+  501      }
+  502  
+  503      // A successful AMMWithdraw/AMMClawback MAY delete one account root
+  504      // when the total AMM LP Tokens balance goes to 0. Not every AMM withdraw
+  505      // deletes the AMM account, accountsDeleted_ is set if it is deleted.
+  506      if (hasPrivilege(tx, Privilege::MayDeleteAcct) && isTesSuccess(result) && accountsDeleted_ == 1)
+  507          return true;
+  508  
+  509      if (accountsDeleted_ == 0)
+  510          return true;
+  511  
+  512      JLOG(j.fatal()) << "Invariant failed: an account root was deleted";
+  513      return false;
+  514  }
+  515  
+  516  //------------------------------------------------------------------------------
+  517  
+  518  void
+  519  AccountRootsDeletedClean::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef after)
+  520  {
+  521      if (isDelete && before && before->getType() == ltACCOUNT_ROOT)
+  522          accountsDeleted_.emplace_back(before, after);
+  523  }
+  524  
+  525  bool
+  526  AccountRootsDeletedClean::finalize(
+  527      STTx const& tx,
+  528      TER const result,
+  529      XRPAmount const,
+  530      ReadView const& view,
+  531      beast::Journal const& j)
+  532  {
+  533      // Always check for objects in the ledger, but to prevent differing
+  534      // transaction processing results, however unlikely, only fail if the
+  535      // feature is enabled. Enabled, or not, though, a fatal-level message will
+  536      // be logged
+  537      [[maybe_unused]] bool const enforce = view.rules().enabled(fixCleanup3_2_0) ||
+  538          view.rules().enabled(featureSponsor) || view.rules().enabled(featureSingleAssetVault) ||
+  539          view.rules().enabled(featureLendingProtocol);
+  540  
+  541      auto const objectExists = [&view, enforce, &j](auto const& keylet) {
+  542          (void)enforce;
+  543          if (auto const sle = view.read(keylet))
+  544          {
+  545              // Finding the object is bad
+  546              JLOG(j.fatal()) << "Invariant failed: account deletion left behind a "
+  547                              << ledgerEntryTypeName(*sle) << " object";
+  548              // The comment above starting with "assert(enforce)" explains this
+  549              // assert.
+  550              XRPL_ASSERT(
+  551                  enforce,
+  552                  "xrpl::AccountRootsDeletedClean::finalize::objectExists : "
+  553                  "account deletion left no objects behind");
+  554              return true;
+  555          }
+  556          return false;
+  557      };
+  558  
+  559      for (auto const& [before, after] : accountsDeleted_)
+  560      {
+  561          auto const accountID = before->getAccountID(sfAccount);
+  562          // An account should not be deleted with a balance
+  563          if (after->at(sfBalance) != beast::kZero)
+  564          {
+  565              JLOG(j.fatal()) << "Invariant failed: account deletion left "
+  566                                 "behind a non-zero balance";
+  567              XRPL_ASSERT(
+  568                  enforce,
+  569                  "xrpl::AccountRootsDeletedClean::finalize : "
+  570                  "deleted account has zero balance");
+  571              if (enforce)
+  572                  return false;
+  573          }
+  574          // An account should not be deleted with a non-zero owner count
+  575          if (after->at(sfOwnerCount) != 0)
+  576          {
+  577              JLOG(j.fatal()) << "Invariant failed: account deletion left "
+  578                                 "behind a non-zero owner count";
+  579              XRPL_ASSERT(
+  580                  enforce,
+  581                  "xrpl::AccountRootsDeletedClean::finalize : "
+  582                  "deleted account has zero owner count");
+  583              if (enforce)
+  584                  return false;
+  585          }
+  586          // An account should not be deleted with sponsorship fields
+  587          if (after->isFieldPresent(sfSponsoredOwnerCount) ||
+  588              after->isFieldPresent(sfSponsoringOwnerCount) ||
+  589              after->isFieldPresent(sfSponsoringAccountCount) || after->isFieldPresent(sfSponsor))
+  590          {
+  591              JLOG(j.fatal()) << "Invariant failed: account deletion left "
+  592                                 "behind a sponsorship field";
+  593              XRPL_ASSERT(
+  594                  enforce,
+  595                  "xrpl::AccountRootsDeletedClean::finalize : "
+  596                  "deleted account has no sponsorship fields");
+  597              if (enforce)
+  598                  return false;
+  599          }
+  600          // Simple types
+  601          for (auto const& keyletDesc : kDirectAccountKeylets)
+  602          {
+  603              if (objectExists(std::invoke(keyletDesc.function, accountID)) && enforce)
+  604                  return false;
+  605          }
+  606  
+  607          {
+  608              // NFT pages. nftpage_min and nftpage_max were already explicitly
+  609              // checked above as entries in directAccountKeylets. This uses
+  610              // view.succ() to check for any NFT pages in between the two
+  611              // endpoints.
+  612              Keylet const first = keylet::nftokenPageMin(accountID);
+  613              Keylet const last = keylet::nftokenPageMax(accountID);
+  614  
+  615              std::optional<UInt256> key = view.succ(first.key, last.key.next());
+  616  
+  617              // current page
+  618              if (key && objectExists(Keylet{ltNFTOKEN_PAGE, *key}) && enforce)
+  619                  return false;
+  620          }
+  621  
+  622          // If the account is a pseudo account, then the linked object must
+  623          // also be deleted. e.g. AMM, Vault, etc.
+  624          for (auto const& field : getPseudoAccountFields())
+  625          {
+  626              if (before->isFieldPresent(*field))
+  627              {
+  628                  auto const key = before->getFieldH256(*field);
+  629                  if (objectExists(keylet::unchecked(key)) && enforce)
+  630                      return false;
+  631              }
+  632          }
+  633      }
+  634  
+  635      return true;
+  636  }
+  637  
+  638  //------------------------------------------------------------------------------
+  639  
+  640  void
+  641  LedgerEntryTypesMatch::visitEntry(bool, SLE::ConstRef before, SLE::ConstRef after)
+  642  {
+  643      if (before && after && before->getType() != after->getType())
+  644          typeMismatch_ = true;
+  645  
+  646      if (after)
+  647      {
+  648  #pragma push_macro("LEDGER_ENTRY")
+  649  #undef LEDGER_ENTRY
+  650  
+  651  #define LEDGER_ENTRY(tag, ...) case tag:
+  652  
+  653          switch (after->getType())
+  654          {
+  655  #include <xrpl/protocol/detail/ledger_entries.macro>
+  656  
+  657              break;
+  658              default:
+  659                  invalidTypeAdded_ = true;
+  660                  break;
+  661          }
+  662  
+  663  #undef LEDGER_ENTRY
+  664  #pragma pop_macro("LEDGER_ENTRY")
+  665      }
+  666  }
+  667  
+  668  bool
+  669  LedgerEntryTypesMatch::finalize(
+  670      STTx const&,
+  671      TER const,
+  672      XRPAmount const,
+  673      ReadView const&,
+  674      beast::Journal const& j) const
+  675  {
+  676      if ((!typeMismatch_) && (!invalidTypeAdded_))
+  677          return true;
+  678  
+  679      if (typeMismatch_)
+  680      {
+  681          JLOG(j.fatal()) << "Invariant failed: ledger entry type mismatch";
+  682      }
+  683  
+  684      if (invalidTypeAdded_)
+  685      {
+  686          JLOG(j.fatal()) << "Invariant failed: invalid ledger entry type added";
+  687      }
+  688  
+  689      return false;
+  690  }
+  691  
+  692  //------------------------------------------------------------------------------
+  693  
+  694  void
+  695  NoXRPTrustLines::visitEntry(bool, SLE::ConstRef, SLE::ConstRef after)
+  696  {
+  697      bool const overwriteFixEnabled = isFeatureEnabled(fixCleanup3_1_3, true);
+  698  
+  699      if (after && after->getType() == ltRIPPLE_STATE)
+  700      {
+  701          // checking the issue directly here instead of
+  702          // relying on .native() just in case native somehow
+  703          // were systematically incorrect
+  704          bool const isXrp = after->getFieldAmount(sfLowLimit).asset() == xrpIssue() ||
+  705              after->getFieldAmount(sfHighLimit).asset() == xrpIssue();
+  706          if (overwriteFixEnabled)
+  707          {
+  708              xrpTrustLine_ |= isXrp;
+  709          }
+  710          else
+  711          {
+  712              xrpTrustLine_ = isXrp;
+  713          }
+  714      }
+  715  }
+  716  
+  717  bool
+  718  NoXRPTrustLines::finalize(
+  719      STTx const&,
+  720      TER const,
+  721      XRPAmount const,
+  722      ReadView const&,
+  723      beast::Journal const& j) const
+  724  {
+  725      if (!xrpTrustLine_)
+  726          return true;
+  727  
+  728      JLOG(j.fatal()) << "Invariant failed: an XRP trust line was created";
+  729      return false;
+  730  }
+  731  
+  732  //------------------------------------------------------------------------------
+  733  
+  734  void
+  735  NoDeepFreezeTrustLinesWithoutFreeze::visitEntry(bool, SLE::ConstRef, SLE::ConstRef after)
+  736  {
+  737      if (after && after->getType() == ltRIPPLE_STATE)
+  738      {
+  739          bool const overwriteFixEnabled = isFeatureEnabled(fixCleanup3_1_3, true);
+  740  
+  741          bool const lowFreeze = after->isFlag(lsfLowFreeze);
+  742          bool const lowDeepFreeze = after->isFlag(lsfLowDeepFreeze);
+  743  
+  744          bool const highFreeze = after->isFlag(lsfHighFreeze);
+  745          bool const highDeepFreeze = after->isFlag(lsfHighDeepFreeze);
+  746  
+  747          bool const bad = (lowDeepFreeze && !lowFreeze) || (highDeepFreeze && !highFreeze);
+  748          if (overwriteFixEnabled)
+  749          {
+  750              deepFreezeWithoutFreeze_ |= bad;
+  751          }
+  752          else
+  753          {
+  754              deepFreezeWithoutFreeze_ = bad;
+  755          }
+  756      }
+  757  }
+  758  
+  759  bool
+  760  NoDeepFreezeTrustLinesWithoutFreeze::finalize(
+  761      STTx const&,
+  762      TER const,
+  763      XRPAmount const,
+  764      ReadView const&,
+  765      beast::Journal const& j) const
+  766  {
+  767      if (!deepFreezeWithoutFreeze_)
+  768          return true;
+  769  
+  770      JLOG(j.fatal()) << "Invariant failed: a trust line with deep freeze flag "
+  771                         "without normal freeze was created";
+  772      return false;
+  773  }
+  774  
+  775  //------------------------------------------------------------------------------
+  776  
+  777  void
+  778  ValidNewAccountRoot::visitEntry(bool, SLE::ConstRef before, SLE::ConstRef after)
+  779  {
+  780      if (!before && after->getType() == ltACCOUNT_ROOT)
+  781      {
+  782          accountsCreated_++;
+  783          accountSeq_ = (*after)[sfSequence];
+  784          pseudoAccount_ = isPseudoAccount(after);
+  785          flags_ = after->getFlags();
+  786      }
+  787  }
+  788  
+  789  bool
+  790  ValidNewAccountRoot::finalize(
+  791      STTx const& tx,
+  792      TER const result,
+  793      XRPAmount const,
+  794      ReadView const& view,
+  795      beast::Journal const& j) const
+  796  {
+  797      if (accountsCreated_ == 0)
+  798          return true;
+  799  
+  800      if (accountsCreated_ > 1)
+  801      {
+  802          JLOG(j.fatal()) << "Invariant failed: multiple accounts "
+  803                             "created in a single transaction";
+  804          return false;
+  805      }
+  806  
+  807      // From this point on we know exactly one account was created.
+  808      if (hasPrivilege(tx, Privilege::CreateAcct | Privilege::CreatePseudoAcct) &&
+  809          isTesSuccess(result))
+  810      {
+  811          bool const pseudoAccount =
+  812              (pseudoAccount_ &&
+  813               (view.rules().enabled(featureSingleAssetVault) ||
+  814                view.rules().enabled(featureLendingProtocol)));
+  815  
+  816          if (pseudoAccount && !hasPrivilege(tx, Privilege::CreatePseudoAcct))
+  817          {
+  818              JLOG(j.fatal()) << "Invariant failed: pseudo-account created by a "
+  819                                 "wrong transaction type";
+  820              return false;
+  821          }
+  822  
+  823          std::uint32_t const startingSeq = pseudoAccount ? 0 : view.seq();
+  824  
+  825          if (accountSeq_ != startingSeq)
+  826          {
+  827              JLOG(j.fatal()) << "Invariant failed: account created with "
+  828                                 "wrong starting sequence number";
+  829              return false;
+  830          }
+  831  
+  832          if (pseudoAccount)
+  833          {
+  834              std::uint32_t const expected = (lsfDisableMaster | lsfDefaultRipple | lsfDepositAuth);
+  835              if (flags_ != expected)
+  836              {
+  837                  JLOG(j.fatal()) << "Invariant failed: pseudo-account created with "
+  838                                     "wrong flags";
+  839                  return false;
+  840              }
+  841          }
+  842  
+  843          return true;
+  844      }
+  845  
+  846      JLOG(j.fatal()) << "Invariant failed: account root created illegally";
+  847      return false;
+  848  }  // namespace xrpl
+  849  
+  850  //------------------------------------------------------------------------------
+  851  
+  852  static std::optional<STAmount>
+  853  clawbackTrustLineBalanceInHolderTerms(
+  854      SLE::const_pointer const& sle,
+  855      AccountID const& holder,
+  856      AccountID const& issuer,
+  857      Currency const& currency)
+  858  {
+  859      if (!sle)
+  860          return STAmount{Issue{currency, issuer}};
+  861  
+  862      if (sle->getType() != ltRIPPLE_STATE ||
+  863          sle->key() != keylet::trustLine(holder, issuer, currency).key)
+  864      {
+  865          return std::nullopt;
+  866      }
+  867  
+  868      STAmount balance = sle->getFieldAmount(sfBalance);
+  869      if (holder > issuer)
+  870          balance.negate();
+  871      balance.get<Issue>().account = issuer;
+  872      return balance;
+  873  }
+  874  
+  875  void
+  876  ValidClawback::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef after)
+  877  {
+  878      if (before && before->getType() == ltRIPPLE_STATE)
+  879      {
+  880          trustlinesChanged_++;
+  881          iou_.before = before;
+  882      }
+  883  
+  884      if (!isDelete && after && after->getType() == ltRIPPLE_STATE)
+  885          iou_.after = after;
+  886  
+  887      if (before && before->getType() == ltMPTOKEN)
+  888      {
+  889          mptokensChanged_++;
+  890          mpt_.before = before;
+  891      }
+  892  
+  893      if (!isDelete && after && after->getType() == ltMPTOKEN)
+  894          mpt_.after = after;
+  895  }
+  896  
+  897  bool
+  898  ValidClawback::finalize(
+  899      STTx const& tx,
+  900      TER const result,
+  901      XRPAmount const,
+  902      ReadView const& view,
+  903      beast::Journal const& j) const
+  904  {
+  905      if (tx.getTxnType() != ttCLAWBACK)
+  906          return true;
+  907  
+  908      if (isTesSuccess(result))
+  909      {
+  910          if (trustlinesChanged_ > 1)
+  911          {
+  912              JLOG(j.fatal()) << "Invariant failed: more than one trustline changed.";
+  913              return false;
+  914          }
+  915  
+  916          if (mptokensChanged_ > 1)
+  917          {
+  918              JLOG(j.fatal()) << "Invariant failed: more than one mptokens changed.";
+  919              return false;
+  920          }
+  921  
+  922          bool const mptV2Enabled = view.rules().enabled(featureMPTokensV2);
+  923          if (trustlinesChanged_ != 0 && mptokensChanged_ != 0)
+  924          {
+  925              JLOG(j.fatal()) << "Invariant failed: trustline and MPToken both changed.";
+  926              if (mptV2Enabled)
+  927                  return false;
+  928          }
+  929  
+  930          if (trustlinesChanged_ == 1 || (mptV2Enabled && mptokensChanged_ == 1))
+  931          {
+  932              STAmount const& amount = tx.getFieldAmount(sfAmount);
+  933  
+  934              return amount.asset().visit(
+  935                  [&](Issue const& issue) {
+  936                      AccountID const issuer = tx.getAccountID(sfAccount);
+  937                      AccountID const& holder = amount.getIssuer();
+  938                      STAmount const holderBalance = accountHolds(
+  939                          view, holder, issue.currency, issuer, FreezeHandling::IgnoreFreeze, j);
+  940  
+  941                      if (holderBalance.signum() < 0)
+  942                      {
+  943                          JLOG(j.fatal()) << "Invariant failed: trustline or MPT balance is negative";
+  944                          return false;
+  945                      }
+  946  
+  947                      if (!iou_.before)
+  948                      {
+  949                          JLOG(j.fatal())
+  950                              << "Invariant failed: trustline clawback changed the wrong line";
+  951                          return !mptV2Enabled;
+  952                      }
+  953  
+  954                      auto const beforeBalance = clawbackTrustLineBalanceInHolderTerms(
+  955                          iou_.before, holder, issuer, issue.currency);
+  956                      auto const afterBalance = clawbackTrustLineBalanceInHolderTerms(
+  957                          iou_.after, holder, issuer, issue.currency);
+  958                      if (!beforeBalance || !afterBalance)
+  959                      {
+  960                          JLOG(j.fatal())
+  961                              << "Invariant failed: trustline clawback changed the wrong line";
+  962                          return !mptV2Enabled;
+  963                      }
+  964  
+  965                      STAmount clawAmount = amount;
+  966                      clawAmount.get<Issue>().account = issuer;
+  967                      if (clawAmount <= beast::kZero)
+  968                      {
+  969                          JLOG(j.fatal()) << "Invariant failed: trustline clawback amount is invalid";
+  970                          return !mptV2Enabled;
+  971                      }
+  972  
+  973                      // IOU balances keep 16 significant digits, so a clawback
+  974                      // much smaller than the balance changes it by a rounded
+  975                      // amount, possibly zero. Compare with the same rounded
+  976                      // subtraction the balance update performs.
+  977                      if (*afterBalance > *beforeBalance ||
+  978                          *afterBalance != *beforeBalance - std::min(*beforeBalance, clawAmount))
+  979                      {
+  980                          JLOG(j.fatal())
+  981                              << "Invariant failed: trustline clawback balance change is invalid";
+  982                          return !mptV2Enabled;
+  983                      }
+  984  
+  985                      return true;
+  986                  },
+  987                  [&](MPTIssue const& issue) {
+  988                      auto const holder = tx[~sfHolder];
+  989                      if (!holder)
+  990                      {
+  991                          JLOG(j.fatal()) << "Invariant failed: MPT clawback missing holder";
+  992                          return !mptV2Enabled;
+  993                      }
+  994  
+  995                      if (!mpt_.before || !mpt_.after)
+  996                      {
+  997                          JLOG(j.fatal()) << "Invariant failed: MPT clawback token is missing";
+  998                          return !mptV2Enabled;
+  999                      }
+ 1000  
+ 1001                      if (mpt_.before->getAccountID(sfAccount) != *holder ||
+ 1002                          mpt_.after->getAccountID(sfAccount) != *holder ||
+ 1003                          (*mpt_.before)[sfMPTokenIssuanceID] != issue.getMptID() ||
+ 1004                          (*mpt_.after)[sfMPTokenIssuanceID] != issue.getMptID())
+ 1005                      {
+ 1006                          JLOG(j.fatal()) << "Invariant failed: MPT clawback changed the wrong token";
+ 1007                          return !mptV2Enabled;
+ 1008                      }
+ 1009  
+ 1010                      auto const before = mpt_.before->getFieldU64(sfMPTAmount);
+ 1011                      auto const after = mpt_.after->getFieldU64(sfMPTAmount);
+ 1012                      if (amount.negative() || amount.mantissa() == 0)
+ 1013                      {
+ 1014                          JLOG(j.fatal()) << "Invariant failed: MPT clawback amount is invalid";
+ 1015                          return !mptV2Enabled;
+ 1016                      }
+ 1017                      auto const clawAmount = amount.mantissa();
+ 1018  
+ 1019                      // MPT balances are unsigned, so validate the raw holder
+ 1020                      // debit instead of routing through accountHolds().
+ 1021                      if (after > before || (before - after) != std::min(before, clawAmount))
+ 1022                      {
+ 1023                          JLOG(j.fatal())
+ 1024                              << "Invariant failed: MPT clawback balance change is invalid";
+ 1025                          return !mptV2Enabled;
+ 1026                      }
+ 1027  
+ 1028                      return true;
+ 1029                  });
+ 1030          }
+ 1031      }
+ 1032      else
+ 1033      {
+ 1034          if (trustlinesChanged_ != 0)
+ 1035          {
+ 1036              JLOG(j.fatal()) << "Invariant failed: some trustlines were changed "
+ 1037                                 "despite failure of the transaction.";
+ 1038              return false;
+ 1039          }
+ 1040  
+ 1041          if (mptokensChanged_ != 0)
+ 1042          {
+ 1043              JLOG(j.fatal()) << "Invariant failed: some mptokens were changed "
+ 1044                                 "despite failure of the transaction.";
+ 1045              return false;
+ 1046          }
+ 1047      }
+ 1048  
+ 1049      return true;
+ 1050  }
+ 1051  
+ 1052  //------------------------------------------------------------------------------
+ 1053  
+ 1054  // Whether `entry` is the trust line or MPToken through which `account` holds
+ 1055  // `asset`. XRP has no such entry.
+ 1056  static bool
+ 1057  isHolding(SLE const& entry, Asset const& asset, AccountID const& account)
+ 1058  {
+ 1059      return asset.visit(
+ 1060          [&](Issue const& issue) {
+ 1061              return !isXRP(issue) && keylet::trustLine(account, issue).check(entry);
+ 1062          },
+ 1063          [&](MPTIssue const& issue) {
+ 1064              return keylet::mptoken(issue.getMptID(), account).check(entry);
+ 1065          });
+ 1066  }
+ 1067  
+ 1068  // Whether `entry`, linked into the owner directory of `pseudo`, belongs to the
+ 1069  // AMM, Vault or LoanBroker that the pseudo-account was created for.
+ 1070  static bool
+ 1071  isOwnedByPseudoAccount(ReadView const& view, SLE const& pseudo, SLE const& entry)
+ 1072  {
+ 1073      auto const pseudoAcctID = pseudo[sfAccount];
+ 1074  
+ 1075      if (pseudo.isFieldPresent(sfAMMID))
+ 1076      {
+ 1077          if (entry.getType() == ltAMM)
+ 1078              return entry.key() == pseudo[sfAMMID];
+ 1079  
+ 1080          auto const amm = view.read(keylet::amm(pseudo[sfAMMID]));
+ 1081          if (!amm)
+ 1082              return false;  // LCOV_EXCL_LINE
+ 1083          if (isHolding(entry, (*amm)[sfAsset], pseudoAcctID) ||
+ 1084              isHolding(entry, (*amm)[sfAsset2], pseudoAcctID))
+ 1085              return true;
+ 1086  
+ 1087          // The AMM issues LP tokens, so each liquidity provider's trust line
+ 1088          // links into its directory.
+ 1089          if (entry.getType() != ltRIPPLE_STATE)
+ 1090              return false;
+ 1091          auto const low = entry[sfLowLimit].getIssuer();
+ 1092          auto const high = entry[sfHighLimit].getIssuer();
+ 1093          auto const lpCurrency = (*amm)[sfLPTokenBalance].get<Issue>().currency;
+ 1094          return (low == pseudoAcctID || high == pseudoAcctID) &&
+ 1095              entry.key() == keylet::trustLine(low, high, lpCurrency).key;
+ 1096      }
+ 1097  
+ 1098      if (pseudo.isFieldPresent(sfVaultID))
+ 1099      {
+ 1100          if (entry.getType() == ltLOAN_BROKER)
+ 1101              return entry[sfVaultID] == pseudo[sfVaultID];
+ 1102  
+ 1103          auto const vault = view.read(keylet::vault(pseudo[sfVaultID]));
+ 1104          if (!vault)
+ 1105              return false;  // LCOV_EXCL_LINE
+ 1106          return keylet::mptokenIssuance((*vault)[sfShareMPTID]).check(entry) ||
+ 1107              isHolding(entry, (*vault)[sfAsset], pseudoAcctID);
+ 1108      }
+ 1109  
+ 1110      if (pseudo.isFieldPresent(sfLoanBrokerID))
+ 1111      {
+ 1112          if (entry.getType() == ltLOAN)
+ 1113              return entry[sfLoanBrokerID] == pseudo[sfLoanBrokerID];
+ 1114  
+ 1115          auto const broker = view.read(keylet::loanBroker(pseudo[sfLoanBrokerID]));
+ 1116          if (!broker)
+ 1117              return false;  // LCOV_EXCL_LINE
+ 1118          auto const vault = view.read(keylet::vault((*broker)[sfVaultID]));
+ 1119          return vault && isHolding(entry, (*vault)[sfAsset], pseudoAcctID);
+ 1120      }
+ 1121  
+ 1122      // A new pseudo-account kind must say what it owns.
+ 1123      return false;  // LCOV_EXCL_LINE
+ 1124  }
+ 1125  
+ 1126  void
+ 1127  ValidPseudoAccounts::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef after)
+ 1128  {
+ 1129      if (isDelete)
+ 1130      {
+ 1131          // Deletion is ignored
+ 1132          return;
+ 1133      }
+ 1134  
+ 1135      // Only owner directory pages carry sfOwner; book directories don't.
+ 1136      if (after && after->getType() == ltDIR_NODE && after->isFieldPresent(sfOwner))
+ 1137      {
+ 1138          auto const& afterIndexes = after->getFieldV256(sfIndexes);
+ 1139          std::vector<uint256> added;
+ 1140          if (!before)
+ 1141          {
+ 1142              added.assign(afterIndexes.begin(), afterIndexes.end());
+ 1143          }
+ 1144          else
+ 1145          {
+ 1146              auto const& beforeIndexes = before->getFieldV256(sfIndexes);
+ 1147              for (auto const& index : afterIndexes)
+ 1148              {
+ 1149                  if (!std::ranges::contains(beforeIndexes, index))
+ 1150                      added.push_back(index);
+ 1151              }
+ 1152          }
+ 1153  
+ 1154          if (!added.empty())
+ 1155          {
+ 1156              auto& owned = ownerDirAdditions_[after->getAccountID(sfOwner)];
+ 1157              owned.insert(owned.end(), added.begin(), added.end());
+ 1158          }
+ 1159          return;
+ 1160      }
+ 1161  
+ 1162      if (after && after->getType() == ltACCOUNT_ROOT)
+ 1163      {
+ 1164          bool const isPseudo = [&] {
+ 1165              // isPseudoAccount checks that any of the pseudo-account fields are
+ 1166              // set.
+ 1167              if (isPseudoAccount(after))
+ 1168                  return true;
+ 1169              // Not all pseudo-accounts have a zero sequence, but all accounts
+ 1170              // with a zero sequence had better be pseudo-accounts.
+ 1171              if (after->at(sfSequence) == 0)
+ 1172                  return true;
+ 1173  
+ 1174              return false;
+ 1175          }();
+ 1176          if (isPseudo)
+ 1177          {
+ 1178              // Pseudo accounts must have the following properties:
+ 1179              // 1. Exactly one of the pseudo-account fields is set.
+ 1180              // 2. The sequence number is not changed.
+ 1181              // 3. The lsfDisableMaster, lsfDefaultRipple, and lsfDepositAuth
+ 1182              //    flags are set.
+ 1183              // 4. The RegularKey is not set.
+ 1184              // 5. The SponsoredOwnerCount, SponsoringOwnerCount, SponsoringAccountCount, Sponsor
+ 1185              //    fields are not set.
+ 1186              {
+ 1187                  std::vector<SField const*> const& fields = getPseudoAccountFields();
+ 1188  
+ 1189                  auto const numFields = std::ranges::count_if(
+ 1190                      fields,
+ 1191                      [&after](SField const* sf) -> bool { return after->isFieldPresent(*sf); });
+ 1192                  if (numFields != 1)
+ 1193                  {
+ 1194                      std::stringstream error;
+ 1195                      error << "pseudo-account has " << numFields << " pseudo-account fields set";
+ 1196                      errors_.emplace_back(error.str());
+ 1197                  }
+ 1198              }
+ 1199              if (before && before->at(sfSequence) != after->at(sfSequence))
+ 1200              {
+ 1201                  errors_.emplace_back("pseudo-account sequence changed");
+ 1202              }
+ 1203              if (!after->isFlag(lsfDisableMaster | lsfDefaultRipple | lsfDepositAuth))
+ 1204              {
+ 1205                  errors_.emplace_back("pseudo-account flags are not set");
+ 1206              }
+ 1207              if (after->isFieldPresent(sfRegularKey))
+ 1208              {
+ 1209                  errors_.emplace_back("pseudo-account has a regular key");
+ 1210              }
+ 1211              if (after->isFieldPresent(sfSponsoredOwnerCount) ||
+ 1212                  after->isFieldPresent(sfSponsoringOwnerCount) || after->isFieldPresent(sfSponsor) ||
+ 1213                  after->isFieldPresent(sfSponsoringAccountCount))
+ 1214              {
+ 1215                  errors_.emplace_back("pseudo-account has a sponsorship field");
+ 1216              }
+ 1217          }
+ 1218      }
+ 1219  }
+ 1220  
+ 1221  bool
+ 1222  ValidPseudoAccounts::finalize(
+ 1223      STTx const& tx,
+ 1224      TER const,
+ 1225      XRPAmount const,
+ 1226      ReadView const& view,
+ 1227      beast::Journal const& j)
+ 1228  {
+ 1229      bool const enforce = view.rules().enabled(featureSingleAssetVault);
+ 1230      XRPL_ASSERT(
+ 1231          errors_.empty() || enforce,
+ 1232          "xrpl::ValidPseudoAccounts::finalize : no bad "
+ 1233          "changes or enforce invariant");
+ 1234      if (!errors_.empty())
+ 1235      {
+ 1236          for (auto const& error : errors_)
+ 1237          {
+ 1238              JLOG(j.fatal()) << "Invariant failed: " << error;
+ 1239          }
+ 1240          if (enforce)
+ 1241              return false;
+ 1242      }
+ 1243  
+ 1244      // Pre-fixCleanup3_5_0: what a pseudo-account owns is not checked.
+ 1245      // Post-fixCleanup3_5_0: it may own only what belongs to its AMM, Vault or
+ 1246      // LoanBroker.
+ 1247      if (!view.rules().enabled(fixCleanup3_5_0))
+ 1248          return true;
+ 1249  
+ 1250      for (auto const& [owner, indexes] : ownerDirAdditions_)
+ 1251      {
+ 1252          auto const root = view.read(keylet::account(owner));
+ 1253          if (!root || !isPseudoAccount(root))
+ 1254              continue;
+ 1255  
+ 1256          for (auto const& index : indexes)
+ 1257          {
+ 1258              auto const sle = view.read(keylet::unchecked(index));
+ 1259              if (!sle)
+ 1260              {
+ 1261                  JLOG(j.fatal()) << "Invariant failed: pseudo-account " << toBase58(owner)
+ 1262                                  << " owner directory links a missing object " << to_string(index);
+ 1263                  return false;
+ 1264              }
+ 1265  
+ 1266              if (!isOwnedByPseudoAccount(view, *root, *sle))
+ 1267              {
+ 1268                  JLOG(j.fatal()) << "Invariant failed: pseudo-account " << toBase58(owner)
+ 1269                                  << " may not own " << ledgerEntryTypeName(*sle) << " "
+ 1270                                  << to_string(index);
+ 1271                  return false;
+ 1272              }
+ 1273          }
+ 1274      }
+ 1275  
+ 1276      return true;
+ 1277  }
+ 1278  
+ 1279  //------------------------------------------------------------------------------
+ 1280  
+ 1281  void
+ 1282  NoModifiedUnmodifiableFields::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef after)
+ 1283  {
+ 1284      if (isDelete || !before)
+ 1285      {
+ 1286          // Creation and deletion are ignored
+ 1287          return;
+ 1288      }
+ 1289  
+ 1290      changedEntries_.emplace(before, after);
+ 1291  }
+ 1292  
+ 1293  bool
+ 1294  NoModifiedUnmodifiableFields::finalize(
+ 1295      STTx const& tx,
+ 1296      TER const,
+ 1297      XRPAmount const,
+ 1298      ReadView const& view,
+ 1299      beast::Journal const& j)
+ 1300  {
+ 1301      auto const kFieldChanged = [&j, &tx](auto const& before, auto const& after, auto const& field) {
+ 1302          bool const beforeField = before->isFieldPresent(field);
+ 1303          bool const afterField = after->isFieldPresent(field);
+ 1304          bool const changed =
+ 1305              beforeField != afterField || (afterField && before->at(field) != after->at(field));
+ 1306          if (changed)
+ 1307          {
+ 1308              JLOG(j.fatal()) << "Invariant failed: " << field.getName()
+ 1309                              << " changed on immutable ledger entry in " << tx.getTransactionID();
+ 1310          }
+ 1311          return changed;
+ 1312      };
+ 1313      for (auto const& slePair : changedEntries_)
+ 1314      {
+ 1315          auto const& before = slePair.first;
+ 1316          auto const& after = slePair.second;
+ 1317          auto const type = after->getType();
+ 1318          // featureLendingProtocol gates enforcement, not detection: changes are
+ 1319          // always logged, but the transaction is only failed once the amendment
+ 1320          // is enabled. Type-specific field lists may add their own gates (see
+ 1321          // ltVAULT).
+ 1322          bool const enforce = view.rules().enabled(featureLendingProtocol);
+ 1323          bool bad = kFieldChanged(before, after, sfLedgerEntryType) ||
+ 1324              kFieldChanged(before, after, sfLedgerIndex);
+ 1325          switch (type)
+ 1326          {
+ 1327              case ltLOAN_BROKER:
+ 1328                  bad = bad || kFieldChanged(before, after, sfSequence) ||
+ 1329                      kFieldChanged(before, after, sfOwnerNode) ||
+ 1330                      kFieldChanged(before, after, sfVaultNode) ||
+ 1331                      kFieldChanged(before, after, sfVaultID) ||
+ 1332                      kFieldChanged(before, after, sfAccount) ||
+ 1333                      kFieldChanged(before, after, sfOwner) ||
+ 1334                      kFieldChanged(before, after, sfManagementFeeRate) ||
+ 1335                      kFieldChanged(before, after, sfCoverRateMinimum) ||
+ 1336                      kFieldChanged(before, after, sfCoverRateLiquidation);
+ 1337                  // LoanBroker flags (lsfLoanBrokerPrivate) only exist from
+ 1338                  // featureLendingProtocolV1_2 onwards and are set at creation.
+ 1339                  if (view.rules().enabled(featureLendingProtocolV1_2))
+ 1340                      bad = bad || kFieldChanged(before, after, sfFlags);
+ 1341                  break;
+ 1342              case ltLOAN:
+ 1343                  bad = bad || kFieldChanged(before, after, sfSequence) ||
+ 1344                      kFieldChanged(before, after, sfOwnerNode) ||
+ 1345                      kFieldChanged(before, after, sfLoanBrokerNode) ||
+ 1346                      kFieldChanged(before, after, sfLoanBrokerID) ||
+ 1347                      kFieldChanged(before, after, sfBorrower) ||
+ 1348                      kFieldChanged(before, after, sfLoanOriginationFee) ||
+ 1349                      kFieldChanged(before, after, sfLoanServiceFee) ||
+ 1350                      kFieldChanged(before, after, sfLatePaymentFee) ||
+ 1351                      kFieldChanged(before, after, sfClosePaymentFee) ||
+ 1352                      kFieldChanged(before, after, sfOverpaymentFee) ||
+ 1353                      kFieldChanged(before, after, sfInterestRate) ||
+ 1354                      kFieldChanged(before, after, sfLateInterestRate) ||
+ 1355                      kFieldChanged(before, after, sfCloseInterestRate) ||
+ 1356                      kFieldChanged(before, after, sfOverpaymentInterestRate) ||
+ 1357                      kFieldChanged(before, after, sfStartDate) ||
+ 1358                      kFieldChanged(before, after, sfPaymentInterval) ||
+ 1359                      kFieldChanged(before, after, sfGracePeriod) ||
+ 1360                      kFieldChanged(before, after, sfLoanScale);
+ 1361  
+ 1362                  // lsfLoanOverpayment must never toggle. lsfLoanDefault may only
+ 1363                  // transition from unset to set, which combined with ValidLoan's rule that
+ 1364                  // only LoanManage may change it makes the flag write-once.
+ 1365                  if (view.rules().enabled(featureLendingProtocolV1_1))
+ 1366                  {
+ 1367                      std::uint32_t const beforeFlags = before->getFlags();
+ 1368                      std::uint32_t const afterFlags = after->getFlags();
+ 1369                      bool const overpaymentChanged =
+ 1370                          (beforeFlags & lsfLoanOverpayment) != (afterFlags & lsfLoanOverpayment);
+ 1371                      if (overpaymentChanged)
+ 1372                      {
+ 1373                          JLOG(j.fatal()) << "Invariant failed: lsfLoanOverpayment flag "
+ 1374                                             "toggled on immutable ledger entry in "
+ 1375                                          << tx.getTransactionID();
+ 1376                      }
+ 1377                      bad = bad || overpaymentChanged;
+ 1378                      bool const defaultCleared =
+ 1379                          (beforeFlags & lsfLoanDefault) != 0 && (afterFlags & lsfLoanDefault) == 0;
+ 1380                      if (defaultCleared)
+ 1381                      {
+ 1382                          JLOG(j.fatal()) << "Invariant failed: lsfLoanDefault flag "
+ 1383                                             "cleared on immutable ledger entry in "
+ 1384                                          << tx.getTransactionID();
+ 1385                      }
+ 1386                      bad = bad || defaultCleared;
+ 1387                  }
+ 1388                  break;
+ 1389              case ltVAULT:
+ 1390                  /*
+ 1391                   * All the fields below are only immutable from
+ 1392                   * featureLendingProtocolV1_1 onwards; some of them only exist on
+ 1393                   * V1_1 vaults. Before that amendment, sfAsset, sfAccount and
+ 1394                   * sfShareMPTID are checked by VaultInvariant instead.
+ 1395                   */
+ 1396                  if (view.rules().enabled(featureLendingProtocolV1_1))
+ 1397                  {
+ 1398                      bad = bad || kFieldChanged(before, after, sfVaultKind) ||
+ 1399                          kFieldChanged(before, after, sfSubscriptionDate) ||
+ 1400                          kFieldChanged(before, after, sfRedemptionDate) ||
+ 1401                          kFieldChanged(before, after, sfSequence) ||
+ 1402                          kFieldChanged(before, after, sfOwnerNode) ||
+ 1403                          kFieldChanged(before, after, sfOwner) ||
+ 1404                          kFieldChanged(before, after, sfWithdrawalPolicy) ||
+ 1405                          kFieldChanged(before, after, sfScale) ||
+ 1406                          kFieldChanged(before, after, sfLEVersion) ||
+ 1407                          kFieldChanged(before, after, sfAsset) ||
+ 1408                          kFieldChanged(before, after, sfAccount) ||
+ 1409                          kFieldChanged(before, after, sfShareMPTID);
+ 1410                  }
+ 1411                  break;
+ 1412              default:
+ 1413                  break;
+ 1414          }
+ 1415          XRPL_ASSERT(
+ 1416              !bad || enforce,
+ 1417              "xrpl::NoModifiedUnmodifiableFields::finalize : no bad "
+ 1418              "changes or enforce invariant");
+ 1419          if (bad)
+ 1420          {
+ 1421              JLOG(j.fatal()) << "Invariant failed: changed an unchangeable field for "
+ 1422                              << tx.getTransactionID();
+ 1423              if (enforce)
+ 1424                  return false;
+ 1425          }
+ 1426      }
+ 1427      return true;
+ 1428  }
+ 1429  
+ 1430  void
+ 1431  ValidAmounts::visitEntry(
+ 1432      bool isDelete,
+ 1433      std::shared_ptr<SLE const> const&,
+ 1434      std::shared_ptr<SLE const> const& after)
+ 1435  {
+ 1436      if (!isDelete && after)
+ 1437          afterEntries_.push_back(after);
+ 1438  }
+ 1439  
+ 1440  bool
+ 1441  ValidAmounts::finalize(
+ 1442      STTx const&,
+ 1443      TER const,
+ 1444      XRPAmount const,
+ 1445      ReadView const& view,
+ 1446      beast::Journal const& j) const
+ 1447  {
+ 1448      bool const badLedgerEntry = std::ranges::any_of(
+ 1449          afterEntries_, [&](auto const& sle) { return hasInvalidAmount(*sle, j); });
+ 1450  
+ 1451      if (badLedgerEntry)
+ 1452      {
+ 1453          JLOG(j.fatal())
+ 1454              << "Invariant failed: ledger entry contains non-canonical MPT or XRP amount";
+ 1455          return !view.rules().enabled(fixCleanup3_2_0);
+ 1456      }
+ 1457  
+ 1458      return true;
+ 1459  }
+ 1460  
+ 1461  void
+ 1462  ObjectHasPseudoAccount::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef after)
+ 1463  {
+ 1464      if (!isDelete)
+ 1465          return;
+ 1466  
+ 1467      // Before should never be null when isDelete = true
+ 1468      if (!before)
+ 1469      {
+ 1470          // LCOV_EXCL_START
+ 1471          UNREACHABLE(
+ 1472              "xrpl::ObjectHasPseudoAccount::visitEntry : deleted ledger entry missing before state");
+ 1473          return;
+ 1474          // LCOV_EXCL_STOP
+ 1475      }
+ 1476  
+ 1477      switch (before->getType())
+ 1478      {
+ 1479          case ltAMM:
+ 1480          case ltVAULT:
+ 1481          case ltLOAN_BROKER:
+ 1482              deletedObjSles_.push_back(before);
+ 1483              break;
+ 1484          default:
+ 1485              return;
+ 1486      }
+ 1487  }
+ 1488  
+ 1489  [[nodiscard]] bool
+ 1490  ObjectHasPseudoAccount::finalize(
+ 1491      STTx const&,
+ 1492      TER const,
+ 1493      XRPAmount const,
+ 1494      ReadView const& view,
+ 1495      beast::Journal const& j) const
+ 1496  {
+ 1497      if (!view.rules().enabled(fixCleanup3_3_0))
+ 1498          return true;
+ 1499  
+ 1500      if (deletedObjSles_.empty())
+ 1501          return true;
+ 1502  
+ 1503      bool failed = false;
+ 1504      for (auto const& sle : deletedObjSles_)
+ 1505      {
+ 1506          if (!sle->isFieldPresent(sfAccount))
+ 1507          {
+ 1508              JLOG(j.fatal()) << "Invariant failed: deleted " << ledgerEntryTypeName(*sle)
+ 1509                              << " is missing pseudo-account field";
+ 1510              failed = true;
+ 1511              continue;
+ 1512          }
+ 1513  
+ 1514          // The pseudo-account must NOT exist on the ledger after the object is deleted.
+ 1515          if (view.exists(keylet::account(sle->getAccountID(sfAccount))))
+ 1516          {
+ 1517              JLOG(j.fatal()) << "Invariant failed: deleted " << ledgerEntryTypeName(*sle)
+ 1518                              << " without deleting its pseudo-account";
+ 1519              failed = true;
+ 1520          }
+ 1521      }
+ 1522  
+ 1523      return !failed;
+ 1524  }
+ 1525  
+ 1526  }  // namespace xrpl
+
+===== FILE: include/xrpl/tx/invariants/InvariantCheck.h | AFTER | 512 lines =====
+    1  #pragma once
+    2  
+    3  #include <xrpl/basics/base_uint.h>
+    4  #include <xrpl/beast/utility/Journal.h>
+    5  #include <xrpl/ledger/ReadView.h>
+    6  #include <xrpl/protocol/AccountID.h>
+    7  #include <xrpl/protocol/STLedgerEntry.h>
+    8  #include <xrpl/protocol/STTx.h>
+    9  #include <xrpl/protocol/TER.h>
+   10  #include <xrpl/protocol/XRPAmount.h>
+   11  #include <xrpl/tx/invariants/AMMInvariant.h>
+   12  #include <xrpl/tx/invariants/CosignerInvariant.h>
+   13  #include <xrpl/tx/invariants/DirectoryInvariant.h>
+   14  #include <xrpl/tx/invariants/FreezeInvariant.h>
+   15  #include <xrpl/tx/invariants/LoanBrokerInvariant.h>
+   16  #include <xrpl/tx/invariants/LoanInvariant.h>
+   17  #include <xrpl/tx/invariants/MPTInvariant.h>
+   18  #include <xrpl/tx/invariants/NFTInvariant.h>
+   19  #include <xrpl/tx/invariants/PermissionedDEXInvariant.h>
+   20  #include <xrpl/tx/invariants/PermissionedDomainInvariant.h>
+   21  #include <xrpl/tx/invariants/SponsorshipInvariant.h>
+   22  #include <xrpl/tx/invariants/VaultInvariant.h>
+   23  
+   24  #include <boost/multiprecision/cpp_int.hpp>
+   25  
+   26  #include <cstdint>
+   27  #include <map>
+   28  #include <set>
+   29  #include <string>
+   30  #include <tuple>
+   31  #include <utility>
+   32  #include <vector>
+   33  
+   34  namespace xrpl {
+   35  
+   36  #if GENERATING_DOCS
+   37  /**
+   38   * @brief Prototype for invariant check implementations.
+   39   *
+   40   * __THIS CLASS DOES NOT EXIST__ - or rather it exists in documentation only to
+   41   * communicate the interface required of any invariant checker. Any invariant
+   42   * check implementation should implement the public methods documented here.
+   43   *
+   44   * ## Rules for implementing `finalize`
+   45   *
+   46   * ### Invariants must run regardless of transaction result
+   47   *
+   48   * An invariant's `finalize` method MUST perform meaningful checks even when
+   49   * the transaction has failed (i.e., `!isTesSuccess(tec)`). The following
+   50   * pattern is almost certainly wrong and must never be used:
+   51   *
+   52   * @code
+   53   * // WRONG: skipping all checks on failure defeats the purpose of invariants
+   54   * if (!isTesSuccess(tec))
+   55   *     return true;
+   56   * @endcode
+   57   *
+   58   * The entire purpose of invariants is to detect and prevent the impossible.
+   59   * A bug or exploit could cause a failed transaction to mutate ledger state in
+   60   * unexpected ways. Invariants are the last line of defense against such
+   61   * scenarios.
+   62   *
+   63   * In general: an invariant that expects a domain-specific state change to
+   64   * occur (e.g., a new object being created) should only expect that change
+   65   * when the transaction succeeded. A failed VaultCreate must not have created
+   66   * a Vault. A failed LoanSet must not have created a Loan.
+   67   *
+   68   * Also be aware that failed transactions, regardless of type, carry no
+   69   * Privileges. Any privilege-gated checks must therefore also be applied to
+   70   * failed transactions.
+   71   */
+   72  class InvariantChecker_PROTOTYPE
+   73  {
+   74  public:
+   75      explicit InvariantChecker_PROTOTYPE() = default;
+   76  
+   77      /**
+   78       * @brief called for each ledger entry in the current transaction.
+   79       *
+   80       * @param isDelete true if the SLE is being deleted.
+   81       * @param before ledger entry before modification by the transaction. `before` will be null if
+   82       *  the entry is new.
+   83       * @param after ledger entry after modification by the transaction. Always non-null. When
+   84       *  deleting, `after` may differ from `before`. Whether that is important is up to the
+   85       *  individual invariant check.
+   86       *
+   87       * @note `after` IS NEVER NULL. `isDelete` is the only correct way to check for deletions.
+   88       *  Do not make logic or branching decisions on whether on `after` is set, because it will
+   89       *  always be set. Treat a null `after` as a programming error (with XRPL_ASSERT). An
+   90       *  invariant MAY check for null defensively, if it makes more sense, but an assertion is
+   91       *  preferred for new invariants.
+   92       */
+   93      void
+   94      visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef after);
+   95  
+   96      /**
+   97       * @brief called after all ledger entries have been visited to determine
+   98       * the final status of the check.
+   99       *
+  100       * This method MUST perform meaningful checks even when `tec` indicates a
+  101       * failed transaction. See the class-level documentation for the rules
+  102       * governing how failed transactions must be handled.
+  103       *
+  104       * @param tx the transaction being applied
+  105       * @param tec the current TER result of the transaction
+  106       * @param fee the fee actually charged for this transaction
+  107       * @param view a ReadView of the ledger being modified
+  108       * @param j journal for logging
+  109       *
+  110       * @return true if check passes, false if it fails
+  111       */
+  112      bool
+  113      finalize(
+  114          STTx const& tx,
+  115          TER const tec,
+  116          XRPAmount const fee,
+  117          ReadView const& view,
+  118          beast::Journal const& j);
+  119  };
+  120  #endif
+  121  
+  122  /**
+  123   * @brief Invariant: We should never charge a transaction a negative fee or a
+  124   * fee that is larger than what the transaction itself specifies.
+  125   *
+  126   * We can, in some circumstances, charge less.
+  127   */
+  128  class TransactionFeeCheck
+  129  {
+  130  public:
+  131      void
+  132      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  133  
+  134      static bool
+  135      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&);
+  136  };
+  137  
+  138  /**
+  139   * @brief Invariant: A transaction must not create XRP and should only destroy
+  140   * the XRP fee.
+  141   *
+  142   * We iterate through all account roots, payment channels and escrow entries
+  143   * that were modified and calculate the net change in XRP caused by the
+  144   * transactions.
+  145   *
+  146   * With featureEscrowBurn enabled there is one more permitted destruction:
+  147   * an EscrowFinish also destroys the XRP of every burn-target escrow it removes.
+  148   * No other transaction may remove a burn-target escrow at all.
+  149   */
+  150  class XRPNotCreated
+  151  {
+  152      boost::multiprecision::int128_t drops_ = 0;
+  153  
+  154      // XRP held by the burn-target escrows this transaction removed.
+  155      boost::multiprecision::int128_t burnedEscrowDrops_ = 0;
+  156  
+  157  public:
+  158      void
+  159      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  160  
+  161      [[nodiscard]] bool
+  162      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  163  };
+  164  
+  165  /**
+  166   * @brief Invariant: we cannot remove an account ledger entry
+  167   *
+  168   * We iterate all account roots that were modified, and ensure that any that
+  169   * were present before the transaction was applied continue to be present
+  170   * afterwards unless they were explicitly deleted by a successful
+  171   * AccountDelete transaction.
+  172   */
+  173  class AccountRootsNotDeleted
+  174  {
+  175      std::uint32_t accountsDeleted_ = 0;
+  176  
+  177  public:
+  178      void
+  179      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  180  
+  181      [[nodiscard]] bool
+  182      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  183  };
+  184  
+  185  /**
+  186   * @brief Invariant: a deleted account must not have any objects left
+  187   *
+  188   * We iterate all deleted account roots, and ensure that there are no
+  189   * objects left that are directly accessible with that account's ID.
+  190   *
+  191   * There should only be one deleted account, but that's checked by
+  192   * AccountRootsNotDeleted. This invariant will handle multiple deleted account
+  193   * roots without a problem.
+  194   */
+  195  class AccountRootsDeletedClean
+  196  {
+  197      // Pair is <before, after>. Before is used for most of the checks, so that
+  198      // if, for example, an object ID field is cleared, but the object is not
+  199      // deleted, it can still be found. After is used specifically for any checks
+  200      // that are expected as part of the deletion, such as zeroing out the
+  201      // balance.
+  202      std::vector<std::pair<SLE::const_pointer, SLE::const_pointer>> accountsDeleted_;
+  203  
+  204  public:
+  205      void
+  206      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  207  
+  208      bool
+  209      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&);
+  210  };
+  211  
+  212  /**
+  213   * @brief Invariant: An account XRP balance must be in XRP and take a value
+  214   *                   between 0 and kInitialXRP drops, inclusive.
+  215   *
+  216   * We iterate all account roots modified by the transaction and ensure that
+  217   * their XRP balances are reasonable.
+  218   */
+  219  class XRPBalanceChecks
+  220  {
+  221      bool bad_ = false;
+  222  
+  223  public:
+  224      void
+  225      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  226  
+  227      [[nodiscard]] bool
+  228      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  229  };
+  230  
+  231  /**
+  232   * @brief Invariant: corresponding modified ledger entries should match in type
+  233   *                   and added entries should be a valid type.
+  234   */
+  235  class LedgerEntryTypesMatch
+  236  {
+  237      bool typeMismatch_ = false;
+  238      bool invalidTypeAdded_ = false;
+  239  
+  240  public:
+  241      void
+  242      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  243  
+  244      [[nodiscard]] bool
+  245      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  246  };
+  247  
+  248  /**
+  249   * @brief Invariant: Trust lines using XRP are not allowed.
+  250   *
+  251   * We iterate all the trust lines created by this transaction and ensure
+  252   * that they are against a valid issuer.
+  253   */
+  254  class NoXRPTrustLines
+  255  {
+  256      bool xrpTrustLine_ = false;
+  257  
+  258  public:
+  259      void
+  260      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  261  
+  262      [[nodiscard]] bool
+  263      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  264  };
+  265  
+  266  /**
+  267   * @brief Invariant: Trust lines with deep freeze flag are not allowed if normal
+  268   * freeze flag is not set.
+  269   *
+  270   * We iterate all the trust lines created by this transaction and ensure
+  271   * that they don't have deep freeze flag set without normal freeze flag set.
+  272   */
+  273  class NoDeepFreezeTrustLinesWithoutFreeze
+  274  {
+  275      bool deepFreezeWithoutFreeze_ = false;
+  276  
+  277  public:
+  278      void
+  279      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  280  
+  281      [[nodiscard]] bool
+  282      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  283  };
+  284  
+  285  /**
+  286   * @brief Invariant: offers should be for non-negative amounts and must not
+  287   *                   be XRP to XRP.
+  288   *
+  289   * Examine all offers modified by the transaction and ensure that there are
+  290   * no offers which contain negative amounts or which exchange XRP for XRP.
+  291   */
+  292  class NoBadOffers
+  293  {
+  294      bool bad_ = false;
+  295  
+  296  public:
+  297      void
+  298      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  299  
+  300      [[nodiscard]] bool
+  301      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  302  };
+  303  
+  304  /**
+  305   * @brief Invariant: an escrow entry must take a value between 0 and
+  306   *                   kInitialXRP drops exclusive.
+  307   */
+  308  class NoZeroEscrow
+  309  {
+  310      bool bad_ = false;
+  311  
+  312  public:
+  313      void
+  314      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  315  
+  316      [[nodiscard]] bool
+  317      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  318  };
+  319  
+  320  /**
+  321   * @brief Invariant: a new account root must be the consequence of a payment,
+  322   *                   must have the right starting sequence, and the payment
+  323   *                   may not create more than one new account root.
+  324   */
+  325  class ValidNewAccountRoot
+  326  {
+  327      std::uint32_t accountsCreated_ = 0;
+  328      std::uint32_t accountSeq_ = 0;
+  329      bool pseudoAccount_ = false;
+  330      std::uint32_t flags_ = 0;
+  331  
+  332  public:
+  333      void
+  334      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  335  
+  336      [[nodiscard]] bool
+  337      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  338  };
+  339  
+  340  /**
+  341   * @brief Invariant: Token holder's trustline/MPT balance cannot be invalid
+  342   * after Clawback.
+  343   *
+  344   * We iterate all the trust lines affected by this transaction and ensure
+  345   * that no more than one trustline is modified, and also holder's balance is
+  346   * non-negative. When featureMPTokensV2 is enabled, also verify the holder's
+  347   * raw trustline/MPToken balance decreased by the clawed amount.
+  348   */
+  349  class ValidClawback
+  350  {
+  351      struct EntryChange
+  352      {
+  353          SLE::const_pointer before;
+  354          SLE::const_pointer after;
+  355      };
+  356  
+  357      std::uint32_t trustlinesChanged_ = 0;
+  358      std::uint32_t mptokensChanged_ = 0;
+  359      EntryChange iou_;
+  360      EntryChange mpt_;
+  361  
+  362  public:
+  363      void
+  364      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  365  
+  366      [[nodiscard]] bool
+  367      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  368  };
+  369  
+  370  /**
+  371   * @brief Invariants: Pseudo-accounts have valid and consistent properties
+  372   *
+  373   * Pseudo-accounts have certain properties, and some of those properties are
+  374   * unique to pseudo-accounts. Check that all pseudo-accounts are following the
+  375   * rules, and that only pseudo-accounts look like pseudo-accounts.
+  376   *
+  377   * Post-fixCleanup3_5_0, a pseudo-account also owns only entries that belong
+  378   * to its own AMM, Vault or LoanBroker:
+  379   * - AMM: its AMM entry, its holdings of the two pool assets, and the trust
+  380   *   lines of its LP token,
+  381   * - Vault: its share MPTokenIssuance, its holding of the vault asset, and the
+  382   *   LoanBrokers operating on this vault,
+  383   * - LoanBroker: its Loans and its holding of the vault asset (the cover).
+  384   *
+  385   * A pseudo-account cannot sign transactions, so it could never accept or
+  386   * remove any other object linked into its owner directory. Such an object
+  387   * would pin the directory and block deletion of the owning object.
+  388   */
+  389  class ValidPseudoAccounts
+  390  {
+  391      std::vector<std::string> errors_;
+  392  
+  393      // Entries newly linked into owner directories, keyed by the directory
+  394      // owner. Whether an owner is a pseudo-account is decided in finalize,
+  395      // where the view is available.
+  396      std::map<AccountID, std::vector<uint256>> ownerDirAdditions_;
+  397  
+  398  public:
+  399      void
+  400      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  401  
+  402      bool
+  403      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&);
+  404  };
+  405  
+  406  /**
+  407   * @brief Invariants: Some fields are unmodifiable
+  408   *
+  409   * Check that any fields specified as unmodifiable are not modified when the
+  410   * object is modified. Creation and deletion are ignored.
+  411   *
+  412   */
+  413  class NoModifiedUnmodifiableFields
+  414  {
+  415      // Pair is <before, after>.
+  416      std::set<std::pair<SLE::const_pointer, SLE::const_pointer>> changedEntries_;
+  417  
+  418  public:
+  419      void
+  420      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  421  
+  422      bool
+  423      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&);
+  424  };
+  425  
+  426  /**
+  427   * Verify that MPT/XRP STAmounts are canonical in any ledger entries left after the
+  428   * transaction applies.
+  429   */
+  430  class ValidAmounts
+  431  {
+  432      std::vector<SLE::const_pointer> afterEntries_;
+  433  
+  434  public:
+  435      void
+  436      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  437  
+  438      [[nodiscard]] bool
+  439      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  440  };
+  441  
+  442  /*
+  443   * Verify that when an object with an associated pseudo-account is deleted,
+  444   * its pseudo-account is also deleted.
+  445   *
+  446   * The reverse (pseudo-account deleted → object deleted) is enforced by
+  447   * AccountRootsDeletedClean via getPseudoAccountFields().
+  448   */
+  449  class ObjectHasPseudoAccount
+  450  {
+  451  public:
+  452      void
+  453      visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+  454  
+  455      [[nodiscard]] bool
+  456      finalize(STTx const&, TER const, XRPAmount const, ReadView const&, beast::Journal const&) const;
+  457  
+  458  private:
+  459      std::vector<SLE::const_pointer> deletedObjSles_;
+  460  };
+  461  // additional invariant checks can be declared above and then added to this
+  462  // tuple
+  463  using InvariantChecks = std::tuple<
+  464      TransactionFeeCheck,
+  465      AccountRootsNotDeleted,
+  466      AccountRootsDeletedClean,
+  467      LedgerEntryTypesMatch,
+  468      XRPBalanceChecks,
+  469      XRPNotCreated,
+  470      NoXRPTrustLines,
+  471      NoDeepFreezeTrustLinesWithoutFreeze,
+  472      TransfersNotFrozen,
+  473      NoBadOffers,
+  474      NoZeroEscrow,
+  475      ValidNewAccountRoot,
+  476      ValidNFTokenPage,
+  477      NFTokenCountTracking,
+  478      ValidClawback,
+  479      ValidMPTIssuance,
+  480      ValidPermissionedDomain,
+  481      ValidPermissionedDEX,
+  482      ValidBookDirectory,
+  483      ValidAMM,
+  484      NoModifiedUnmodifiableFields,
+  485      ValidPseudoAccounts,
+  486      ValidLoanBroker,
+  487      ValidLoan,
+  488      ValidVault,
+  489      ValidConfidentialMPToken,
+  490      ValidMPTBalanceChanges,
+  491      ValidAmounts,
+  492      ValidMPTTransfer,
+  493      ObjectHasPseudoAccount,
+  494      ValidTransactionProposal,
+  495      SponsorshipOwnerCountsMatch,
+  496      SponsorshipAccountCountMatchesField>;
+  497  
+  498  /**
+  499   * @brief get a tuple of all invariant checks
+  500   *
+  501   * @return std::tuple of instances that implement the required invariant check
+  502   * methods
+  503   *
+  504   * @see xrpl::InvariantChecker_PROTOTYPE
+  505   */
+  506  inline InvariantChecks
+  507  getInvariantChecks()
+  508  {
+  509      return InvariantChecks{};
+  510  }
+  511  
+  512  }  // namespace xrpl
+
+===== FILE: include/xrpl/protocol/detail/features.macro | AFTER | 158 lines =====
+    1  #if !defined(XRPL_FEATURE)
+    2  #error "undefined macro: XRPL_FEATURE"
+    3  #endif
+    4  #if !defined(XRPL_FIX)
+    5  #error "undefined macro: XRPL_FIX"
+    6  #endif
+    7  #if !defined(XRPL_RETIRE_FEATURE)
+    8  #error "undefined macro: XRPL_RETIRE_FEATURE"
+    9  #endif
+   10  #if !defined(XRPL_RETIRE_FIX)
+   11  #error "undefined macro: XRPL_RETIRE_FIX"
+   12  #endif
+   13  
+   14  
+   15  // Add new amendments to the top of this list.
+   16  // Keep it sorted in reverse chronological order.
+   17  
+   18  // Destroys the XRP held in escrows owned by the accounts listed in
+   19  // BurnedEscrowAccounts.cpp instead of delivering it.
+   20  XRPL_FEATURE(EscrowBurn,                  Supported::Yes, VoteBehavior::DefaultNo)
+   21  XRPL_FIX    (Cleanup3_6_0,                Supported::Yes, VoteBehavior::DefaultNo)
+   22  XRPL_FEATURE(Cosign,                      Supported::No,  VoteBehavior::DefaultNo)
+   23  XRPL_FEATURE(SmartEscrow,                 Supported::No,  VoteBehavior::DefaultNo)
+   24  // Requires LendingProtocolV1_1. New vaults take FixedPrecision plus cash-basis.
+   25  XRPL_FEATURE(LendingProtocolV1_2,         Supported::No,  VoteBehavior::DefaultNo)
+   26  XRPL_FIX    (Cleanup3_5_0,                Supported::Yes, VoteBehavior::DefaultNo)
+   27  XRPL_FEATURE(ConfidentialMPTKeyRotation,  Supported::No,  VoteBehavior::DefaultNo)
+   28  XRPL_FIX    (BatchV1_2,                   Supported::Yes, VoteBehavior::DefaultYes)
+   29  XRPL_FIX    (Cleanup3_4_0,                Supported::Yes, VoteBehavior::DefaultNo)
+   30  XRPL_FEATURE(Sponsor,                     Supported::Yes, VoteBehavior::DefaultNo)
+   31  XRPL_FEATURE(BatchV1_1,                   Supported::Yes, VoteBehavior::DefaultNo)
+   32  XRPL_FEATURE(LendingProtocolV1_1,         Supported::Yes,  VoteBehavior::DefaultNo)
+   33  XRPL_FEATURE(ConfidentialTransfer,        Supported::Yes, VoteBehavior::DefaultNo)
+   34  XRPL_FIX    (Cleanup3_3_0,                Supported::Yes, VoteBehavior::DefaultNo)
+   35  XRPL_FIX    (Cleanup3_2_0,                Supported::Yes, VoteBehavior::DefaultNo)
+   36  XRPL_FEATURE(MPTokensV2,                  Supported::No,  VoteBehavior::DefaultNo)
+   37  XRPL_FIX    (Cleanup3_1_3,                Supported::Yes, VoteBehavior::DefaultYes)
+   38  XRPL_FEATURE(LendingProtocol,             Supported::Yes, VoteBehavior::DefaultNo)
+   39  XRPL_FEATURE(PermissionDelegationV1_1,    Supported::Yes, VoteBehavior::DefaultNo)
+   40  XRPL_FIX    (DirectoryLimit,              Supported::Yes, VoteBehavior::DefaultNo)
+   41  XRPL_FIX    (IncludeKeyletFields,         Supported::Yes, VoteBehavior::DefaultNo)
+   42  XRPL_FEATURE(DynamicMPT,                  Supported::Yes, VoteBehavior::DefaultNo)
+   43  XRPL_FIX    (TokenEscrowV1,               Supported::Yes, VoteBehavior::DefaultNo)
+   44  XRPL_FIX    (PriceOracleOrder,            Supported::Yes, VoteBehavior::DefaultNo)
+   45  XRPL_FIX    (MPTDeliveredAmount,          Supported::Yes, VoteBehavior::DefaultNo)
+   46  XRPL_FIX    (AMMClawbackRounding,         Supported::Yes, VoteBehavior::DefaultNo)
+   47  XRPL_FEATURE(TokenEscrow,                 Supported::Yes, VoteBehavior::DefaultNo)
+   48  XRPL_FIX    (EnforceNFTokenTrustlineV2,   Supported::Yes, VoteBehavior::DefaultNo)
+   49  XRPL_FIX    (AMMv1_3,                     Supported::Yes, VoteBehavior::DefaultNo)
+   50  XRPL_FEATURE(PermissionedDEX,             Supported::Yes, VoteBehavior::DefaultNo)
+   51  XRPL_FEATURE(SingleAssetVault,            Supported::Yes, VoteBehavior::DefaultNo)
+   52  XRPL_FIX    (PayChanCancelAfter,          Supported::Yes, VoteBehavior::DefaultNo)
+   53  // Check flags in Credential transactions
+   54  XRPL_FIX    (InvalidTxFlags,             Supported::Yes, VoteBehavior::DefaultNo)
+   55  XRPL_FIX    (FrozenLPTokenTransfer,      Supported::Yes, VoteBehavior::DefaultNo)
+   56  XRPL_FEATURE(DeepFreeze,                 Supported::Yes, VoteBehavior::DefaultNo)
+   57  XRPL_FEATURE(PermissionedDomains,        Supported::Yes, VoteBehavior::DefaultNo)
+   58  XRPL_FEATURE(DynamicNFT,                 Supported::Yes, VoteBehavior::DefaultNo)
+   59  XRPL_FEATURE(Credentials,                Supported::Yes, VoteBehavior::DefaultNo)
+   60  XRPL_FEATURE(AMMClawback,                Supported::Yes, VoteBehavior::DefaultNo)
+   61  XRPL_FIX    (AMMv1_2,                    Supported::Yes, VoteBehavior::DefaultNo)
+   62  XRPL_FEATURE(MPTokensV1,                 Supported::Yes, VoteBehavior::DefaultNo)
+   63  XRPL_FIX    (NFTokenPageLinks,           Supported::Yes, VoteBehavior::DefaultNo)
+   64  XRPL_FIX    (InnerObjTemplate2,          Supported::Yes, VoteBehavior::DefaultNo)
+   65  XRPL_FIX    (EnforceNFTokenTrustline,    Supported::Yes, VoteBehavior::DefaultNo)
+   66  XRPL_FIX    (ReducedOffersV2,            Supported::Yes, VoteBehavior::DefaultNo)
+   67  XRPL_FEATURE(NFTokenMintOffer,           Supported::Yes, VoteBehavior::DefaultNo)
+   68  XRPL_FIX    (PreviousTxnID,              Supported::Yes, VoteBehavior::DefaultNo)
+   69  XRPL_FIX    (EmptyDID,                   Supported::Yes, VoteBehavior::DefaultNo)
+   70  XRPL_FEATURE(PriceOracle,                Supported::Yes, VoteBehavior::DefaultNo)
+   71  XRPL_FEATURE(DID,                        Supported::Yes, VoteBehavior::DefaultNo)
+   72  XRPL_FIX    (RemoveNFTokenAutoTrustLine, Supported::Yes, VoteBehavior::DefaultYes)
+   73  
+   74  // The following amendments are obsolete, but must remain supported
+   75  // because they could potentially get enabled.
+   76  //
+   77  // Obsolete features are (usually) not in the ledger, and may have code
+   78  // controlled by the feature. They need to be supported because at some
+   79  // time in the past, the feature was supported and votable, but never
+   80  // passed. So the feature needs to be supported in case it is ever
+   81  // enabled (added to the ledger).
+   82  //
+   83  // If a feature remains obsolete for long enough that no clients are able
+   84  // to vote for it, the feature can be removed entirely from the code. Until
+   85  // then the feature needs to be marked explicitly as obsolete, e.g.
+   86  // XRPL_FEATURE(Example, Supported::yes, VoteBehavior::Obsolete)
+   87  XRPL_FEATURE(XChainBridge,               Supported::Yes, VoteBehavior::Obsolete)
+   88  XRPL_FIX    (XChainRewardRounding,       Supported::Yes, VoteBehavior::Obsolete)
+   89  
+   90  // The following amendments have been active for at least two years. Their
+   91  // pre-amendment code has been removed and the identifiers are deprecated.
+   92  // All known amendments and amendments that may appear in a validated ledger
+   93  // must be registered either here or above with the "active" amendments
+   94  //
+   95  // Please keep both lists sorted alphabetically for convenience.
+   96  XRPL_RETIRE_FIX(1201)
+   97  XRPL_RETIRE_FIX(1368)
+   98  XRPL_RETIRE_FIX(1373)
+   99  XRPL_RETIRE_FIX(1512)
+  100  XRPL_RETIRE_FIX(1513)
+  101  XRPL_RETIRE_FIX(1515)
+  102  XRPL_RETIRE_FIX(1523)
+  103  XRPL_RETIRE_FIX(1528)
+  104  XRPL_RETIRE_FIX(1543)
+  105  XRPL_RETIRE_FIX(1571)
+  106  XRPL_RETIRE_FIX(1578)
+  107  XRPL_RETIRE_FIX(1623)
+  108  XRPL_RETIRE_FIX(1781)
+  109  XRPL_RETIRE_FIX(AmendmentMajorityCalc)
+  110  XRPL_RETIRE_FIX(AMMOverflowOffer)
+  111  XRPL_RETIRE_FIX(AMMv1_1)
+  112  XRPL_RETIRE_FIX(CheckThreading)
+  113  XRPL_RETIRE_FIX(DisallowIncomingV1)
+  114  XRPL_RETIRE_FIX(FillOrKill)
+  115  XRPL_RETIRE_FIX(InnerObjTemplate)
+  116  XRPL_RETIRE_FIX(MasterKeyAsRegularKey)
+  117  XRPL_RETIRE_FIX(NonFungibleTokensV1_2)
+  118  XRPL_RETIRE_FIX(NFTokenRemint)
+  119  XRPL_RETIRE_FIX(NFTokenReserve)
+  120  XRPL_RETIRE_FIX(PayChanRecipientOwnerDir)
+  121  XRPL_RETIRE_FIX(QualityUpperBound)
+  122  XRPL_RETIRE_FIX(ReducedOffersV1)
+  123  XRPL_RETIRE_FIX(RmSmallIncreasedQOffers)
+  124  XRPL_RETIRE_FIX(STAmountCanonicalize)
+  125  XRPL_RETIRE_FIX(TakerDryOfferRemoval)
+  126  XRPL_RETIRE_FIX(TrustLinesToSelf)
+  127  XRPL_RETIRE_FIX(UniversalNumber)
+  128  
+  129  XRPL_RETIRE_FEATURE(AMM)
+  130  XRPL_RETIRE_FEATURE(Checks)
+  131  XRPL_RETIRE_FEATURE(CheckCashMakesTrustLine)
+  132  XRPL_RETIRE_FEATURE(Clawback)
+  133  XRPL_RETIRE_FEATURE(CryptoConditions)
+  134  XRPL_RETIRE_FEATURE(CryptoConditionsSuite)
+  135  XRPL_RETIRE_FEATURE(DeletableAccounts)
+  136  XRPL_RETIRE_FEATURE(DepositAuth)
+  137  XRPL_RETIRE_FEATURE(DepositPreauth)
+  138  XRPL_RETIRE_FEATURE(DisallowIncoming)
+  139  XRPL_RETIRE_FEATURE(Escrow)
+  140  XRPL_RETIRE_FEATURE(EnforceInvariants)
+  141  XRPL_RETIRE_FEATURE(ExpandedSignerList)
+  142  XRPL_RETIRE_FEATURE(FeeEscalation)
+  143  XRPL_RETIRE_FEATURE(Flow)
+  144  XRPL_RETIRE_FEATURE(FlowCross)
+  145  XRPL_RETIRE_FEATURE(FlowSortStrands)
+  146  XRPL_RETIRE_FEATURE(HardenedValidations)
+  147  XRPL_RETIRE_FEATURE(ImmediateOfferKilled)
+  148  XRPL_RETIRE_FEATURE(MultiSign)
+  149  XRPL_RETIRE_FEATURE(MultiSignReserve)
+  150  XRPL_RETIRE_FEATURE(NegativeUNL)
+  151  XRPL_RETIRE_FEATURE(NonFungibleTokensV1_1)
+  152  XRPL_RETIRE_FEATURE(PayChan)
+  153  XRPL_RETIRE_FEATURE(RequireFullyCanonicalSig)
+  154  XRPL_RETIRE_FEATURE(SortedDirectories)
+  155  XRPL_RETIRE_FEATURE(TicketBatch)
+  156  XRPL_RETIRE_FEATURE(TickSize)
+  157  XRPL_RETIRE_FEATURE(TrustSetAuth)
+  158  XRPL_RETIRE_FEATURE(XRPFees)
+

@@ -1,0 +1,270 @@
+# Rehearsal of the project's CI for the EscrowBurn change.
+#
+# The project's CI (.github/workflows/on-pr.yml in the code branch) runs on
+# XRPLF's own build machines and starts only for a pull request against
+# XRPLF/rippled. This workflow runs the two Linux build-and-test jobs that CI
+# starts by default for a pull request, on GitHub's machines, in the same
+# container image, with the same compilers and the same CMake arguments.
+#
+# The two entries of the matrix below are the output of
+#   .github/scripts/strategy-matrix/generate.py -c linux -m
+# at the tested commit. The steps are those of
+#   .github/workflows/reusable-build-test-config.yml
+# at the tested commit, in the same order, with these differences:
+#   - runs on "ubuntu-latest" instead of XRPLF's self-hosted machines;
+#   - the time limit is 6 hours instead of 3, because the machine is smaller;
+#   - all processors are used, instead of all but two;
+#   - unused software is removed from the machine first, to make room;
+#   - no compiler cache, no cargo cache, no upload of binaries or coverage;
+#   - the code is checked out at a fixed commit of the code branch;
+#   - steps that apply only to macOS, Windows, sanitizer builds or packaging
+#     are left out;
+#   - the build log, the test logs and the coverage report are kept.
+# It is not the project's CI: a pass here does not replace a pass there.
+#
+# This version of the file is for the code on the upstream tag 3.5.0-rc1
+# (branch feat/escrow-burn-3.5.0-rc1). Three things in it follow the tested
+# commit and cannot be given as inputs: the container image (the "image_tag"
+# in .github/scripts/strategy-matrix/linux.json), the version of the
+# "prepare-runner" action (in reusable-build-test-config.yml) and the branch
+# name given to CMake. For a commit on upstream's "develop" at 4d9c957, as
+# tested in sections 7.11 and 7.12 of the test report, they were the image
+# tag sha-d3a71b2, prepare-runner 6645b8721d3810be1c59f4180315249e59bf1312
+# and the branch feat/escrow-burn: that version is in this file's history.
+# Between the two commits the project's matrix script is unchanged, and
+# reusable-build-test-config.yml differs in the prepare-runner line only.
+name: CI rehearsal
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit of the code branch to build and test."
+        required: false
+        default: 3f1d326d62a61d17d028657ad0334d043e6f07cd
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  BUILD_DIR: build
+  CODE_COMMIT: ${{ inputs.commit || '3f1d326d62a61d17d028657ad0334d043e6f07cd' }}
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.config_name }}
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/xrplf/xrpld/nix-ubuntu:sha-3d526d4
+      volumes:
+        - /:/host
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - config_name: ubuntu-gcc-debug-amd64-coverage
+            compiler: gcc
+            build_type: Debug
+            cmake_args: "-Dtests=ON -Dwerr=ON -Dxrpld=ON -Dwextra=ON -Drust=ON -DUNIT_TEST_REFERENCE_FEE=500 -Dcoverage=ON -Dcoverage_format=xml -DCODE_COVERAGE_VERBOSE=ON -DCMAKE_C_FLAGS=-O0 -DCMAKE_CXX_FLAGS=-O0"
+            cmake_target: all
+            benchmark: false
+          - config_name: ubuntu-clang-release-amd64
+            compiler: clang
+            build_type: Release
+            cmake_args: "-Dtests=ON -Dwerr=ON -Dxrpld=ON -Dwextra=ON -Drust=ON"
+            cmake_target: all
+            benchmark: true
+    env:
+      COVERAGE_ENABLED: ${{ contains(matrix.cmake_args, '-Dcoverage=ON') }}
+    steps:
+      - name: Make room on the machine
+        run: |
+          df -m /host | tail -1
+          rm -rf /host/usr/share/dotnet /host/usr/local/lib/android /host/opt/ghc \
+                 /host/opt/hostedtoolcache/CodeQL /host/usr/share/swift /host/usr/local/share/boost
+          df -m /host | tail -1
+          echo "processors: $(nproc)"
+          grep -E "MemTotal|SwapTotal" /proc/meminfo
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.CODE_COMMIT }}
+
+      - name: Prepare runner
+        uses: XRPLF/actions/prepare-runner@8e98d61f011fd2a67f3fde5f0f075662c099a527
+        with:
+          enable_ccache: false
+
+      - name: Check tools
+        env:
+          CHECK_TOOLS_SKIP_CLONE: "1"
+        run: ./bin/check-tools.sh || true
+
+      - name: Print build environment
+        uses: XRPLF/actions/print-build-env@59dec886e4afb05a1724443af08baccbc045b574
+
+      - name: Get number of processors
+        id: nproc
+        run: echo "nproc=$(nproc)" >>"${GITHUB_OUTPUT}"
+
+      - name: Set compiler environment (Linux)
+        uses: ./.github/actions/set-compiler-env
+        with:
+          compiler: ${{ matrix.compiler }}
+
+      - name: Setup Conan
+        env:
+          SANITIZERS: ""
+        uses: ./.github/actions/setup-conan
+
+      - name: Build dependencies
+        uses: ./.github/actions/build-deps
+        with:
+          build_nproc: ${{ steps.nproc.outputs.nproc }}
+          build_type: ${{ matrix.build_type }}
+          sanitizers: ""
+
+      - name: Configure CMake
+        working-directory: ${{ env.BUILD_DIR }}
+        env:
+          BUILD_TYPE: ${{ matrix.build_type }}
+          CMAKE_ARGS: ${{ matrix.cmake_args }}
+          GITHUB_BRANCH_NAME: feat/escrow-burn-3.5.0-rc1
+          GITHUB_HEAD_SHA: ${{ env.CODE_COMMIT }}
+          FORCE_XRPLD_VERSION: ""
+        run: |
+          cmake \
+              -G 'Ninja' \
+              -DCMAKE_TOOLCHAIN_FILE:FILEPATH=build/generators/conan_toolchain.cmake \
+              -DCMAKE_BUILD_TYPE="${BUILD_TYPE}" \
+              ${CMAKE_ARGS} \
+              ..
+
+      - name: Build the binary
+        working-directory: ${{ env.BUILD_DIR }}
+        env:
+          BUILD_NPROC: ${{ steps.nproc.outputs.nproc }}
+          BUILD_TYPE: ${{ matrix.build_type }}
+          CMAKE_TARGET: ${{ matrix.cmake_target }}
+        run: |
+          set -o pipefail
+          cmake \
+              --build . \
+              --config "${BUILD_TYPE}" \
+              --parallel "${BUILD_NPROC}" \
+              --target "${CMAKE_TARGET}" \
+              2>&1 | tee "${GITHUB_WORKSPACE}/build.log"
+
+      - name: Check for Nix store references (Linux)
+        run: |
+          ./bin/nix/check-nix-store-refs.sh "${BUILD_DIR}/xrpld"
+          ./bin/nix/check-nix-store-refs.sh "${BUILD_DIR}/xrpl_tests"
+          ./bin/nix/check-nix-store-refs.sh "${BUILD_DIR}/xrpld_tests"
+
+      - name: Export server definitions
+        working-directory: ${{ env.BUILD_DIR }}
+        run: |
+          set -o pipefail
+          ./xrpld --version
+          ./xrpld --definitions | python3 -m json.tool >server_definitions.json
+
+      - name: Check linking (Linux)
+        working-directory: ${{ env.BUILD_DIR }}
+        run: |
+          ldd ./xrpld
+          if [ "$(ldd ./xrpld | grep -E '(libstdc\+\+|libgcc)' | wc -l)" -eq 0 ]; then
+              echo 'The binary is statically linked.'
+          else
+              echo 'The binary is dynamically linked.'
+              exit 1
+          fi
+
+      - name: Run the separate tests
+        working-directory: ${{ env.BUILD_DIR }}
+        run: |
+          set -o pipefail
+          ./xrpl_tests 2>&1 | tee "${GITHUB_WORKSPACE}/xrpl_tests.log"
+          ./xrpld_tests 2>&1 | tee "${GITHUB_WORKSPACE}/xrpld_tests.log"
+
+      - name: Run the embedded tests
+        working-directory: ${{ env.BUILD_DIR }}
+        env:
+          BUILD_NPROC: ${{ steps.nproc.outputs.nproc }}
+        run: |
+          set -o pipefail
+          # Coverage builds are slower due to instrumentation; use fewer parallel jobs to avoid flakiness
+          [ "$COVERAGE_ENABLED" = "true" ] && BUILD_NPROC=$((BUILD_NPROC - 2))
+          # Difference from CI: its machines have more than two processors.
+          [ "${BUILD_NPROC}" -lt 1 ] && BUILD_NPROC=1
+          ./xrpld --unittest --unittest-jobs "${BUILD_NPROC}" 2>&1 | tee "${GITHUB_WORKSPACE}/unittest.log"
+
+      - name: Run Rust tests
+        working-directory: crates
+        run: cargo nextest run --workspace --all-features --locked --no-tests=warn
+
+      - name: Run the benchmarks
+        if: ${{ matrix.benchmark }}
+        working-directory: ${{ env.BUILD_DIR }}
+        run: |
+          rc=0
+          while IFS= read -r bench; do
+              echo "::group::${bench}"
+              "./${bench}" --benchmark_repetitions=1 || rc=1
+              echo "::endgroup::"
+          done < <(find src/benchmarks -type f -perm -u+x -name 'xrpl.bench.*')
+          exit "${rc}"
+
+      - name: Show build/test failure summary
+        if: ${{ failure() }}
+        run: |
+          cd "${GITHUB_WORKSPACE}"
+          if [ -f unittest.log ]; then
+              if ! grep -E "failed" unittest.log | grep -vE "^I[0-9]|^[0-9]+> (ERR:|FTL:)"; then
+                  echo "unittest.log present but no failure lines found."
+              fi
+          elif [ -f build.log ]; then
+              if ! grep -E -A6 "error:|error C[0-9]{4}|error LNK[0-9]{4}|fatal error" build.log; then
+                  echo "build.log present but no compile errors found."
+              fi
+          else
+              echo "unittest.log/build.log not found; something went wrong."
+              exit 1
+          fi
+
+      - name: Prepare coverage report
+        if: ${{ env.COVERAGE_ENABLED == 'true' }}
+        working-directory: ${{ env.BUILD_DIR }}
+        env:
+          BUILD_NPROC: ${{ steps.nproc.outputs.nproc }}
+          BUILD_TYPE: ${{ matrix.build_type }}
+        run: |
+          cmake \
+              --build . \
+              --config "${BUILD_TYPE}" \
+              --parallel "${BUILD_NPROC}" \
+              --target coverage
+
+      - name: Show what is left on the disk
+        if: ${{ always() }}
+        run: df -m /host | tail -1
+
+      - name: Keep the logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ matrix.config_name }}
+          path: |
+            build.log
+            unittest.log
+            xrpl_tests.log
+            xrpld_tests.log
+            ${{ env.BUILD_DIR }}/coverage.xml
+            ${{ env.BUILD_DIR }}/server_definitions.json
+          retention-days: 14
+          if-no-files-found: warn

@@ -1,0 +1,23 @@
+== validator 1, debug.log, 13:40:43 to 13:40:55 UTC, warnings and errors
+2026-Nov-20 13:40:53.036793181 UTC LoadMonitor:WRN Job: NetHeart run: 1918ms wait: 0ms
+2026-Nov-20 13:40:54.074213352 UTC LoadMonitor:WRN Job: WAL run: 10800ms wait: 0ms
+2026-Nov-20 13:40:54.075330157 UTC LoadMonitor:WRN Job: cmd:tx run: 10303ms wait: 0ms
+2026-Nov-20 13:40:54.079525135 UTC SQLiteDatabase:WRN checkoutDb took 7874 ms
+2026-Nov-20 13:40:54.079671003 UTC SQLiteDatabase:WRN checkoutDb took 7003 ms
+2026-Nov-20 13:40:54.080355093 UTC LoadMonitor:WRN Job: AdvanceLedger run: 7876ms wait: 0ms
+2026-Nov-20 13:40:54.129411544 UTC Server:ERR RPC request processing duration = 10303288 microseconds. request = 
+2026-Nov-20 13:40:54.129637083 UTC LoadMonitor:WRN Job: RPC-Client run: 10358ms wait: 0ms
+2026-Nov-20 13:40:54.345320399 UTC LoadMonitor:WRN Job: sweep run: 7270ms wait: 0ms
+== validator 2, debug.log, 13:40:43 to 13:40:55 UTC, warnings and errors
+2026-Nov-20 13:40:53.179897053 UTC LoadMonitor:WRN Job: NetHeart run: 1646ms wait: 0ms
+2026-Nov-20 13:40:53.248721613 UTC LoadMonitor:WRN Job: AcceptLedger run: 1714ms wait: 1ms
+2026-Nov-20 13:40:54.046473996 UTC LoadMonitor:WRN Job: WAL run: 10771ms wait: 0ms
+2026-Nov-20 13:40:54.071841855 UTC SQLiteDatabase:WRN checkoutDb took 7312 ms
+2026-Nov-20 13:40:54.076093198 UTC LoadMonitor:WRN Job: AdvanceLedger run: 7871ms wait: 0ms
+2026-Nov-20 13:40:54.454990950 UTC LoadMonitor:WRN Job: sweep run: 7695ms wait: 0ms
+== validator 3, debug.log, 13:40:43 to 13:40:55 UTC, warnings and errors
+2026-Nov-20 13:40:53.037675748 UTC LoadMonitor:WRN Job: NetHeart run: 1858ms wait: 0ms
+2026-Nov-20 13:40:54.046439678 UTC LoadMonitor:WRN Job: WAL run: 10771ms wait: 0ms
+2026-Nov-20 13:40:54.047376015 UTC SQLiteDatabase:WRN checkoutDb took 7842 ms
+2026-Nov-20 13:40:54.074827702 UTC LoadMonitor:WRN Job: AdvanceLedger run: 7870ms wait: 1ms
+2026-Nov-20 13:40:54.449230698 UTC LoadMonitor:WRN Job: sweep run: 8259ms wait: 0ms

@@ -1,0 +1,137 @@
+with the amendment:    xrpld version 0.0.0-dev+52a8b31
+Git commit hash: 
+Git build branch: 
+without the amendment: xrpld version 3.4.1
+Git commit hash: 
+Git build branch: 
+without the amendment, server 11: xrpld version 0.0.0-base+4d9c957
+Git commit hash: 
+Git build branch: 
+entries 165, escrows 118, escrowed 31,100,075,000 XRP, genesis 67,895,920,848 XRP
+11 validators started
+validated 202 {'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'vetoed': True, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+v1  proposing  peers 8   validated 202    CAA3A75C8506 quorum 8 complete 200-202
+v2  proposing  peers 8   validated 202    CAA3A75C8506 quorum 8 complete 200-202
+v3  proposing  peers 8   validated 202    CAA3A75C8506 quorum 8 complete 200-202
+v4  proposing  peers 8   validated 202    CAA3A75C8506 quorum 8 complete 200-202
+v5  proposing  peers 8   validated 202    CAA3A75C8506 quorum 8 complete 200-202
+v6  proposing  peers 8   validated 202    CAA3A75C8506 quorum 8 complete 200-202
+v7  proposing  peers 8   validated 202    CAA3A75C8506 quorum 8 complete 200-202
+v8  proposing  peers 8   validated 202    CAA3A75C8506 quorum 8 complete 200-202
+v9  proposing  peers 8   validated 202    CAA3A75C8506 quorum 8 complete 200-202
+v10 proposing  peers 8   validated 202    CAA3A75C8506 quorum 8 complete 200-202
+v11 full       peers 8   validated 202    CAA3A75C8506 quorum 8 complete 200-202
+validators 11: proposing 10, full 1
+validated ledger 202 to 202; 11 are on 202 with 1 hash(es); quorum 8; peers per validator 8 to 8
+processes: 11
+memory (rss, counts shared pages): 3525 MB in total, 327 MB largest; cpu since start: 167% of one core in total; threads: 264
+machine: 3625 MB used, 4221 MB available of 7847 MB
+network files: 4.6M; drive C: free 9315M
+load average: 5.06, 2.60, 1.38
+=== 20:40:44 8 of 10 validators vote yes; the other two do not know the amendment
+voting yes [1, 2, 3, 4, 5, 6, 7, 8]
+validators 1 to 8 vote yes; validators 9 and 10 and server 11 run the build without the amendment | v1:new/proposing v2:new/proposing v3:new/proposing v4:new/proposing v5:new/proposing v6:new/proposing v7:new/proposing v8:new/proposing v9:old/proposing v10:old/proposing v11:old/full
+PASS pre-listed-locked  Listed wallet's locked escrow cannot be finished or cancelled yet
+PASS pre-listed-unlocked  Listed wallet's unlocked escrow is delivered normally
+PASS pre-listed-expired  Listed wallet's expired escrow can be cancelled back to its owner
+PASS pre-listed-condition  Listed wallet's conditional escrow is delivered with the fulfilment
+PASS pre-listed-pays-bob  Listed wallet's unlocked escrow to another account is delivered
+PASS pre-ordinary-finish  Ordinary escrow: locked until its time, then delivered
+PASS pre-ordinary-cancel  Ordinary escrow: returned to its owner on cancel
+PASS pre-ordinary-condition  Ordinary conditional escrow: delivered with the fulfilment
+PASS pre-pays-listed  Ordinary escrow that pays a listed wallet: delivered, not burned
+pre: 9 of 9 cases passed
+PASS mixed-before-vote  Builds with and without the amendment agree on every ledger while it is not enabled
+validated 268 {'count': 8, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 8, 'validations': 10, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+vote count at ledger 257 | v1:new/proposing v2:new/proposing v3:new/proposing v4:new/proposing v5:new/proposing v6:new/proposing v7:new/proposing v8:new/proposing v9:old/proposing v10:old/proposing v11:old/full
+PASS voting-8-of-10  8 of 10 validators voting yes is not a majority; a validator without the amendment counts as a no
+=== 20:44:04 validator 9 is upgraded and votes yes
+validator 9 stopped
+validator 9 started
+voting yes [9]
+PASS restart-upgraded-before  A validator upgraded before the vote rejoins and votes yes
+validator 9 upgraded, votes yes | v1:new/proposing v2:new/proposing v3:new/proposing v4:new/proposing v5:new/proposing v6:new/proposing v7:new/proposing v8:new/proposing v9:new/proposing v10:old/proposing v11:old/full
+validated 515 {'count': 9, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 8, 'validations': 10, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+vote count at ledger 513 | v1:new/proposing v2:new/proposing v3:new/proposing v4:new/proposing v5:new/proposing v6:new/proposing v7:new/proposing v8:new/proposing v9:new/proposing v10:old/proposing v11:old/full
+PASS voting-9-of-10  9 of 10 validators voting yes is a majority
+PASS pending-majority-not-enabled  A majority alone changes nothing
+PASS pending-listed-locked  Listed wallet's locked escrow cannot be finished or cancelled yet
+pending: 2 of 2 cases passed
+PASS mixed-old-warned  Servers without the amendment warn their operators once it has a majority
+PASS mixed-during-majority  All servers still agree on every ledger while the majority is held
+=== 20:56:36 waiting for activation, trying to finish one locked escrow ledger after ledger
+enabled at or before ledger 1025 {'enabled': True, 'name': 'EscrowBurn', 'supported': True, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+amendment enabled | v1:new/proposing v2:new/proposing v3:new/proposing v4:new/proposing v5:new/proposing v6:new/proposing v7:new/proposing v8:new/proposing v9:new/proposing v10:old/connected/BLOCKED v11:old/connected/BLOCKED
+race: tesSUCCESS in ledger 1026 after 380 attempts
+PASS race-first-moment  A finish attempted ledger after ledger succeeds only after activation
+PASS mixed-old-blocked  Servers without the amendment stop taking part when it is enabled
+PASS mixed-network-continues  The network keeps validating with 9 of its 10 validators
+=== 21:23:38 every scenario after activation, with validator 10 and server 11 blocked
+PASS post-enabled  The amendment is enabled on the network
+PASS post-simulate  A dry run reports the burn without changing the ledger
+PASS post-locked_both  Locked escrow is burned when finished by a third party
+PASS post-expired_post  Escrow past its cancel time: cancel is refused, finish burns it
+PASS post-condition_post  Conditional escrow: still needs its fulfilment, then burns
+PASS post-to_bob_post  Escrow paying another account that requires deposit authorization: burned
+PASS post-to_nobody_post  Escrow paying an account that does not exist: burned
+PASS post-cancellable_later_post  Escrow with a future cancel time: cancel is refused, finish burns it
+PASS post-one_drop_post  Smallest possible escrow (one drop) is burned
+PASS post-unlocked_post  Escrow that had already unlocked before the amendment is burned too
+PASS post-double_finish_post  An escrow can only be burned once
+PASS post-real-first  A copy of a real main-network escrow is burned
+PASS post-ordinary-finish  Ordinary escrow: locked until its time, then delivered
+PASS post-ordinary-cancel  Ordinary escrow: returned to its owner on cancel
+PASS post-ordinary-condition  Ordinary conditional escrow: delivered with the fulfilment
+PASS post-pays-listed  Ordinary escrow that pays a listed wallet: delivered, not burned
+post: 16 of 16 cases passed
+PASS batch-two-burns  Two burns in one all-or-nothing Batch
+PASS batch-burn-and-payment  A burn and an ordinary payment in one Batch
+PASS batch-all-or-nothing-fails  An all-or-nothing Batch with one failing part burns nothing
+PASS batch-independent  An independent Batch burns what it can
+batch: 4 of 4 cases passed
+PASS mixed-after-burns  The nine upgraded validators agree on the ledger after the burns
+burns done with two servers blocked | v1:new/proposing v2:new/proposing v3:new/proposing v4:new/proposing v5:new/proposing v6:new/proposing v7:new/proposing v8:new/proposing v9:new/proposing v10:old/connected/BLOCKED v11:old/connected/BLOCKED
+=== 21:27:33 validator 10 is upgraded with its databases, server 11 with empty ones
+validator 10 stopped
+validator 10 started
+PASS restart-upgraded-after  A blocked validator upgraded after activation catches up and validates again
+validator 11 stopped
+validator 11 started with empty databases
+PASS restart-upgraded-after-wiped  A blocked non-validating server upgraded with empty databases catches up
+all servers upgraded | v1:new/proposing v2:new/proposing v3:new/proposing v4:new/proposing v5:new/proposing v6:new/proposing v7:new/proposing v8:new/proposing v9:new/proposing v10:new/proposing v11:new/full
+PASS burnall-all-real  Every remaining copy of a real escrow is burned
+PASS burnall-audit  Whole-ledger audit after the burns
+burnall: 2 of 2 cases passed
+PASS mixed-final  All eleven servers agree on the final ledger
+end | v1:new/proposing v2:new/proposing v3:new/proposing v4:new/proposing v5:new/proposing v6:new/proposing v7:new/proposing v8:new/proposing v9:new/proposing v10:new/proposing v11:new/full
+v1  proposing  peers 8   validated 1152   06774940E600 quorum 8 complete 200-1152
+v2  proposing  peers 8   validated 1153   6F97B2396C6F quorum 8 complete 200-1153
+v3  proposing  peers 8   validated 1153   6F97B2396C6F quorum 8 complete 200-1153
+v4  proposing  peers 8   validated 1153   6F97B2396C6F quorum 8 complete 200-1153
+v5  proposing  peers 8   validated 1153   6F97B2396C6F quorum 8 complete 200-1153
+v6  proposing  peers 8   validated 1153   6F97B2396C6F quorum 8 complete 200-1153
+v7  proposing  peers 8   validated 1153   6F97B2396C6F quorum 8 complete 200-1153
+v8  proposing  peers 8   validated 1153   6F97B2396C6F quorum 8 complete 200-1153
+v9  proposing  peers 8   validated 1153   6F97B2396C6F quorum 8 complete 272-1153
+v10 proposing  peers 8   validated 1153   6F97B2396C6F quorum 8 complete 1136-1153
+v11 full       peers 8   validated 1153   6F97B2396C6F quorum 8 complete 1139-1153
+validators 11: proposing 10, full 1
+validated ledger 1152 to 1153; 10 are on 1153 with 1 hash(es); quorum 8; peers per validator 8 to 8
+processes: 11
+memory (rss, counts shared pages): 5982 MB in total, 596 MB largest; cpu since start: 38% of one core in total; threads: 264
+machine: 6039 MB used, 1808 MB available of 7847 MB
+network files: 176M; drive C: free 9300M
+load average: 1.47, 1.41, 1.64
+v1 {'invariant_failures': 0, 'fatal': 0, 'errors': 0} []
+v2 {'invariant_failures': 0, 'fatal': 0, 'errors': 0} []
+v3 {'invariant_failures': 0, 'fatal': 0, 'errors': 0} []
+v4 {'invariant_failures': 0, 'fatal': 0, 'errors': 0} []
+v5 {'invariant_failures': 0, 'fatal': 0, 'errors': 0} []
+v6 {'invariant_failures': 0, 'fatal': 0, 'errors': 0} []
+v7 {'invariant_failures': 0, 'fatal': 0, 'errors': 0} []
+v8 {'invariant_failures': 0, 'fatal': 0, 'errors': 0} []
+v9 {'invariant_failures': 0, 'fatal': 0, 'errors': 0} []
+v10 {'invariant_failures': 0, 'fatal': 0, 'errors': 83} [('LedgerMaster:ERR One or more unsupported amendments reached majority. Upgrade before 2026-Nov-24 21:', 3), ('Amendments:ERR Unsupported amendment <id> activated.', 1), ('LedgerConsensus:ERR 7BD475ED... Unsupported amendment <id> activated: server blocked.', 1)]
+v11 {'invariant_failures': 0, 'fatal': 0, 'errors': 95} [('LedgerMaster:ERR One or more unsupported amendments reached majority. Upgrade before 2026-Nov-24 21:', 3), ('Amendments:ERR Unsupported amendment <id> activated.', 1), ('LedgerConsensus:ERR 7BD475ED... Unsupported amendment <id> activated: server blocked.', 1)]
+cases passed: 46 of 46
+stopped

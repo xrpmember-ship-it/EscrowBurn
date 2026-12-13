@@ -1,0 +1,44 @@
+##### variant: 3.5.0+escrowburn.1cb8ea4 with assertions and reduced memory blocks, started 2026-12-13_03:07:26 UTC
+extracted into rippled: 2264 files, 4 with CR line ends, EscrowBurn mentioned in 9 files
+patching file include/xrpl/shamap/SHAMapItem.h
+Hunk #1 succeeded at 108 (offset 6 lines).
+files that differ from the branch tip (one expected):
+Files ~/xrpburn/src-escrowburn-350/include/xrpl/shamap/SHAMapItem.h and ~/xrpburn/rippled/include/xrpl/shamap/SHAMapItem.h differ
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+Install finished successfully
+conan install exit code: 0
+-- Using explicitly provided '3.5.0+escrowburn.1cb8ea4' as xrpld version
+-- Build version: 3.5.0+escrowburn.1cb8ea4
+CMAKE_BUILD_TYPE:STRING=Release
+assert:STRING=ON
+tests:STRING=ON
+xrpld:STRING=ON
+attempt 1 with 2 jobs, C: free 56819 MB, 2026-12-13_03:07:40 UTC
+build exit code: 0 at 2026-12-13_04:39:15 UTC
+[1036/1037] Linking CXX executable xrpld
+variant with unit tests: xrpld version 3.5.0+escrowburn.1cb8ea4 | sha256 36b0a05f950fc12735f47bab0e61b34f7273cfc3ac0a1a3bf86ec8baf5d67aff | 1941001928 bytes
+9.1G
+C:\             238G  192G   46G  81% /mnt/c
+all Beast suites: exit 0, 376 s, log all.log
+   27.9s xrpl.app.NFTokenBurn
+375.1s, 269 suites, 5541 cases, 1351772 tests total, 0 failures
+all xrpl_tests cases: exit 0, 23 s
+[==========] Running 1323 tests from 266 test suites.
+[==========] 1323 tests from 266 test suites ran. (23274 ms total)
+[  PASSED  ] 1322 tests.
+escrow and invariant suites:
+0> xrpl.app.EscrowSmart had 0 failures.
+3> xrpl.app.EscrowBurn had 0 failures.
+1> xrpl.app.Escrow had 0 failures.
+3> xrpl.app.InvariantsAMM had 0 failures.
+3> xrpl.app.InvariantsEscrowNFT had 0 failures.
+1> xrpl.app.InvariantsMisc had 0 failures.
+3> xrpl.app.InvariantsMPT had 0 failures.
+2> xrpl.app.InvariantsPermissioned had 0 failures.
+2> xrpl.app.InvariantsTrustLine had 0 failures.
+3> xrpl.app.InvariantsTransactionProposal had 0 failures.
+1> xrpl.app.InvariantsPseudoAccount had 0 failures.
+2> xrpl.app.InvariantsVault had 0 failures.
+0> xrpl.app.EscrowToken had 0 failures.
+unit tests finished at 2026-12-13_04:46:56 UTC: Beast 0, gtest 0
+##### stage variant ended with 0 at 2026-12-13_04:46:56 UTC

@@ -1,0 +1,8 @@
+[0/2] Re-checking globbed directories...
+[1/8] Building CXX object CMakeFiles/xrpl.libxrpl.protocol.dir/src/libxrpl/protocol/BurnedEscrowAccounts.cpp.o
+[2/8] Building CXX object CMakeFiles/xrpl.libxrpl.tx.dir/src/libxrpl/tx/invariants/InvariantCheck.cpp.o
+[3/8] Building CXX object CMakeFiles/xrpl.libxrpl.tx.dir/src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp.o
+[4/8] Building CXX object CMakeFiles/xrpl.libxrpl.tx.dir/src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp.o
+[5/8] Building CXX object CMakeFiles/xrpld.dir/src/test/jtx/impl/escrow.cpp.o
+[6/8] Building CXX object CMakeFiles/xrpld.dir/src/test/app/EscrowBurn_test.cpp.o
+[7/8] Building CXX object src/tests/libxrpl/CMakeFiles/xrpl_tests.dir/protocol/BurnedEscrowAccounts.cpp.o

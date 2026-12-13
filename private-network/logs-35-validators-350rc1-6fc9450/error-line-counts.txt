@@ -1,0 +1,16 @@
+Lines of the 35 server logs (net35/v1 to v35, debug.log) that are errors, fatal messages or invariant failures.
+Searched for ':ERR ', ':FTL ' and 'Invariant failed' on 2026-11-27 after the run.
+
+error lines:       20
+fatal lines:       0
+invariant failures: 0
+warning lines:     1841786
+  of which 'Need validated ledger for preferred ledger analysis': 1837745
+all lines:         2665819
+log files read:    35
+
+error lines per validator (validators not listed have none):
+v14:5
+v18:5
+v20:5
+v21:5

@@ -1,0 +1,37 @@
+== older: ledger 108424176, closed 2026-Nov-19 03:33:41.000000000 UTC
+total coins: 99,985,543,763.708887 XRP; requests: 20207
+escrow entries: 15832; XRP escrows: 14687; other (token) escrows: 1145
+XRP in escrow: 31,245,253,006.371175 XRP, owned by 1722 accounts
+listed wallets: 99 escrows in 8 wallets, 31,100,000,000 XRP (99.535% of all escrowed XRP)
+everyone else: 14588 escrows, 145,253,006.371175 XRP
+other owners with more than 200,000 XRP in escrow: rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj (14 escrows, 140,000,000 XRP)
+escrows of other owners that pay a listed wallet: 0
+escrows of listed wallets that pay another account: 0; with a condition: 0
+signer lists: 186794; naming any of the eight signers: 68
+  identical to the escrow wallets' list: 32; of these, listed: 20; quorums: 4
+  owners of an identical list that own an XRP escrow: 8 (8 of them listed)
+  lists sharing only some signers: 36; signers shared per list: 2; owners that own an XRP escrow: 0
+
+== newer: ledger 108702369, closed 2026-Dec-01 22:10:21.000000000 UTC
+total coins: 99,985,529,572.513113 XRP; requests: 20245
+escrow entries: 15791; XRP escrows: 14646; other (token) escrows: 1145
+XRP in escrow: 30,945,128,200.926787 XRP, owned by 1716 accounts
+listed wallets: 97 escrows in 8 wallets, 30,800,000,000 XRP (99.531% of all escrowed XRP)
+everyone else: 14549 escrows, 145,128,200.926787 XRP
+other owners with more than 200,000 XRP in escrow: rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj (14 escrows, 140,000,000 XRP)
+escrows of other owners that pay a listed wallet: 0
+escrows of listed wallets that pay another account: 0; with a condition: 0
+signer lists: 186881; naming any of the eight signers: 68
+  identical to the escrow wallets' list: 32; of these, listed: 20; quorums: 4
+  owners of an identical list that own an XRP escrow: 8 (8 of them listed)
+  lists sharing only some signers: 36; signers shared per list: 2; owners that own an XRP escrow: 0
+
+== changes from the older scan to the newer one
+accounts with the identical signer list: 0 no longer, 0 new 
+accounts with a list sharing some signers: 0 no longer, 0 new 
+related signer lists changed in signers or quorum: 0
+XRP escrows gone: 154 (1,130,144,248.051542 XRP): listed wallets 4 (1,000,000,000 XRP), others 150 (130,144,248.051542 XRP)
+XRP escrows new:  113 (830,019,442.607154 XRP): listed wallets 2 (700,000,000 XRP), others 111 (130,019,442.607154 XRP)
+XRP escrows present in both scans with a different owner, destination, amount or time: 0
+largest new escrows of other owners: rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj 10,000,000 XRP; rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj 10,000,000 XRP; rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj 10,000,000 XRP; rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj 10,000,000 XRP; rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj 10,000,000 XRP
+largest escrows of other owners that are gone: rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj 10,000,000 XRP; rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj 10,000,000 XRP; rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj 10,000,000 XRP; rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj 10,000,000 XRP; rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj 10,000,000 XRP

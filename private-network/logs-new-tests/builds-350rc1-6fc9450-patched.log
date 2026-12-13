@@ -1,0 +1,81 @@
+##### stock: 3.5.0-rc1+escrowburn.6fc9450, started 2026-11-25_13:20:38 UTC
+extracted into src-escrowburn-350rc1: 2242 files, 4 with CR line ends, EscrowBurn mentioned in 9 files
+files copied: 0
+differences left between the branch tip and the build tree: 0
+-- Using explicitly provided '3.5.0-rc1+escrowburn.6fc9450' as xrpld version
+-- Build version: 3.5.0-rc1+escrowburn.6fc9450
+CMAKE_BUILD_TYPE:STRING=Release
+assert:STRING=OFF
+tests:STRING=ON
+xrpld:STRING=ON
+attempt 1 with 2 jobs, C: free 5769 MB, 2026-11-25_13:20:52 UTC
+build exit code: 0 at 2026-11-25_14:27:09 UTC
+[404/405] Linking CXX executable xrpld
+stock with unit tests: xrpld version 3.5.0-rc1+escrowburn.6fc9450 | sha256 3dea28ca5057c90f7954c7165289c8c0b5bd140ab060bb3d19d1404f51e7077e | 1877571968 bytes
+8.8G
+C:\             238G  232G  5.5G  98% /mnt/c
+all Beast suites: exit 0, 383 s, log all.log
+   28.6s xrpl.app.NFTokenBurn
+383.2s, 265 suites, 5483 cases, 1343484 tests total, 0 failures
+all xrpl_tests cases: exit 0, 23 s
+[==========] Running 1284 tests from 261 test suites.
+[==========] 1284 tests from 261 test suites ran. (22838 ms total)
+[  PASSED  ] 1283 tests.
+escrow and invariant suites:
+2> xrpl.app.EscrowSmart had 0 failures.
+1> xrpl.app.Escrow had 0 failures.
+3> xrpl.app.EscrowBurn had 0 failures.
+3> xrpl.app.InvariantsAMM had 0 failures.
+3> xrpl.app.InvariantsEscrowNFT had 0 failures.
+1> xrpl.app.InvariantsMisc had 0 failures.
+3> xrpl.app.InvariantsMPT had 0 failures.
+0> xrpl.app.InvariantsPermissioned had 0 failures.
+0> xrpl.app.InvariantsTrustLine had 0 failures.
+3> xrpl.app.InvariantsTransactionProposal had 0 failures.
+1> xrpl.app.InvariantsPseudoAccount had 0 failures.
+0> xrpl.app.InvariantsVault had 0 failures.
+2> xrpl.app.EscrowToken had 0 failures.
+unit tests finished at 2026-11-25_14:35:01 UTC: Beast 0, gtest 0
+##### variant: 3.5.0-rc1+escrowburn.6fc9450 with assertions and reduced memory blocks, started 2026-11-25_14:35:01 UTC
+extracted into rippled: 2242 files, 4 with CR line ends, EscrowBurn mentioned in 9 files
+patching file include/xrpl/shamap/SHAMapItem.h
+files that differ from the branch tip (one expected):
+Files ~/xrpburn/src-escrowburn-350rc1/include/xrpl/shamap/SHAMapItem.h and ~/xrpburn/rippled/include/xrpl/shamap/SHAMapItem.h differ
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+Install finished successfully
+conan install exit code: 0
+-- Using explicitly provided '3.5.0-rc1+escrowburn.6fc9450' as xrpld version
+-- Build version: 3.5.0-rc1+escrowburn.6fc9450
+CMAKE_BUILD_TYPE:STRING=Release
+assert:STRING=ON
+tests:STRING=ON
+xrpld:STRING=ON
+attempt 1 with 2 jobs, C: free 5575 MB, 2026-11-25_14:35:16 UTC
+build exit code: 0 at 2026-11-25_16:10:45 UTC
+[1027/1028] Linking CXX executable xrpld
+variant with unit tests: xrpld version 3.5.0-rc1+escrowburn.6fc9450 | sha256 153a85ac6b3ad865bbe50874e3273c956d8aa5d275497acad2deddc7cfc12a44 | 1905884368 bytes
+8.9G
+C:\             238G  232G  5.5G  98% /mnt/c
+all Beast suites: exit 0, 375 s, log all.log
+   29.9s xrpl.app.NFTokenBurn
+375.2s, 265 suites, 5483 cases, 1343481 tests total, 0 failures
+all xrpl_tests cases: exit 0, 28 s
+[==========] Running 1284 tests from 261 test suites.
+[==========] 1284 tests from 261 test suites ran. (27490 ms total)
+[  PASSED  ] 1283 tests.
+escrow and invariant suites:
+3> xrpl.app.EscrowBurn had 0 failures.
+0> xrpl.app.EscrowSmart had 0 failures.
+2> xrpl.app.Escrow had 0 failures.
+0> xrpl.app.InvariantsAMM had 0 failures.
+0> xrpl.app.InvariantsEscrowNFT had 0 failures.
+2> xrpl.app.InvariantsMisc had 0 failures.
+0> xrpl.app.InvariantsMPT had 0 failures.
+1> xrpl.app.InvariantsPermissioned had 0 failures.
+1> xrpl.app.InvariantsTrustLine had 0 failures.
+0> xrpl.app.InvariantsTransactionProposal had 0 failures.
+2> xrpl.app.InvariantsPseudoAccount had 0 failures.
+1> xrpl.app.InvariantsVault had 0 failures.
+3> xrpl.app.EscrowToken had 0 failures.
+unit tests finished at 2026-11-25_16:18:30 UTC: Beast 0, gtest 0
+##### stage patched ended with 0 at 2026-11-25_16:18:30 UTC

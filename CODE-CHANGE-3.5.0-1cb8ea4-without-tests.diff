@@ -1,0 +1,528 @@
+diff --git a/API-CHANGELOG.md b/API-CHANGELOG.md
+index c871bc88f..784210521 100644
+--- a/API-CHANGELOG.md
++++ b/API-CHANGELOG.md
+@@ -39,6 +39,7 @@ These apply to every API version. Clients must follow `marker` to get complete r
+ - `subscribe`, `unsubscribe`: Added an optional `mpt_issuances` request field, an array of MPT issuance IDs (hex strings). Subscribers receive the same `transaction` message as the `transactions` stream for each validated transaction whose metadata affects a subscribed issuance. MPT issuance subscriptions count toward the per-connection subscription limit. An empty array, a non-array value, or an invalid ID returns `invalidParams`. ([#5671](https://github.com/XRPLF/rippled/pull/5671))
+ - `ledger_entry`: Add full support for checks, NFT offers, payment channels, and signer lists. ([#6319](https://github.com/XRPLF/rippled/pull/6319))
+ - `subscribe`: Requests are now bounded per connection. A connection can hold at most `max_subscriptions_per_connection` (default 100,000, configurable) subscriptions across `accounts`, `accounts_proposed`, `account_history_tx_stream`, `books` and `mpt_issuances`; one request can render at most 100 order book snapshots; and a `books` array with more entries than those two limits could use is rejected. Exceeding any of these returns `invalidParams`.
++- `EscrowFinish`, `EscrowCancel`: Added the `EscrowBurn` amendment. Once it is enabled, an `EscrowFinish` of an XRP escrow owned by one of the accounts the amendment names (listed in `BurnedEscrowAccounts.cpp`) destroys the escrowed XRP instead of delivering it. Such a finish succeeds whatever the escrow's `FinishAfter` and `CancelAfter` times and whatever the state of its destination; a crypto-condition on the escrow must still be fulfilled. The transaction's metadata shows the escrow deleted and no balance credited, and the ledger's `total_coins` falls by the escrowed amount as well as the fee. An `EscrowCancel` of such an escrow now returns `tecNO_PERMISSION`. Token escrows and escrows owned by any other account are unchanged.
+ 
+ ### Bugfixes in 3.5.0
+ 
+diff --git a/include/xrpl/protocol/BurnedEscrowAccounts.h b/include/xrpl/protocol/BurnedEscrowAccounts.h
+new file mode 100644
+index 000000000..b3c1b9dc8
+--- /dev/null
++++ b/include/xrpl/protocol/BurnedEscrowAccounts.h
+@@ -0,0 +1,45 @@
++#pragma once
++
++#include <xrpl/protocol/AccountID.h>
++#include <xrpl/protocol/STLedgerEntry.h>
++
++#include <cstddef>
++
++namespace xrpl {
++
++/**
++ * @brief Whether an account is one of the escrow owners named by the
++ * EscrowBurn amendment.
++ *
++ * The set of accounts is fixed at compile time and is part of the protocol:
++ * every server must agree on it, so it can only change under a new amendment.
++ *
++ * @param owner the account to look up.
++ * @return true if `owner` is in the set.
++ */
++[[nodiscard]] bool
++isBurnTargetEscrowOwner(AccountID const& owner);
++
++/**
++ * @brief The number of accounts in the EscrowBurn set.
++ *
++ * Lets tests detect an entry that was dropped or added by mistake.
++ */
++[[nodiscard]] std::size_t
++burnTargetEscrowOwnerCount();
++
++/**
++ * @brief Whether this escrow entry is destroyed, rather than delivered, once
++ * featureEscrowBurn is enabled.
++ *
++ * True for an XRP escrow owned by a burn-target account. The amendment itself
++ * is not consulted here; callers check it.
++ *
++ * @param escrow a ledger entry; anything other than an Escrow is never a burn
++ *  target.
++ * @return true if the entry is an XRP escrow whose owner is in the set.
++ */
++[[nodiscard]] bool
++isBurnTargetEscrow(SLE const& escrow);
++
++}  // namespace xrpl
+diff --git a/include/xrpl/protocol/detail/features.macro b/include/xrpl/protocol/detail/features.macro
+index 7847e7e5c..a14e276b2 100644
+--- a/include/xrpl/protocol/detail/features.macro
++++ b/include/xrpl/protocol/detail/features.macro
+@@ -15,6 +15,9 @@
+ // Add new amendments to the top of this list.
+ // Keep it sorted in reverse chronological order.
+ 
++// Destroys the XRP held in escrows owned by the accounts listed in
++// BurnedEscrowAccounts.cpp instead of delivering it.
++XRPL_FEATURE(EscrowBurn,                  Supported::Yes, VoteBehavior::DefaultNo)
+ XRPL_FEATURE(Cosign,                      Supported::No,  VoteBehavior::DefaultNo)
+ XRPL_FEATURE(SmartEscrow,                 Supported::No,  VoteBehavior::DefaultNo)
+ // Requires LendingProtocolV1_1. New vaults take FixedPrecision plus cash-basis.
+diff --git a/include/xrpl/tx/invariants/InvariantCheck.h b/include/xrpl/tx/invariants/InvariantCheck.h
+index 868b93b61..9e2a1f591 100644
+--- a/include/xrpl/tx/invariants/InvariantCheck.h
++++ b/include/xrpl/tx/invariants/InvariantCheck.h
+@@ -142,11 +142,19 @@ public:
+  * We iterate through all account roots, payment channels and escrow entries
+  * that were modified and calculate the net change in XRP caused by the
+  * transactions.
++ *
++ * With featureEscrowBurn enabled there is one more permitted destruction:
++ * a successful EscrowFinish also destroys the XRP of every burn-target escrow
++ * it removes. No other transaction, and no failed EscrowFinish, may remove a
++ * burn-target escrow at all.
+  */
+ class XRPNotCreated
+ {
+     boost::multiprecision::int128_t drops_ = 0;
+ 
++    // XRP held by the burn-target escrows this transaction removed.
++    boost::multiprecision::int128_t burnedEscrowDrops_ = 0;
++
+ public:
+     void
+     visitEntry(bool, SLE::ConstRef, SLE::ConstRef);
+diff --git a/src/libxrpl/protocol/BurnedEscrowAccounts.cpp b/src/libxrpl/protocol/BurnedEscrowAccounts.cpp
+new file mode 100644
+index 000000000..9bd4820b6
+--- /dev/null
++++ b/src/libxrpl/protocol/BurnedEscrowAccounts.cpp
+@@ -0,0 +1,92 @@
++#include <xrpl/protocol/BurnedEscrowAccounts.h>
++
++#include <xrpl/basics/contract.h>
++#include <xrpl/protocol/AccountID.h>
++#include <xrpl/protocol/LedgerFormats.h>
++#include <xrpl/protocol/SField.h>
++#include <xrpl/protocol/STAccount.h>  // IWYU pragma: keep
++#include <xrpl/protocol/STAmount.h>
++#include <xrpl/protocol/STLedgerEntry.h>
++
++#include <array>
++#include <cstddef>
++#include <set>
++#include <string>
++
++namespace xrpl {
++
++namespace {
++
++// These are the accounts that Ripple declares as "Ripple Escrow Wallet #01"
++// to "#20" in https://ripple.com/.well-known/xrp-ledger.toml, in that order,
++// as that file read on 2026-11-18.
++//
++// The list is consensus-critical: two servers that disagree on it disagree on
++// transaction results. Never edit it in place; a different list needs a new
++// amendment.
++constexpr std::array<char const*, 20> kBurnTargetEscrowOwners = {
++    "r9NpyVfLfUG8hatuCCHKzosyDtKnBdsEN3", "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp",
++    "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn", "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
++    "rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op", "rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5",
++    "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o", "rNASJdZjY9dToHnNURi3HAUku3duPwbtD1",
++    "rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T", "rfWPPQBYqYmoFMdVnjzXCagJbz5uajSBXL",
++    "rh2EsAe2xVE71ZBjx7oEL2zpD4zmSs3sY9", "rhEwsCWDCVxDiKxGJAKM6VuXC8EFtJP5gQ",
++    "rncKvRcdDq9hVJpdLdTcKoxsS3NSkXsvfM", "rp6aTJmW3nq1aKt3Jmuz4DPRxksT5PBjpH",
++    "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG", "rw2hzLZgiQ9q62KCuaTWuFHWfiX7JWg3wY",
++    "rDqGA2GfveHypDguQ1KXrJzYymFZmKxEsF", "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
++    "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr", "rMhkqz3DeU7GUUJKGZofusbrTwZe6bDyb1",
++};
++
++// Built on first use, so it cannot run before the base58 tables it depends on.
++std::set<AccountID> const&
++burnTargetEscrowOwners()
++{
++    static std::set<AccountID> const kOwners = [] {
++        std::set<AccountID> owners;
++        for (char const* const address : kBurnTargetEscrowOwners)
++        {
++            auto const id = parseBase58<AccountID>(std::string{address});
++
++            // A silently skipped entry would shrink the set on this server
++            // only, so a bad list must stop the server instead.
++            if (!id)
++            {
++                // LCOV_EXCL_START
++                logicError(std::string{"EscrowBurn: invalid account "} + address);
++                // LCOV_EXCL_STOP
++            }
++
++            if (!owners.insert(*id).second)
++            {
++                // LCOV_EXCL_START
++                logicError(std::string{"EscrowBurn: duplicate account "} + address);
++                // LCOV_EXCL_STOP
++            }
++        }
++        return owners;
++    }();
++    return kOwners;
++}
++
++}  // namespace
++
++bool
++isBurnTargetEscrowOwner(AccountID const& owner)
++{
++    return burnTargetEscrowOwners().contains(owner);
++}
++
++std::size_t
++burnTargetEscrowOwnerCount()
++{
++    return burnTargetEscrowOwners().size();
++}
++
++bool
++isBurnTargetEscrow(SLE const& escrow)
++{
++    return escrow.getType() == ltESCROW && isXRP(escrow[sfAmount]) &&
++        isBurnTargetEscrowOwner(escrow[sfAccount]);
++}
++
++}  // namespace xrpl
+diff --git a/src/libxrpl/tx/invariants/InvariantCheck.cpp b/src/libxrpl/tx/invariants/InvariantCheck.cpp
+index fb0eade32..dbb2b5414 100644
+--- a/src/libxrpl/tx/invariants/InvariantCheck.cpp
++++ b/src/libxrpl/tx/invariants/InvariantCheck.cpp
+@@ -10,6 +10,7 @@
+ #include <xrpl/ledger/helpers/TokenHelpers.h>
+ #include <xrpl/protocol/AccountID.h>
+ #include <xrpl/protocol/Asset.h>
++#include <xrpl/protocol/BurnedEscrowAccounts.h>
+ #include <xrpl/protocol/Feature.h>
+ #include <xrpl/protocol/Indexes.h>
+ #include <xrpl/protocol/Issue.h>
+@@ -155,6 +156,11 @@ XRPNotCreated::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef aft
+             case ltESCROW:
+                 if (isXRP((*before)[sfAmount]))
+                     drops_ -= (*before)[sfAmount].xrp().drops();
++
++                // Tracked whether or not the amendment is enabled: finalize
++                // decides if destroying this XRP was allowed.
++                if (isDelete && isBurnTargetEscrow(*before))
++                    burnedEscrowDrops_ += (*before)[sfAmount].xrp().drops();
+                 break;
+             case ltSPONSORSHIP:
+                 if (before->isFieldPresent(sfFeeAmount))
+@@ -207,9 +213,9 @@ XRPNotCreated::visitEntry(bool isDelete, SLE::ConstRef before, SLE::ConstRef aft
+ bool
+ XRPNotCreated::finalize(
+     STTx const& tx,
+-    TER const,
++    TER const result,
+     XRPAmount const fee,
+-    ReadView const&,
++    ReadView const& view,
+     beast::Journal const& j) const
+ {
+     // drops_ is a full-width running total, so a value that would have wrapped a
+@@ -223,11 +229,43 @@ XRPNotCreated::finalize(
+         return false;
+     }
+ 
++    // Finishing a burn-target escrow must destroy exactly its XRP on top of
++    // the fee: delivering it instead fails here just as destroying anything
++    // else does. Every other transaction may still destroy only the fee, and
++    // so may an EscrowFinish that failed: a failed transaction must leave
++    // every burn target in place.
++    boost::multiprecision::int128_t burned = 0;
++    if (view.rules().enabled(featureEscrowBurn))
++    {
++        if (tx.getTxnType() == ttESCROW_FINISH && isTesSuccess(result))
++        {
++            burned = burnedEscrowDrops_;
++        }
++        else if (burnedEscrowDrops_ != 0)
++        {
++            // The sums below would still balance if another transaction
++            // removed the escrow and returned its XRP to someone.
++            JLOG(j.fatal()) << "Invariant failed: burn-target escrow holding " << burnedEscrowDrops_
++                            << " drops was removed by a transaction other than a successful "
++                               "EscrowFinish";
++            return false;
++        }
++    }
++
+     // The negative of the net change should be equal to actual fee charged.
+-    if (-drops_ != fee.drops())
++    if (-drops_ != fee.drops() + burned)
+     {
+-        JLOG(j.fatal()) << "Invariant failed: XRP net change of " << drops_ << " doesn't match fee "
+-                        << fee.drops();
++        if (burned != 0)
++        {
++            JLOG(j.fatal()) << "Invariant failed: XRP net change of " << drops_
++                            << " doesn't match fee " << fee.drops() << " plus burned escrow XRP "
++                            << burned;
++        }
++        else
++        {
++            JLOG(j.fatal()) << "Invariant failed: XRP net change of " << drops_
++                            << " doesn't match fee " << fee.drops();
++        }
+         return false;
+     }
+ 
+diff --git a/src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp b/src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp
+index 8424a8b58..684b1565b 100644
+--- a/src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp
++++ b/src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp
+@@ -7,6 +7,7 @@
+ #include <xrpl/ledger/helpers/AccountRootHelpers.h>
+ #include <xrpl/ledger/helpers/EscrowHelpers.h>
+ #include <xrpl/protocol/AccountID.h>
++#include <xrpl/protocol/BurnedEscrowAccounts.h>
+ #include <xrpl/protocol/Concepts.h>
+ #include <xrpl/protocol/Feature.h>
+ #include <xrpl/protocol/Indexes.h>
+@@ -70,6 +71,11 @@ EscrowCancel::doApply()
+         return tecNO_TARGET;
+     }
+ 
++    // Cancelling would hand the XRP back to the owner, which is the one thing
++    // a burn target must never do.
++    if (ctx_.view().rules().enabled(featureEscrowBurn) && isBurnTargetEscrow(*escrow))
++        return tecNO_PERMISSION;
++
+     auto const now = ctx_.view().header().parentCloseTime;
+ 
+     // No cancel time specified: can't execute at all.
+diff --git a/src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp b/src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp
+index 1105266e9..78be8c59d 100644
+--- a/src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp
++++ b/src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp
+@@ -14,6 +14,7 @@
+ #include <xrpl/ledger/helpers/CredentialHelpers.h>
+ #include <xrpl/ledger/helpers/EscrowHelpers.h>
+ #include <xrpl/protocol/AccountID.h>
++#include <xrpl/protocol/BurnedEscrowAccounts.h>
+ #include <xrpl/protocol/Concepts.h>
+ #include <xrpl/protocol/Feature.h>
+ #include <xrpl/protocol/Fees.h>
+@@ -26,6 +27,7 @@
+ #include <xrpl/protocol/SeqProxy.h>
+ #include <xrpl/protocol/TER.h>
+ #include <xrpl/protocol/XRPAmount.h>
++#include <xrpl/tx/ApplyContext.h>
+ #include <xrpl/tx/Transactor.h>
+ 
+ #include <cstdint>
+@@ -265,6 +267,130 @@ EscrowFinish::preclaim(PreclaimContext const& ctx)
+     return tesSUCCESS;
+ }
+ 
++// Checks the transaction's crypto-condition against the one the escrow was
++// created with. Whether the fulfillment satisfies the condition was settled in
++// preflight and is cached in the hash router.
++static TER
++checkEscrowCondition(ApplyContext const& ctx, SLE const& escrow)
++{
++    auto const id = ctx.tx.getTransactionID();
++    auto flags = ctx.registry.get().getHashRouter().getFlags(id);
++
++    auto const cb = ctx.tx[~sfCondition];
++
++    // It's unlikely that the results of the check will
++    // expire from the hash router, but if it happens,
++    // simply re-run the check.
++    if (cb && !any(flags & (kSfCfInvalid | kSfCfValid)))
++    {
++        // LCOV_EXCL_START
++        auto const fb = ctx.tx[~sfFulfillment];
++
++        if (!fb)
++            return tecINTERNAL;
++
++        if (checkCondition(*fb, *cb))
++        {
++            flags = kSfCfValid;
++        }
++        else
++        {
++            flags = kSfCfInvalid;
++        }
++
++        ctx.registry.get().getHashRouter().setFlags(id, flags);
++        // LCOV_EXCL_STOP
++    }
++
++    // If the check failed, then simply return an error
++    // and don't look at anything else.
++    if (any(flags & kSfCfInvalid))
++        return tecCRYPTOCONDITION_ERROR;
++
++    // Check against condition in the ledger entry:
++    auto const cond = escrow[~sfCondition];
++
++    // If a condition wasn't specified during creation,
++    // one shouldn't be included now.
++    if (!cond && cb)
++        return tecCRYPTOCONDITION_ERROR;
++
++    // If a condition was specified during creation of
++    // the suspended payment, the identical condition
++    // must be presented again. We don't check if the
++    // fulfillment matches the condition since we did
++    // that in preflight.
++    if (cond && (cond != cb))
++        return tecCRYPTOCONDITION_ERROR;
++
++    return tesSUCCESS;
++}
++
++// Finishes an escrow that the EscrowBurn amendment names: its XRP is destroyed
++// instead of delivered. Nothing reaches the destination, so the time locks, the
++// destination's state and a release function are not consulted. The
++// crypto-condition still is, because it restricts who may finish the escrow.
++static TER
++burnEscrow(ApplyContext& ctx, EscrowEntryW& escrow)
++{
++    if (auto const ter = checkEscrowCondition(ctx, *escrow); !isTesSuccess(ter))
++        return ter;
++
++    // An ordinary finish rejects an expired credential while it checks the
++    // destination's deposit authorization. A burn skips that check, so the
++    // expiry has to be looked at here: a transaction that names a credential
++    // is refused once it has expired, whatever the transaction does.
++    //
++    // The crypto-condition is checked first, so its error wins when both
++    // apply. That is the order of the ordinary finish without
++    // featureSmartEscrow, which is the order on every network today.
++    // TODO(SmartEscrow): with that amendment the ordinary finish looks at the
++    // credentials before the condition. Settle which order a burn follows
++    // before the amendment is supported.
++    if (auto const ter = cleanupExpiredCredentials(ctx.tx, ctx.view(), ctx.journal);
++        !isTesSuccess(ter))
++        return ter;
++
++    AccountID const account = (*escrow)[sfAccount];
++
++    if (!ctx.view().dirRemove(
++            keylet::ownerDir(account), (*escrow)[sfOwnerNode], escrow.key(), true))
++    {
++        // LCOV_EXCL_START
++        JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from owner.";
++        return tefBAD_LEDGER;
++        // LCOV_EXCL_STOP
++    }
++
++    // The destination's directory lists the escrow only if that account
++    // existed when the escrow was created. It may not exist now either.
++    if (auto const optPage = (*escrow)[~sfDestinationNode])
++    {
++        if (!ctx.view().dirRemove(
++                keylet::ownerDir((*escrow)[sfDestination]), *optPage, escrow.key(), true))
++        {
++            // LCOV_EXCL_START
++            JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from recipient.";
++            return tefBAD_LEDGER;
++            // LCOV_EXCL_STOP
++        }
++    }
++
++    decreaseOwnerCountForObject(
++        ctx.view(),
++        account,
++        escrow.mutableRawSle(),
++        calculateAdditionalReserve((*escrow)[~sfBytecode]),
++        ctx.journal);
++
++    // The escrowed XRP leaves the supply the same way a fee does. The
++    // XRPNotCreated invariant expects exactly this amount on top of the fee.
++    ctx.destroyXRP(escrow->getFieldAmount(sfAmount).xrp());
++
++    escrow.erase();
++    return tesSUCCESS;
++}
++
+ TER
+ EscrowFinish::doApply()
+ {
+@@ -279,6 +405,9 @@ EscrowFinish::doApply()
+         return tecNO_TARGET;
+     }
+ 
++    if (ctx_.view().rules().enabled(featureEscrowBurn) && isBurnTargetEscrow(*escrow))
++        return burnEscrow(ctx_, escrow);
++
+     // If a cancel time is present, a finish operation should only succeed prior
+     // to that time.
+     auto const now = ctx_.view().header().parentCloseTime;
+@@ -305,58 +434,8 @@ EscrowFinish::doApply()
+             return err;
+     }
+ 
+-    // Check cryptocondition fulfillment
+-    {
+-        auto const id = ctx_.tx.getTransactionID();
+-        auto flags = ctx_.registry.get().getHashRouter().getFlags(id);
+-
+-        auto const cb = ctx_.tx[~sfCondition];
+-
+-        // It's unlikely that the results of the check will
+-        // expire from the hash router, but if it happens,
+-        // simply re-run the check.
+-        if (cb && !any(flags & (kSfCfInvalid | kSfCfValid)))
+-        {
+-            // LCOV_EXCL_START
+-            auto const fb = ctx_.tx[~sfFulfillment];
+-
+-            if (!fb)
+-                return tecINTERNAL;
+-
+-            if (checkCondition(*fb, *cb))
+-            {
+-                flags = kSfCfValid;
+-            }
+-            else
+-            {
+-                flags = kSfCfInvalid;
+-            }
+-
+-            ctx_.registry.get().getHashRouter().setFlags(id, flags);
+-            // LCOV_EXCL_STOP
+-        }
+-
+-        // If the check failed, then simply return an error
+-        // and don't look at anything else.
+-        if (any(flags & kSfCfInvalid))
+-            return tecCRYPTOCONDITION_ERROR;
+-
+-        // Check against condition in the ledger entry:
+-        auto const cond = (*escrow)[~sfCondition];
+-
+-        // If a condition wasn't specified during creation,
+-        // one shouldn't be included now.
+-        if (!cond && cb)
+-            return tecCRYPTOCONDITION_ERROR;
+-
+-        // If a condition was specified during creation of
+-        // the suspended payment, the identical condition
+-        // must be presented again. We don't check if the
+-        // fulfillment matches the condition since we did
+-        // that in preflight.
+-        if (cond && (cond != cb))
+-            return tecCRYPTOCONDITION_ERROR;
+-    }
++    if (auto const ter = checkEscrowCondition(ctx_, *escrow); !isTesSuccess(ter))
++        return ter;
+ 
+     if (!ctx_.view().rules().enabled(featureSmartEscrow))
+     {

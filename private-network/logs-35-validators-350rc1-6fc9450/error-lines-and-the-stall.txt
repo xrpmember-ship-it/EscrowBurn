@@ -1,0 +1,145 @@
+Every error line of the 35 server logs, with the validator it is from.
+v14: 2026-Nov-27 15:55:58.831484582 UTC LedgerHistory:ERR MISMATCH: seq=583 built:715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B then:0CDA7903B2F28D1800D6D2B35E24CFE1969878A71CBBAA51C141F272FB117FF4
+v14: 2026-Nov-27 15:55:58.904563579 UTC LedgerHistory:ERR MISMATCH with same consensus transaction set: 0000000000000000000000000000000000000000000000000000000000000000
+v14: 2026-Nov-27 15:55:58.904631238 UTC LedgerHistory:ERR MISMATCH with same 0 transactions
+v14: 2026-Nov-27 15:55:58.907770194 UTC LedgerHistory:ERR built
+v14: 2026-Nov-27 15:55:58.907892721 UTC LedgerHistory:ERR valid
+v18: 2026-Nov-27 15:55:58.822619659 UTC LedgerHistory:ERR MISMATCH: seq=583 built:715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B then:0CDA7903B2F28D1800D6D2B35E24CFE1969878A71CBBAA51C141F272FB117FF4
+v18: 2026-Nov-27 15:55:58.905472154 UTC LedgerHistory:ERR MISMATCH with same consensus transaction set: 0000000000000000000000000000000000000000000000000000000000000000
+v18: 2026-Nov-27 15:55:58.905535495 UTC LedgerHistory:ERR MISMATCH with same 0 transactions
+v18: 2026-Nov-27 15:55:58.907652124 UTC LedgerHistory:ERR built
+v18: 2026-Nov-27 15:55:58.907760087 UTC LedgerHistory:ERR valid
+v20: 2026-Nov-27 15:55:58.823432968 UTC LedgerHistory:ERR MISMATCH: seq=583 built:715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B then:0CDA7903B2F28D1800D6D2B35E24CFE1969878A71CBBAA51C141F272FB117FF4
+v20: 2026-Nov-27 15:55:58.904673099 UTC LedgerHistory:ERR MISMATCH with same consensus transaction set: 0000000000000000000000000000000000000000000000000000000000000000
+v20: 2026-Nov-27 15:55:58.904719495 UTC LedgerHistory:ERR MISMATCH with same 0 transactions
+v20: 2026-Nov-27 15:55:58.907654213 UTC LedgerHistory:ERR built
+v20: 2026-Nov-27 15:55:58.907775080 UTC LedgerHistory:ERR valid
+v21: 2026-Nov-27 15:55:58.820618566 UTC LedgerHistory:ERR MISMATCH: seq=583 built:715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B then:0CDA7903B2F28D1800D6D2B35E24CFE1969878A71CBBAA51C141F272FB117FF4
+v21: 2026-Nov-27 15:55:58.904512372 UTC LedgerHistory:ERR MISMATCH with same consensus transaction set: 0000000000000000000000000000000000000000000000000000000000000000
+v21: 2026-Nov-27 15:55:58.904582730 UTC LedgerHistory:ERR MISMATCH with same 0 transactions
+v21: 2026-Nov-27 15:55:58.907654407 UTC LedgerHistory:ERR built
+v21: 2026-Nov-27 15:55:58.907773729 UTC LedgerHistory:ERR valid
+
+Validator 14, 15:55:40 to 15:56:05 UTC, without the once-a-second heartbeat lines and the
+'Need validated ledger' warnings:
+2026-Nov-27 15:55:40.664192991 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::Open, previous ledgerID: DBDD2B238DDA80233D84BD89B2F4B26EAD4C4D037E5CDCDFC57157B7D630B986, seq: 579. number of peer proposals,previous proposers: 0,34. 
+2026-Nov-27 15:55:43.666141988 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.000s. startRoundInternal transitioned to ConsensusPhase::Open, previous ledgerID: BFB388FC36FF1B9DDDBB61171FF669DCB91DF75700C23840F3FF0435660674EF, seq: 580. number of peer proposals,previous proposers: 0,34. 
+2026-Nov-27 15:55:47.831538587 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.161s. startRoundInternal transitioned to ConsensusPhase::Open, previous ledgerID: 2F6D8E1ECD2C78858D725098DF041CA5B386D33A0163A90268732AFEBF46C977, seq: 581. number of peer proposals,previous proposers: 0,34. 
+2026-Nov-27 15:55:51.261876006 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.588s. startRoundInternal transitioned to ConsensusPhase::Open, previous ledgerID: E2D0BE23FDC3E7108E7DE2DBF236D513086E8B72D3F16CE02F1754D7801CB130, seq: 582. number of peer proposals,previous proposers: 0,32. 
+2026-Nov-27 15:55:53.675860722 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 11, offline: 0, quorum: 28)
+2026-Nov-27 15:55:54.676652170 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3002, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+2026-Nov-27 15:55:55.810533655 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::Open, previous ledgerID: 715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B, seq: 583. number of peer proposals,previous proposers: 0,26. 
+2026-Nov-27 15:55:58.811442909 UTC LedgerConsensus:WRN View of consensus changed during open mode=proposing, 715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B to 0CDA7903B2F28D1800D6D2B35E24CFE1969878A71CBBAA51C141F272FB117FF4, {"account_hash":"2CC9DCC333FFA7115149D88F52306CBC8EC39CFE8A834A51A6C5DF19B53FF34D","close_flags":0,"close_time":849110151,"close_time_human":"2026-Nov-27 15:55:51.000000000 UTC","close_time_iso":"2026-11-27T15:55:51Z","close_time_resolution":10,"closed":true,"ledger_hash":"715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B","ledger_index":583,"parent_close_time":849110150,"parent_hash":"E2D0BE23FDC3E7108E7DE2DBF236D513086E8B72D3F16CE02F1754D7801CB130","total_coins":"99999999999987280","transaction_hash":"0000000000000000000000000000000000000000000000000000000000000000"}. 
+2026-Nov-27 15:55:58.831484582 UTC LedgerHistory:ERR MISMATCH: seq=583 built:715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B then:0CDA7903B2F28D1800D6D2B35E24CFE1969878A71CBBAA51C141F272FB117FF4
+2026-Nov-27 15:55:58.904563579 UTC LedgerHistory:ERR MISMATCH with same consensus transaction set: 0000000000000000000000000000000000000000000000000000000000000000
+2026-Nov-27 15:55:58.904631238 UTC LedgerHistory:ERR MISMATCH with same 0 transactions
+2026-Nov-27 15:55:58.907770194 UTC LedgerHistory:ERR built
+2026-Nov-27 15:55:58.907892721 UTC LedgerHistory:ERR valid
+2026-Nov-27 15:56:01.817168912 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::Open, previous ledgerID: 7C939019991D9B1960BB01A9A116CA7E7B58FC35A3C39E1942FDAE8C03E6000E, seq: 584. number of peer proposals,previous proposers: 0,31. 
+2026-Nov-27 15:56:04.820051924 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::Open, previous ledgerID: A347CC60AD6C55C8B8EA05F62D6E6B90760177FB587796E8455F3207354FAD2B, seq: 585. number of peer proposals,previous proposers: 0,34. 
+2026-Nov-27 15:56:07.823993470 UTC LedgerConsensus:NFO ConsensusLogger onAccept: duration 0.001s. startRoundInternal transitioned to ConsensusPhase::Open, previous ledgerID: 730B82B91734F7D2C4DCD54305E159C09157C9D1D3027BBF1DF9CE1F22898010, seq: 586. number of peer proposals,previous proposers: 0,34. 
+
+Warnings of all 35 validators, 15:55:45 to 15:55:59 UTC, that report something taking long or
+consensus pausing (the validator is the first field):
+v3: 2026-Nov-27 15:55:52.933096184 UTC LoadMonitor:WRN Job: endpoints run: 4287ms wait: 0ms
+v3: 2026-Nov-27 15:55:52.933180346 UTC Peer:WRN [IP Address: 127.0.1.6:51306, Public Key: n9LXvprqFKMVaHf7F8YEoNtfko5VoT66w1Fo6cTN7hT55yEs2Vnq, Id: 6] invokeProtocolMessage took 4287 ms
+v11: 2026-Nov-27 15:55:53.116875183 UTC LoadMonitor:WRN Job: endpoints run: 3456ms wait: 0ms
+v11: 2026-Nov-27 15:55:53.116958200 UTC Peer:WRN [IP Address: 127.0.1.11:42584, Public Key: n9Ka4gu1cmHTB447kLAR5Eoumgjbg9T6vFbrZLPJMA7xzdRqCV8S, Id: 16] invokeProtocolMessage took 3456 ms
+v19: 2026-Nov-27 15:55:53.512595313 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 11, offline: 0, quorum: 28)
+v18: 2026-Nov-27 15:55:53.675825992 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 11, offline: 0, quorum: 28)
+v14: 2026-Nov-27 15:55:53.675860722 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 11, offline: 0, quorum: 28)
+v20: 2026-Nov-27 15:55:53.704958930 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 11, offline: 0, quorum: 28)
+v21: 2026-Nov-27 15:55:53.726704912 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 11, offline: 0, quorum: 28)
+v23: 2026-Nov-27 15:55:53.921511443 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 11, offline: 0, quorum: 28)
+v10: 2026-Nov-27 15:55:54.017647003 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 11, offline: 0, quorum: 28)
+v16: 2026-Nov-27 15:55:54.160396420 UTC LoadMonitor:WRN Job: endpoints run: 4500ms wait: 0ms
+v16: 2026-Nov-27 15:55:54.160459983 UTC Peer:WRN [IP Address: 127.0.1.12:51312, Public Key: n9Ka4gu1cmHTB447kLAR5Eoumgjbg9T6vFbrZLPJMA7xzdRqCV8S, Id: 1] invokeProtocolMessage took 4499 ms
+v16: 2026-Nov-27 15:55:54.164587548 UTC TxQ:WRN Ledger 582 has 1 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v17: 2026-Nov-27 15:55:54.224640972 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v28: 2026-Nov-27 15:55:54.260273698 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v7: 2026-Nov-27 15:55:54.260305303 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v33: 2026-Nov-27 15:55:54.260316851 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v26: 2026-Nov-27 15:55:54.260365341 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v30: 2026-Nov-27 15:55:54.261432076 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v35: 2026-Nov-27 15:55:54.263122104 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v27: 2026-Nov-27 15:55:54.268098126 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 2001, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v18: 2026-Nov-27 15:55:54.676595367 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3002, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v14: 2026-Nov-27 15:55:54.676652170 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3002, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v20: 2026-Nov-27 15:55:54.705813751 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3002, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v21: 2026-Nov-27 15:55:54.727223887 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3001, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v25: 2026-Nov-27 15:55:54.808399536 UTC LoadMonitor:WRN Job: endpoints run: 5073ms wait: 0ms
+v25: 2026-Nov-27 15:55:54.808468873 UTC Peer:WRN [IP Address: 127.0.1.26:51326, Public Key: n9KubGqJeVEdYAo9qLzaErnNXGRXLVN4zM8nNr1ZWVk8wG6jbSJi, Id: 6] invokeProtocolMessage took 5073 ms
+v25: 2026-Nov-27 15:55:54.813539468 UTC TxQ:WRN Ledger 582 has 1 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v1: 2026-Nov-27 15:55:54.841915833 UTC LoadMonitor:WRN Job: endpoints run: 4682ms wait: 0ms
+v1: 2026-Nov-27 15:55:54.841992796 UTC Peer:WRN [IP Address: 127.0.1.33:51333, Public Key: n9LWYvcrmbiTcDVKQLg5oPLZQEK6cSqfhSNw4t6itXa68iaz3fW2, Id: 6] invokeProtocolMessage took 4681 ms
+v1: 2026-Nov-27 15:55:54.845774765 UTC TxQ:WRN Ledger 582 has 1 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v8: 2026-Nov-27 15:55:54.894919107 UTC LoadMonitor:WRN Job: endpoints run: 6248ms wait: 0ms
+v8: 2026-Nov-27 15:55:54.894997735 UTC Peer:WRN [IP Address: 127.0.1.6:51306, Public Key: n9LXvprqFKMVaHf7F8YEoNtfko5VoT66w1Fo6cTN7hT55yEs2Vnq, Id: 19] invokeProtocolMessage took 6248 ms
+v24: 2026-Nov-27 15:55:54.910000384 UTC LoadMonitor:WRN Job: endpoints run: 5175ms wait: 0ms
+v24: 2026-Nov-27 15:55:54.910049922 UTC Peer:WRN [IP Address: 127.0.1.24:47936, Public Key: n9KubGqJeVEdYAo9qLzaErnNXGRXLVN4zM8nNr1ZWVk8wG6jbSJi, Id: 26] invokeProtocolMessage took 5175 ms
+v24: 2026-Nov-27 15:55:54.912955799 UTC TxQ:WRN Ledger 582 has 1 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v13: 2026-Nov-27 15:55:54.917513016 UTC LoadMonitor:WRN Job: endpoints run: 4278ms wait: 0ms
+v13: 2026-Nov-27 15:55:54.917566072 UTC Peer:WRN [IP Address: 127.0.1.13:52088, Public Key: n9K5oJUw1atyhoqMjDQjpkMxd7MEhcKBvtPi3Qn1w2qxKafLTF8r, Id: 2] invokeProtocolMessage took 4277 ms
+v13: 2026-Nov-27 15:55:54.920960254 UTC TxQ:WRN Ledger 582 has 1 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v5: 2026-Nov-27 15:55:54.929190117 UTC LoadMonitor:WRN Job: endpoints run: 2859ms wait: 0ms
+v5: 2026-Nov-27 15:55:54.929223439 UTC Peer:WRN [IP Address: 127.0.1.7:51307, Public Key: n9LQRsdfMgaMW1Emwn86NBWuzNZiZf9rxeDFdutQjZmTQ5ZNyVCf, Id: 9] invokeProtocolMessage took 2859 ms
+v24: 2026-Nov-27 15:55:54.945037604 UTC Validations:WRN getLedgerByHash took 18 ms
+v4: 2026-Nov-27 15:55:55.023013607 UTC LoadMonitor:WRN Job: endpoints run: 2953ms wait: 0ms
+v4: 2026-Nov-27 15:55:55.023051924 UTC Peer:WRN [IP Address: 127.0.1.7:51307, Public Key: n9LQRsdfMgaMW1Emwn86NBWuzNZiZf9rxeDFdutQjZmTQ5ZNyVCf, Id: 10] invokeProtocolMessage took 2952 ms
+v32: 2026-Nov-27 15:55:55.024095173 UTC LoadMonitor:WRN Job: endpoints run: 4864ms wait: 0ms
+v32: 2026-Nov-27 15:55:55.024128976 UTC Peer:WRN [IP Address: 127.0.1.33:51333, Public Key: n9LWYvcrmbiTcDVKQLg5oPLZQEK6cSqfhSNw4t6itXa68iaz3fW2, Id: 7] invokeProtocolMessage took 4864 ms
+v2: 2026-Nov-27 15:55:55.025622159 UTC LoadMonitor:WRN Job: endpoints run: 4865ms wait: 0ms
+v2: 2026-Nov-27 15:55:55.025652411 UTC Peer:WRN [IP Address: 127.0.1.33:51333, Public Key: n9LWYvcrmbiTcDVKQLg5oPLZQEK6cSqfhSNw4t6itXa68iaz3fW2, Id: 8] invokeProtocolMessage took 4865 ms
+v2: 2026-Nov-27 15:55:55.030045163 UTC TxQ:WRN Ledger 582 has 1 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v32: 2026-Nov-27 15:55:55.041466931 UTC TxQ:WRN Ledger 582 has 1 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v9: 2026-Nov-27 15:55:55.212553494 UTC LoadMonitor:WRN Job: endpoints run: 5552ms wait: 0ms
+v9: 2026-Nov-27 15:55:55.212593056 UTC Peer:WRN [IP Address: 127.0.1.9:44406, Public Key: n9Ka4gu1cmHTB447kLAR5Eoumgjbg9T6vFbrZLPJMA7xzdRqCV8S, Id: 16] invokeProtocolMessage took 5552 ms
+v9: 2026-Nov-27 15:55:55.215548331 UTC TxQ:WRN Ledger 582 has 1 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v22: 2026-Nov-27 15:55:55.266485691 UTC LoadMonitor:WRN Job: endpoints run: 4105ms wait: 0ms
+v22: 2026-Nov-27 15:55:55.266519637 UTC Peer:WRN [IP Address: 127.0.1.22:38996, Public Key: n9LstxXpN4tRsR9ELtCpKpVCEq72CTXyNJQe8xqZy2iC2QFweF2V, Id: 1] invokeProtocolMessage took 4104 ms
+v29: 2026-Nov-27 15:55:55.266596599 UTC LoadMonitor:WRN Job: endpoints run: 3251ms wait: 0ms
+v29: 2026-Nov-27 15:55:55.266644206 UTC Peer:WRN [IP Address: 127.0.1.30:51330, Public Key: n9MACXQ5VWLr9xg2oSJ9LLPQyzYA9AmPEtVij7S92XNmerGNg24M, Id: 11] invokeProtocolMessage took 3251 ms
+v31: 2026-Nov-27 15:55:55.266701826 UTC LoadMonitor:WRN Job: endpoints run: 3251ms wait: 0ms
+v31: 2026-Nov-27 15:55:55.266729585 UTC Peer:WRN [IP Address: 127.0.1.30:51330, Public Key: n9MACXQ5VWLr9xg2oSJ9LLPQyzYA9AmPEtVij7S92XNmerGNg24M, Id: 10] invokeProtocolMessage took 3251 ms
+v6: 2026-Nov-27 15:55:55.286917438 UTC LoadMonitor:WRN Job: endpoints run: 3216ms wait: 0ms
+v6: 2026-Nov-27 15:55:55.286957821 UTC Peer:WRN [IP Address: 127.0.1.7:51307, Public Key: n9LQRsdfMgaMW1Emwn86NBWuzNZiZf9rxeDFdutQjZmTQ5ZNyVCf, Id: 9] invokeProtocolMessage took 3216 ms
+v34: 2026-Nov-27 15:55:55.321635854 UTC LoadMonitor:WRN Job: endpoints run: 3306ms wait: 0ms
+v34: 2026-Nov-27 15:55:55.321699056 UTC Peer:WRN [IP Address: 127.0.1.30:51330, Public Key: n9MACXQ5VWLr9xg2oSJ9LLPQyzYA9AmPEtVij7S92XNmerGNg24M, Id: 9] invokeProtocolMessage took 3305 ms
+v19: 2026-Nov-27 15:55:55.370703672 UTC LoadMonitor:WRN Job: endpoints run: 1210ms wait: 0ms
+v19: 2026-Nov-27 15:55:55.370766847 UTC Peer:WRN [IP Address: 127.0.1.19:56200, Public Key: n9KWpKrJJJcC5nXfYsPSCUFTDANhxqySJD4AKQnVmoLwXAvpt1gM, Id: 1] invokeProtocolMessage took 1209 ms
+v19: 2026-Nov-27 15:55:55.372354533 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3861, max consensus time: 15000, validators: 35, laggards: 9, offline: 0, quorum: 28)
+v26: 2026-Nov-27 15:55:55.387527115 UTC Peer:WRN [IP Address: 127.0.1.26:35744, Public Key: n9L2qpPkqLwDHhEDXSk7NfmWqw3WS6wxgZjnKkSZ5g6oRH7Q2cWo, Id: 3] invokeProtocolMessage took 577 ms
+v26: 2026-Nov-27 15:55:55.389379678 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3130, max consensus time: 15000, validators: 35, laggards: 9, offline: 0, quorum: 28)
+v27: 2026-Nov-27 15:55:55.424119588 UTC Peer:WRN [IP Address: 127.0.1.27:38480, Public Key: n9L2qpPkqLwDHhEDXSk7NfmWqw3WS6wxgZjnKkSZ5g6oRH7Q2cWo, Id: 2] invokeProtocolMessage took 614 ms
+v27: 2026-Nov-27 15:55:55.427924363 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3160, max consensus time: 15000, validators: 35, laggards: 9, offline: 0, quorum: 28)
+v12: 2026-Nov-27 15:55:55.433400727 UTC LoadMonitor:WRN Job: endpoints run: 2316ms wait: 0ms
+v12: 2026-Nov-27 15:55:55.433463264 UTC Peer:WRN [IP Address: 127.0.1.11:51311, Public Key: n9LGLVuuR3PkniHiB3uwsGHapd7hCQiYbDiMZB2FxD3SKehgzCzy, Id: 5] invokeProtocolMessage took 2316 ms
+v12: 2026-Nov-27 15:55:55.435218995 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3262, max consensus time: 15000, validators: 35, laggards: 11, offline: 0, quorum: 28)
+v23: 2026-Nov-27 15:55:55.542505532 UTC Peer:WRN [IP Address: 127.0.1.25:51325, Public Key: n9L2qpPkqLwDHhEDXSk7NfmWqw3WS6wxgZjnKkSZ5g6oRH7Q2cWo, Id: 9] invokeProtocolMessage took 733 ms
+v23: 2026-Nov-27 15:55:55.544523154 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3624, max consensus time: 15000, validators: 35, laggards: 9, offline: 0, quorum: 28)
+v15: 2026-Nov-27 15:55:55.556417922 UTC LoadMonitor:WRN Job: endpoints run: 1396ms wait: 0ms
+v15: 2026-Nov-27 15:55:55.556497502 UTC Peer:WRN [IP Address: 127.0.1.15:44382, Public Key: n9KWpKrJJJcC5nXfYsPSCUFTDANhxqySJD4AKQnVmoLwXAvpt1gM, Id: 1] invokeProtocolMessage took 1395 ms
+v15: 2026-Nov-27 15:55:55.558734906 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3362, max consensus time: 15000, validators: 35, laggards: 10, offline: 0, quorum: 28)
+v7: 2026-Nov-27 15:55:55.579670577 UTC Peer:WRN [IP Address: 127.0.1.7:39818, Public Key: n9Jch2FdkARuh6GqqdNJ2y3GKzjF413Scc3MMBfxxCYaNR3dvD5D, Id: 12] invokeProtocolMessage took 684 ms
+v28: 2026-Nov-27 15:55:55.618749602 UTC Peer:WRN [IP Address: 127.0.1.24:51324, Public Key: n9MfFvkdnmf4ojAG3iYkAy7h1zFNEQsGfjcXT1gJaqYUPSoUSCSR, Id: 17] invokeProtocolMessage took 706 ms
+v28: 2026-Nov-27 15:55:55.622104826 UTC LedgerConsensus:WRN pausing consensuslog (working seq: 582, validated seq: 581, am validator: 1, have validated: 1, roundTime: 3363, max consensus time: 15000, validators: 35, laggards: 8, offline: 0, quorum: 28)
+v30: 2026-Nov-27 15:55:55.732395784 UTC Peer:WRN [IP Address: 127.0.1.30:49242, Public Key: n9MMdTVvBNWch2dapDHVG6hBC7x4hKSiuwBfTFHsb2VQiMh3XCBS, Id: 2] invokeProtocolMessage took 703 ms
+v22: 2026-Nov-27 15:55:55.850642333 UTC SQLiteDatabase:WRN checkoutDb took 22 ms
+v10: 2026-Nov-27 15:55:58.022273541 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v17: 2026-Nov-27 15:55:58.232771179 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v19: 2026-Nov-27 15:55:58.376014159 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v26: 2026-Nov-27 15:55:58.392808688 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v27: 2026-Nov-27 15:55:58.436090244 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v12: 2026-Nov-27 15:55:58.439303571 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v33: 2026-Nov-27 15:55:58.453529096 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v35: 2026-Nov-27 15:55:58.456305084 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v3: 2026-Nov-27 15:55:58.494742785 UTC Validations:WRN getLedgerByHash took 14 ms
+v23: 2026-Nov-27 15:55:58.561426689 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v15: 2026-Nov-27 15:55:58.562510337 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v7: 2026-Nov-27 15:55:58.586704913 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v28: 2026-Nov-27 15:55:58.625475255 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v30: 2026-Nov-27 15:55:58.751317884 UTC TxQ:WRN Ledger 583 has 0 transactions. Ledgers are processing slowly. Expected transactions is currently 32 and multiplier is 128000
+v14: 2026-Nov-27 15:55:58.811442909 UTC LedgerConsensus:WRN View of consensus changed during open mode=proposing, 715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B to 0CDA7903B2F28D1800D6D2B35E24CFE1969878A71CBBAA51C141F272FB117FF4, {"account_hash":"2CC9DCC333FFA7115149D88F52306CBC8EC39CFE8A834A51A6C5DF19B53FF34D"
+v18: 2026-Nov-27 15:55:58.811476039 UTC LedgerConsensus:WRN View of consensus changed during open mode=proposing, 715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B to 0CDA7903B2F28D1800D6D2B35E24CFE1969878A71CBBAA51C141F272FB117FF4, {"account_hash":"2CC9DCC333FFA7115149D88F52306CBC8EC39CFE8A834A51A6C5DF19B53FF34D"
+v21: 2026-Nov-27 15:55:58.811555185 UTC LedgerConsensus:WRN View of consensus changed during open mode=proposing, 715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B to 0CDA7903B2F28D1800D6D2B35E24CFE1969878A71CBBAA51C141F272FB117FF4, {"account_hash":"2CC9DCC333FFA7115149D88F52306CBC8EC39CFE8A834A51A6C5DF19B53FF34D"
+v20: 2026-Nov-27 15:55:58.811772281 UTC LedgerConsensus:WRN View of consensus changed during open mode=proposing, 715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B to 0CDA7903B2F28D1800D6D2B35E24CFE1969878A71CBBAA51C141F272FB117FF4, {"account_hash":"2CC9DCC333FFA7115149D88F52306CBC8EC39CFE8A834A51A6C5DF19B53FF34D"

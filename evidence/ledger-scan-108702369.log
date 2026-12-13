@@ -1,0 +1,155 @@
+ledger 108702369, closed 2026-Dec-01 22:10:21.000000000 UTC, total coins 99985529572513113
+0 slices already done, 512 to go
+  22:19:20 slices left 495, escrows 449, signer lists 4418, requests 602, throttled 61, 2 min
+  22:21:20 slices left 481, escrows 871, signer lists 9457, requests 1110, throttled 118, 4 min
+  22:23:20 slices left 470, escrows 1166, signer lists 13709, requests 1563, throttled 184, 6 min
+  22:25:20 slices left 456, escrows 1535, signer lists 19463, requests 2109, throttled 269, 8 min
+  22:27:20 slices left 441, escrows 2109, signer lists 23869, requests 2632, throttled 327, 10 min
+  22:29:20 slices left 429, escrows 2551, signer lists 27426, requests 3115, throttled 388, 12 min
+  22:31:20 slices left 418, escrows 2841, signer lists 31827, requests 3591, throttled 463, 14 min
+  22:33:20 slices left 404, escrows 3323, signer lists 36866, requests 4117, throttled 538, 16 min
+  22:35:20 slices left 393, escrows 3646, signer lists 41307, requests 4615, throttled 599, 18 min
+  22:37:20 slices left 381, escrows 4005, signer lists 45697, requests 5134, throttled 662, 20 min
+  22:39:20 slices left 369, escrows 4403, signer lists 50060, requests 5614, throttled 735, 22 min
+  22:41:20 slices left 356, escrows 4684, signer lists 55990, requests 6111, throttled 802, 24 min
+  22:43:20 slices left 343, escrows 5093, signer lists 60300, requests 6626, throttled 862, 26 min
+  22:45:20 slices left 330, escrows 5527, signer lists 64701, requests 7145, throttled 923, 28 min
+  22:47:20 slices left 317, escrows 5972, signer lists 69134, requests 7649, throttled 991, 30 min
+  22:49:20 slices left 304, escrows 6344, signer lists 74235, requests 8137, throttled 1062, 32 min
+  22:51:20 slices left 292, escrows 6713, signer lists 78543, requests 8640, throttled 1122, 34 min
+  22:53:20 slices left 280, escrows 7149, signer lists 82170, requests 9096, throttled 1194, 36 min
+  22:55:20 slices left 266, escrows 7450, signer lists 88841, requests 9648, throttled 1263, 38 min
+  22:57:20 slices left 250, escrows 8096, signer lists 93296, requests 10176, throttled 1322, 40 min
+  22:59:20 slices left 239, escrows 8485, signer lists 96849, requests 10676, throttled 1378, 42 min
+  23:01:20 slices left 227, escrows 8846, signer lists 101319, requests 11161, throttled 1437, 44 min
+  23:03:20 slices left 213, escrows 9283, signer lists 106488, requests 11665, throttled 1495, 46 min
+  23:05:20 slices left 201, escrows 9650, signer lists 110879, requests 12161, throttled 1552, 48 min
+  23:07:21 slices left 188, escrows 10021, signer lists 116030, requests 12646, throttled 1614, 50 min
+  23:09:21 slices left 175, escrows 10359, signer lists 121213, requests 13131, throttled 1676, 52 min
+  23:11:21 slices left 164, escrows 10734, signer lists 124878, requests 13601, throttled 1741, 54 min
+  23:13:21 slices left 150, escrows 11075, signer lists 130804, requests 14157, throttled 1810, 56 min
+  23:15:21 slices left 137, escrows 11495, signer lists 135122, requests 14677, throttled 1867, 58 min
+  23:17:21 slices left 123, escrows 11934, signer lists 139385, requests 15187, throttled 1927, 60 min
+  23:19:21 slices left 110, escrows 12219, signer lists 145155, requests 15685, throttled 1997, 62 min
+  23:21:21 slices left 97, escrows 12621, signer lists 150339, requests 16190, throttled 2055, 64 min
+  23:23:21 slices left 86, escrows 12930, signer lists 154684, requests 16659, throttled 2121, 66 min
+  23:25:21 slices left 71, escrows 13453, signer lists 159149, requests 17226, throttled 2186, 68 min
+  23:27:21 slices left 58, escrows 13927, signer lists 163545, requests 17723, throttled 2264, 70 min
+  23:29:21 slices left 45, escrows 14350, signer lists 167948, requests 18248, throttled 2326, 72 min
+  23:31:21 slices left 33, escrows 14740, signer lists 172276, requests 18753, throttled 2382, 74 min
+  23:33:21 slices left 20, escrows 15128, signer lists 177335, requests 19246, throttled 2443, 76 min
+  23:35:21 slices left 7, escrows 15508, signer lists 182503, requests 19747, throttled 2501, 78 min
+  23:37:21 slices left 0, escrows 15736, signer lists 186115, requests 20167, throttled 2567, 80 min
+
+escrow entries: 15791; XRP escrows: 14646 holding 30,945,128,200 XRP, owned by 1716 accounts
+largest owners:
+  rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op 16 escrows 5,000,000,000 XRP
+  rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK 17 escrows 5,000,000,000 XRP
+  rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5 16 escrows 5,000,000,000 XRP
+  rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o 16 escrows 5,000,000,000 XRP
+  rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn 10 escrows 3,500,000,000 XRP
+  r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp 10 escrows 3,500,000,000 XRP
+  rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T 6 escrows 2,000,000,000 XRP
+  rNASJdZjY9dToHnNURi3HAUku3duPwbtD1 6 escrows 1,800,000,000 XRP
+  rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj 14 escrows 140,000,000 XRP
+  rEuRQpoqC9WwwKbJ7Hz3HCcJeKjaYph9YM 19 escrows 190,000 XRP
+  rBH1caSi5NXUhQntoL3jvnRiK72Ry8DboE 1 escrows 150,000 XRP
+  rfkfvqDHVcr1vi65rCsSwyVmNjyvLompwa 30 escrows 116,000 XRP
+  rLiSTxSUuPaFizEiq9TL5PBYuRTQkfti9k 1 escrows 104,000 XRP
+  rnwcaFottVdzHV8ycUXaW3HQD5efvA2iUZ 2 escrows 101,001 XRP
+  raYf21VmoSXKC62aXUWSj319URrSsxZBU6 1 escrows 100,000 XRP
+  rK2mEQfCjvQTLvhSVzYNvSyiQvC4gcjzQJ 1 escrows 100,000 XRP
+  rDeFgaHfRTqhLRptDG9kGGJAMattRaFgWm 9 escrows 90,000 XRP
+  rJCbrRCaZEWxpjeDEPSRWfDqb6mxQdufC4 3 escrows 85,000 XRP
+  rPEPPER7kfTD9w2To4CQk6UCfuHM9c6GDY 699 escrows 82,071 XRP
+  r4uCNKcCmuMB34rc6AhQxxqhT4kvgXTHJf 8 escrows 80,000 XRP
+  rU3NBWFF5JtXJxBdueU2su4FAxErgqXNWV 2 escrows 76,150 XRP
+  rPBrhqbUJxnRXZbAonVmiEEGEjjMVaQ2cc 81 escrows 69,825 XRP
+  rNeJP4M8cjta4GFZcVoau363FyjwYBMsGu 6 escrows 68,000 XRP
+  r4rruyX63qbFWnxo9uBsRNBPcoDkJx8mqJ 11 escrows 59,360 XRP
+  rK5nUVM9gY62QhJSZZfiKU13HUWZDDD6RC 2 escrows 55,000 XRP
+  rNX8paiP8wqLSNBeQoKjRYa4thNFUhMDky 5 escrows 50,471 XRP
+  rfUtfDjnQFz6a814PbFrG728AyC3VDTCD6 3 escrows 50,000 XRP
+  rd5xpkrgYAv5e7nuB2cnnMyuoFSXwcCrH 2 escrows 50,000 XRP
+  rnTkcABFDtXyTCuK2WjsRRDgQsJmDemYVs 1 escrows 50,000 XRP
+  rPNXd4tsqhKmc8ATCWZLH7GrnCRUnHAa7K 1 escrows 50,000 XRP
+  rGeDMk7YeL8uyXw78ZYcDSkx5VJyii2Y6t 1 escrows 50,000 XRP
+  rGvi7mt6V2ehJonhh6uqsg8k7MqcenBxxQ 24 escrows 47,750 XRP
+  rpZGwQ2DSd2fhUptJmUay2d7CuGK76Mqt4 18 escrows 45,000 XRP
+  rJhtXTiVCDPwm9J86eTGaLgkdxUdKYTCEN 16 escrows 43,995 XRP
+  rqb5y5xBQaoRZEHfquA1UrnQnKVCWkgdd 1 escrows 40,000 XRP
+  rGSFaWoJkMoFBzbQsXNZMQhW4Haw3NGyru 1 escrows 35,000 XRP
+  rpp1WCAqubh2J83wWeseVnfJedZpGGBk6y 31 escrows 32,878 XRP
+  r34D1eF7vjszPADfzydgXP5Nhp5y2HoNbi 1 escrows 30,003 XRP
+  r9kqsd8TRvMmUtjH7sZLAnBpR7woLCoxg 4 escrows 30,000 XRP
+  rE6T1T8SreKgNSRP5qeHVHkcJRGKi8UdRk 11 escrows 28,601 XRP
+signer lists: 186881; containing any of the eight signers: 68; identical: 32
+  rB8ZssQ2DH7txEtJqyEA2ujKL1tkn6Cfue quorum 2 of 8, shares 2
+  rNz6HfHBA3nReSbVPwM6YE39MQoeS5SqLU quorum 4 of 8, shares 2
+  rDqGA2GfveHypDguQ1KXrJzYymFZmKxEsF quorum 4 of 8, shares 8 (identical)
+  rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK quorum 4 of 8, shares 8 (identical)
+  rUBvr8E4mBv5eTha45bB1f1uAwjGguBXSx quorum 3 of 8, shares 2
+  rLyUreVzNcAtAkBhwaiw9WyxmnoSdaAyTs quorum 3 of 8, shares 2
+  rMND5vHirAL1AUCDfqvGtBkgnEgVeB4X7h quorum 3 of 8, shares 2
+  rGD5qGyA3N5VHYjQ2jv4zzTToBuMNFHqiV quorum 2 of 8, shares 2
+  r4LxkCUXYTCUgwquN3BnsUxFacoVLjGFyF quorum 3 of 8, shares 2
+  rNuF65SoNFRgi7KomddPeSpLhdB2Y7RnsN quorum 4 of 8, shares 8 (identical)
+  rDGgTp2TYfoTJ93AA5LTv8XhGvwC6ZTELG quorum 3 of 8, shares 2
+  r4MoybfgCHDoUByYyMejimaX6a8CEtWtav quorum 4 of 8, shares 8 (identical)
+  rhtufNsYfrozs4GvSq4HMYcR9y3dg8FWdC quorum 3 of 8, shares 2
+  rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG quorum 4 of 8, shares 8 (identical)
+  rBg2FuZT91C52Nny68houguJ4vt5x1o91m quorum 3 of 8, shares 2
+  rNASJdZjY9dToHnNURi3HAUku3duPwbtD1 quorum 4 of 8, shares 8 (identical)
+  rhbWRsNE4v4neB5KvscrwCvcETv7c1vDJf quorum 2 of 8, shares 2
+  rGtASNaiZMC2Xvjg2bR6b816TUz1gHgbZk quorum 4 of 8, shares 8 (identical)
+  rLckToYxU7BpqAmFfoGgtoHZhF9NjvsK2D quorum 3 of 8, shares 2
+  rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op quorum 4 of 8, shares 8 (identical)
+  rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr quorum 4 of 8, shares 8 (identical)
+  rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T quorum 4 of 8, shares 8 (identical)
+  rw2hzLZgiQ9q62KCuaTWuFHWfiX7JWg3wY quorum 4 of 8, shares 8 (identical)
+  rhEwsCWDCVxDiKxGJAKM6VuXC8EFtJP5gQ quorum 4 of 8, shares 8 (identical)
+  r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp quorum 4 of 8, shares 8 (identical)
+  rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o quorum 4 of 8, shares 8 (identical)
+  rfWPPQBYqYmoFMdVnjzXCagJbz5uajSBXL quorum 4 of 8, shares 8 (identical)
+  rsV5XY4tm9dBN8mPX7RPEDuHLaA5fZjFSA quorum 2 of 8, shares 2
+  rpQVujdWMw2odm8gQHiyGM7qrbkyQmf1sZ quorum 3 of 8, shares 2
+  r4E4B258Q7kjzaRB2ex798rpeDsTedJpVt quorum 3 of 8, shares 2
+  rhyp1uMC9Xyj3Px8amUH3xVv6tbjYJkojs quorum 4 of 8, shares 8 (identical)
+  rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh quorum 4 of 8, shares 8 (identical)
+  rDahLhHJaowRYn4hRkS9S2YpAeiTR8mjBF quorum 4 of 8, shares 8 (identical)
+  rDbWJ9C7uExThZYAwV8m6LsZ5YSX3sa6US quorum 4 of 8, shares 8 (identical)
+  rpQhAu8n7WwwNPFeqXPDVZyNx8ShAQrYZU quorum 3 of 8, shares 2
+  rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn quorum 4 of 8, shares 8 (identical)
+  rh2EsAe2xVE71ZBjx7oEL2zpD4zmSs3sY9 quorum 4 of 8, shares 8 (identical)
+  r9B3osCvQ28Chgv1qKDqwcGkQaDZJf4iqB quorum 3 of 8, shares 2
+  rLAdBWnD6qufUTByWJXyBtC4hR3GSXaEbn quorum 4 of 8, shares 8 (identical)
+  rncKvRcdDq9hVJpdLdTcKoxsS3NSkXsvfM quorum 4 of 8, shares 8 (identical)
+  rEi8BzmV1mMZ9pN1nUd111mmX3zuZuvw8W quorum 4 of 8, shares 8 (identical)
+  rNBHWTdsxsg5SL86zb9DnCrEG2ZwGjjQ5r quorum 3 of 8, shares 2
+  rN6dUmErSSHKAbevj96eJLuXSij7bW2Wmc quorum 2 of 8, shares 2
+  rhzVLsX7yA57th3SS4cTYpPtVGADYaq9hb quorum 3 of 8, shares 2
+  rfCrdBHBtJJaYd7MshSd5Ehs1A4c21gzj quorum 2 of 8, shares 2
+  rKveEyR1SrkWbJX214xcfH43ZsoGMb3PEv quorum 4 of 8, shares 8 (identical)
+  rp6aTJmW3nq1aKt3Jmuz4DPRxksT5PBjpH quorum 4 of 8, shares 8 (identical)
+  rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5 quorum 4 of 8, shares 8 (identical)
+  rP3YT2cmSznWXsieW8TLwknPPSxwwExXPx quorum 3 of 8, shares 2
+  rw73hpdbB5RgSGUFVx5jzZpahZKxrYkaMF quorum 3 of 8, shares 2
+  rNdTucQTbPSCM8zrmBYF98kvwQsNYG4RBi quorum 2 of 8, shares 2
+  r93oSNBKuFjuKt8GxhF8VYaGzzwsNDPaX5 quorum 4 of 8, shares 8 (identical)
+  rN6mwh6XAtwNH53sFLWySfMsqPcW1mzEnb quorum 3 of 8, shares 2
+  rHowF3PqzyuaEVHzDmB9EqLJB8iJp5hWLa quorum 3 of 8, shares 2
+  rMQ98K56yXJbDGv49ZSmW51sLn94Xe1mu1 quorum 4 of 8, shares 8 (identical)
+  rJAMeVrUyezc5TVrzwq7HUM4VzW4xUYZzR quorum 3 of 8, shares 2
+  r3F5NsyiGwVYs2Rs3cCcrVw4t5wZP2ZxRr quorum 3 of 8, shares 2
+  rNKpohy2aF3ZJg27QLAhQHT5muoXYNrzSu quorum 3 of 8, shares 2
+  rMhkqz3DeU7GUUJKGZofusbrTwZe6bDyb1 quorum 4 of 8, shares 8 (identical)
+  rBzM1P5zH3cssjqKqUT6uuxLWQAZkGmrrY quorum 3 of 8, shares 2
+  rffYK32pnicbmUvodKsLxTyQFJyEb23gaZ quorum 3 of 8, shares 2
+  rJKuhw1toKvKjzHZCdHMkuUtGk1TdCxSBX quorum 3 of 8, shares 2
+  rHwtsaA1X4mzVCEqcvEvk59uRLhVos9xnZ quorum 2 of 8, shares 2
+  rGo1CzUcLiVBEQSqcf32pz5nEm38jTbhtk quorum 4 of 8, shares 2
+  rjWXZ8rKLz7B3w4nueAA12h9JmRDbHuuW quorum 3 of 8, shares 2
+  r9NpyVfLfUG8hatuCCHKzosyDtKnBdsEN3 quorum 4 of 8, shares 8 (identical)
+  rfakn148pevQPbpn38Hnn1mk7WxfdHdfAf quorum 4 of 8, shares 8 (identical)
+  rU3hoiEM3uQb7ihCZiLJpk6Hm2UDYNiXSq quorum 3 of 8, shares 2
+requests 20245. written ledger-scan-108702369.json

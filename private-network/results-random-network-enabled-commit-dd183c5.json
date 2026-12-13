@@ -1,0 +1,117 @@
+{
+ "seed": 501,
+ "mode": "burn",
+ "build": "0.0.0-dev+dd183c5",
+ "transactions": 27232,
+ "on_a_network": true,
+ "seconds": 7205,
+ "ledgers": 1939,
+ "final_ledger": "2559",
+ "results": {
+  "cancel tecNO_PERMISSION": 3441,
+  "cancel tecNO_TARGET": 590,
+  "cancel tesSUCCESS": 16,
+  "create tecNO_DST": 242,
+  "create temBAD_EXPIRATION": 423,
+  "create temMALFORMED": 142,
+  "create tesSUCCESS": 4617,
+  "deposit tesSUCCESS": 1616,
+  "finish tecCRYPTOCONDITION_ERROR": 388,
+  "finish tecNO_DST": 69,
+  "finish tecNO_PERMISSION": 8334,
+  "finish tecNO_TARGET": 1858,
+  "finish temMALFORMED": 599,
+  "finish tesSUCCESS": 1664,
+  "payment tecNO_PERMISSION": 219,
+  "payment tesSUCCESS": 3014
+ },
+ "malformed_sent_twice": 0,
+ "mismatches": [],
+ "audit_problems": [],
+ "supply_start": 100000000000000000,
+ "supply_end": 99999969170514131,
+ "burned_drops": 30813086753,
+ "escrows_left": 3197,
+ "trace_digest": "9d033f8c7cdb6e17c365f5a1bb15081559ec0a2eb19608fe0329cd29a7b09dca",
+ "state_digest": "700fbea833c1d730c2156b3d140adbae3962ea3ff434cd941330033799489b30",
+ "pass": true,
+ "network": {
+  "validators": 5,
+  "still_running": 5,
+  "servers": {
+   "v1": {
+    "build": "0.0.0-dev+dd183c5",
+    "state": "proposing",
+    "ledger_hash": "2871A138247725C84F9EB6327FA4DCC0BA4A1DB452AC5548473B1B7BF07D80BC",
+    "account_hash": "534D82A11D78286AD3DB21356EB6C86C9394A0A3219C69817AD130E3ADB2A853",
+    "total_coins": "99999969170514131"
+   },
+   "v2": {
+    "build": "0.0.0-dev+dd183c5",
+    "state": "proposing",
+    "ledger_hash": "2871A138247725C84F9EB6327FA4DCC0BA4A1DB452AC5548473B1B7BF07D80BC",
+    "account_hash": "534D82A11D78286AD3DB21356EB6C86C9394A0A3219C69817AD130E3ADB2A853",
+    "total_coins": "99999969170514131"
+   },
+   "v3": {
+    "build": "0.0.0-dev+dd183c5",
+    "state": "proposing",
+    "ledger_hash": "2871A138247725C84F9EB6327FA4DCC0BA4A1DB452AC5548473B1B7BF07D80BC",
+    "account_hash": "534D82A11D78286AD3DB21356EB6C86C9394A0A3219C69817AD130E3ADB2A853",
+    "total_coins": "99999969170514131"
+   },
+   "v4": {
+    "build": "0.0.0-dev+dd183c5",
+    "state": "proposing",
+    "ledger_hash": "2871A138247725C84F9EB6327FA4DCC0BA4A1DB452AC5548473B1B7BF07D80BC",
+    "account_hash": "534D82A11D78286AD3DB21356EB6C86C9394A0A3219C69817AD130E3ADB2A853",
+    "total_coins": "99999969170514131"
+   },
+   "v5": {
+    "build": "0.0.0-dev+dd183c5",
+    "state": "proposing",
+    "ledger_hash": "2871A138247725C84F9EB6327FA4DCC0BA4A1DB452AC5548473B1B7BF07D80BC",
+    "account_hash": "534D82A11D78286AD3DB21356EB6C86C9394A0A3219C69817AD130E3ADB2A853",
+    "total_coins": "99999969170514131"
+   }
+  },
+  "logs": {
+   "v1": {
+    "invariant_failures": 0,
+    "fatal": 0,
+    "errors": 1,
+    "error_kinds": {
+     "Server:ERR RPC request processing duration = 10303288 microseconds. request =": 1
+    }
+   },
+   "v2": {
+    "invariant_failures": 0,
+    "fatal": 0,
+    "errors": 0,
+    "error_kinds": {}
+   },
+   "v3": {
+    "invariant_failures": 0,
+    "fatal": 0,
+    "errors": 0,
+    "error_kinds": {}
+   },
+   "v4": {
+    "invariant_failures": 0,
+    "fatal": 0,
+    "errors": 0,
+    "error_kinds": {}
+   },
+   "v5": {
+    "invariant_failures": 0,
+    "fatal": 0,
+    "errors": 0,
+    "error_kinds": {}
+   }
+  },
+  "all_agree_on_final_ledger": true,
+  "builds": [
+   "0.0.0-dev+dd183c5"
+  ]
+ }
+}

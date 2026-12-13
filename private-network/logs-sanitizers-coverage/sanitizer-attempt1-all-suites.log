@@ -1,0 +1,333 @@
+xrpl.app.Batch enabled: Batch enabled
+xrpl.app.Batch enabled: Batch disabled
+xrpl.app.Batch preflight
+xrpl.app.Batch preclaim
+xrpl.app.Batch bad raw txn
+xrpl.app.Batch bad sequence
+xrpl.app.Batch bad outer fee
+xrpl.app.Batch calculate base fee
+xrpl.app.Batch all or nothing
+xrpl.app.Batch only one
+xrpl.app.Batch until failure
+xrpl.app.Batch independent
+xrpl.app.Batch inner submit rpc: batch enabled: TxnSignature set
+xrpl.app.Batch inner submit rpc: batch enabled: SigningPubKey set
+xrpl.app.Batch inner submit rpc: batch enabled: Signers set
+xrpl.app.Batch inner submit rpc: batch enabled: Fully signed
+xrpl.app.Batch inner submit rpc: batch enabled: No signing fields set
+xrpl.app.Batch inner submit rpc: batch enabled: Pseudo-transaction
+xrpl.app.Batch inner submit rpc: batch disabled: TxnSignature set
+xrpl.app.Batch inner submit rpc: batch disabled: SigningPubKey set
+xrpl.app.Batch inner submit rpc: batch disabled: Signers set
+xrpl.app.Batch inner submit rpc: batch disabled: Fully signed
+xrpl.app.Batch inner submit rpc: batch disabled: No signing fields set
+xrpl.app.Batch inner submit rpc: batch disabled: Pseudo-transaction
+xrpl.app.Batch account activation
+xrpl.app.Batch check all signatures
+xrpl.app.Batch account set
+xrpl.app.Batch account delete
+xrpl.app.Batch lending amendment
+xrpl.app.Batch loan
+xrpl.app.Batch object create w/ sequence
+xrpl.app.Batch object create w/ ticket
+xrpl.app.Batch object create w/ 3rd party
+xrpl.app.Batch tickets outer
+xrpl.app.Batch tickets inner
+xrpl.app.Batch tickets outer inner
+xrpl.app.Batch sequence open ledger
+xrpl.app.Batch tickets open ledger
+xrpl.app.Batch objects open ledger
+xrpl.app.Batch pseudo txn with tfInnerBatchTxn
+xrpl.app.Batch batch open ledger
+xrpl.app.Batch inner txns not in open ledger
+xrpl.app.Batch batch tx queue
+xrpl.app.Batch batch network ops
+xrpl.app.Batch batch delegate
+xrpl.app.Batch batch delegate consent
+xrpl.app.Batch Validate RPC response
+xrpl.app.Batch standalone tx with tfInnerBatchTxn rejected
+xrpl.app.Batch outer binding
+xrpl.app.Batch unsorted batch signers
+xrpl.app.Batch batch signature caching
+xrpl.app.Batch wrapper field submission
+xrpl.app.Batch had 0 failures.
+xrpl.app.Escrow Enablement
+xrpl.app.Escrow Timing: Finish Only
+xrpl.app.Escrow Timing: Cancel Only
+xrpl.app.Escrow Timing: Finish and Cancel -> Finish
+xrpl.app.Escrow Timing: Finish and Cancel -> Cancel
+xrpl.app.Escrow Tags
+xrpl.app.Escrow Disallow XRP
+xrpl.app.Escrow RequiresConditionOrFinishAfter
+xrpl.app.Escrow Failure Cases
+xrpl.app.Escrow Lockup
+xrpl.app.Escrow Escrow with CryptoConditions
+xrpl.app.Escrow Metadata to self
+xrpl.app.Escrow Metadata to other
+xrpl.app.Escrow Consequences
+xrpl.app.Escrow Escrow with tickets
+xrpl.app.Escrow Test with credentials
+xrpl.app.Escrow Escrow with credentials without depositPreauth
+xrpl.app.Escrow Enablement
+xrpl.app.Escrow Timing: Finish Only
+xrpl.app.Escrow Timing: Cancel Only
+xrpl.app.Escrow Timing: Finish and Cancel -> Finish
+xrpl.app.Escrow Timing: Finish and Cancel -> Cancel
+xrpl.app.Escrow Tags
+xrpl.app.Escrow Disallow XRP
+xrpl.app.Escrow RequiresConditionOrFinishAfter
+xrpl.app.Escrow Failure Cases
+xrpl.app.Escrow Lockup
+xrpl.app.Escrow Escrow with CryptoConditions
+xrpl.app.Escrow Metadata to self
+xrpl.app.Escrow Metadata to other
+xrpl.app.Escrow Consequences
+xrpl.app.Escrow Escrow with tickets
+xrpl.app.Escrow Test with credentials
+xrpl.app.Escrow Escrow with credentials without depositPreauth
+xrpl.app.Escrow Enablement
+xrpl.app.Escrow Timing: Finish Only
+xrpl.app.Escrow Timing: Cancel Only
+xrpl.app.Escrow Timing: Finish and Cancel -> Finish
+xrpl.app.Escrow Timing: Finish and Cancel -> Cancel
+xrpl.app.Escrow Tags
+xrpl.app.Escrow Disallow XRP
+xrpl.app.Escrow RequiresConditionOrFinishAfter
+xrpl.app.Escrow Failure Cases
+xrpl.app.Escrow Lockup
+xrpl.app.Escrow Escrow with CryptoConditions
+xrpl.app.Escrow Metadata to self
+xrpl.app.Escrow Metadata to other
+xrpl.app.Escrow Consequences
+xrpl.app.Escrow Escrow with tickets
+xrpl.app.Escrow Test with credentials
+xrpl.app.Escrow Escrow with credentials without depositPreauth
+xrpl.app.Escrow Enablement
+xrpl.app.Escrow Timing: Finish Only
+xrpl.app.Escrow Timing: Cancel Only
+xrpl.app.Escrow Timing: Finish and Cancel -> Finish
+xrpl.app.Escrow Timing: Finish and Cancel -> Cancel
+xrpl.app.Escrow Tags
+xrpl.app.Escrow Disallow XRP
+xrpl.app.Escrow RequiresConditionOrFinishAfter
+xrpl.app.Escrow Failure Cases
+xrpl.app.Escrow Lockup
+xrpl.app.Escrow Escrow with CryptoConditions
+xrpl.app.Escrow Metadata to self
+xrpl.app.Escrow Metadata to other
+xrpl.app.Escrow Consequences
+xrpl.app.Escrow Escrow with tickets
+xrpl.app.Escrow Test with credentials
+xrpl.app.Escrow Escrow with credentials without depositPreauth
+xrpl.app.Escrow Enablement
+xrpl.app.Escrow Timing: Finish Only
+xrpl.app.Escrow Timing: Cancel Only
+xrpl.app.Escrow Timing: Finish and Cancel -> Finish
+xrpl.app.Escrow Timing: Finish and Cancel -> Cancel
+xrpl.app.Escrow Tags
+xrpl.app.Escrow Disallow XRP
+xrpl.app.Escrow RequiresConditionOrFinishAfter
+xrpl.app.Escrow Failure Cases
+xrpl.app.Escrow Lockup
+xrpl.app.Escrow Escrow with CryptoConditions
+xrpl.app.Escrow Metadata to self
+xrpl.app.Escrow Metadata to other
+xrpl.app.Escrow Consequences
+xrpl.app.Escrow Escrow with tickets
+xrpl.app.Escrow Test with credentials
+xrpl.app.Escrow Escrow with credentials without depositPreauth
+xrpl.app.Escrow Tags
+xrpl.app.Escrow had 0 failures.
+xrpl.app.EscrowBurn
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn A burn does not run a release function
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn A burn does not run a release function
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Without the amendment a listed owner's escrow is ordinary
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn XRPNotCreated allows the burn and nothing else
+xrpl.app.EscrowBurn had 0 failures.
+xrpl.app.EscrowSmart EscrowCreate preflight
+xrpl.app.EscrowSmart EscrowCreate fee and reserve
+xrpl.app.EscrowSmart EscrowFinish preflight
+xrpl.app.EscrowSmart EscrowFinish Bytecode and Gas must agree
+xrpl.app.EscrowSmart EscrowFinish fee
+xrpl.app.EscrowSmart EscrowFinish has no WASM engine
+xrpl.app.EscrowSmart EscrowFinish releases the reserve
+xrpl.app.EscrowSmart had 0 failures.
+xrpl.app.EscrowToken IOU Enablement
+xrpl.app.EscrowToken IOU Allow Locking Flag
+xrpl.app.EscrowToken IOU Create Preflight
+xrpl.app.EscrowToken IOU Create Preclaim
+xrpl.app.EscrowToken IOU Finish Preclaim
+xrpl.app.EscrowToken IOU Finish Do Apply
+xrpl.app.EscrowToken IOU Cancel Preclaim
+xrpl.app.EscrowToken IOU Cancel DoApply
+xrpl.app.EscrowToken IOU Balances
+xrpl.app.EscrowToken IOU Metadata to self
+xrpl.app.EscrowToken IOU Metadata to other
+xrpl.app.EscrowToken IOU Metadata to issuer
+xrpl.app.EscrowToken IOU RippleState
+xrpl.app.EscrowToken IOU Gateway
+xrpl.app.EscrowToken IOU Locked Rate
+xrpl.app.EscrowToken IOU Limit
+xrpl.app.EscrowToken IOU Require Auth
+xrpl.app.EscrowToken IOU Freeze
+xrpl.app.EscrowToken IOU Insufficient Funds
+xrpl.app.EscrowToken IOU Precision Loss
+xrpl.app.EscrowToken IOU Enablement
+xrpl.app.EscrowToken IOU Allow Locking Flag
+xrpl.app.EscrowToken IOU Create Preflight
+xrpl.app.EscrowToken IOU Create Preclaim
+xrpl.app.EscrowToken IOU Finish Preclaim
+xrpl.app.EscrowToken IOU Finish Do Apply
+xrpl.app.EscrowToken IOU Cancel Preclaim
+xrpl.app.EscrowToken IOU Cancel DoApply
+xrpl.app.EscrowToken IOU Balances
+xrpl.app.EscrowToken IOU Metadata to self
+xrpl.app.EscrowToken IOU Metadata to other
+xrpl.app.EscrowToken IOU Metadata to issuer
+xrpl.app.EscrowToken IOU RippleState
+xrpl.app.EscrowToken IOU Gateway
+xrpl.app.EscrowToken IOU Locked Rate
+xrpl.app.EscrowToken IOU Limit
+xrpl.app.EscrowToken IOU Require Auth
+xrpl.app.EscrowToken IOU Freeze
+xrpl.app.EscrowToken IOU Insufficient Funds
+xrpl.app.EscrowToken IOU Precision Loss
+xrpl.app.EscrowToken MPT Enablement
+xrpl.app.EscrowToken MPT Create Preflight
+xrpl.app.EscrowToken MPT Create Preclaim
+xrpl.app.EscrowToken MPT Finish Preclaim
+xrpl.app.EscrowToken MPT Finish Do Apply
+xrpl.app.EscrowToken MPT Cancel Preclaim
+xrpl.app.EscrowToken MPT Balances
+xrpl.app.EscrowToken MPT Metadata to self
+xrpl.app.EscrowToken MPT Metadata to other
+xrpl.app.EscrowToken MPT Gateway Balances
+xrpl.app.EscrowToken MPT Locked Rate
+xrpl.app.EscrowToken MPT large locked rate
+==4149==WARNING: ASan is ignoring requested __asan_handle_no_return: stack type: default top: 0x71fb291f4700; bottom 0x71fb18dd1000; size: 0x000010423700 (272774912)
+False positive error reports may follow
+For details see https://github.com/google/sanitizers/issues/189
+=================================================================
+==4149==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x71fb18dd4390 at pc 0x75fb3268d18a bp 0x71fb18dd4360 sp 0x71fb18dd3b28
+WRITE of size 24 at 0x71fb18dd4390 thread T18621
+    #0 0x75fb3268d189 in sigaltstack ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:10161
+    #1 0x75fb32733143 in __asan::PlatformUnpoisonStacks() ../../../../src/libsanitizer/asan/asan_posix.cpp:45
+    #2 0x75fb3273abaa in __asan_handle_no_return ../../../../src/libsanitizer/asan/asan_rtl.cpp:651
+    #3 0x6386d9667be3 in std::__shared_ptr<xrpl::STLedgerEntry, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() /usr/include/c++/15/bits/shared_ptr_base.h:1531
+    #4 0x6386d9667be3 in std::shared_ptr<xrpl::STLedgerEntry>::~shared_ptr() /usr/include/c++/15/bits/shared_ptr.h:175
+    #5 0x6386d9667be3 in xrpl::Transactor::apply() ~/xrpburn/rippled/src/libxrpl/tx/Transactor.cpp:948
+    #6 0x6386d9ffedec in xrpl::Transactor::operator()() ~/xrpburn/rippled/src/libxrpl/tx/Transactor.cpp:1630
+    #7 0x6386da04b7cc in operator()<xrpl::EscrowFinish> ~/xrpburn/rippled/src/libxrpl/tx/applySteps.cpp:311
+    #8 0x6386da04b7cc in withTxnType<xrpl::invokeApply(ApplyContext&)::<lambda()> > ~/xrpburn/rippled/.build/modules/xrpl.libxrpl.protocol/xrpl/protocol/detail/transactions.macro:82
+    #9 0x6386da0b6c45 in invokeApply ~/xrpburn/rippled/src/libxrpl/tx/applySteps.cpp:312
+    #10 0x6386da0b6c45 in xrpl::doApply(xrpl::PreclaimResult const&, xrpl::ServiceRegistry&, xrpl::OpenView&) ~/xrpburn/rippled/src/libxrpl/tx/applySteps.cpp:529
+    #11 0x6386da023d27 in apply<xrpl::apply(ServiceRegistry&, OpenView&, const STTx&, ApplyFlags, beast::Journal)::<lambda()> > ~/xrpburn/rippled/src/libxrpl/tx/apply.cpp:177
+    #12 0x6386da023d27 in xrpl::apply(xrpl::ServiceRegistry&, xrpl::OpenView&, xrpl::STTx const&, xrpl::ApplyFlags, beast::Journal) ~/xrpburn/rippled/src/libxrpl/tx/apply.cpp:184
+    #13 0x6386da659d11 in xrpl::TxQ::tryDirectApply(xrpl::Application&, xrpl::OpenView&, std::shared_ptr<xrpl::STTx const> const&, xrpl::ApplyFlags, beast::Journal) ~/xrpburn/rippled/src/xrpld/app/misc/detail/TxQ.cpp:2016
+    #14 0x6386da65a5a1 in xrpl::TxQApplyImpl::applyImplPrelock() ~/xrpburn/rippled/src/xrpld/app/misc/detail/TxQ.cpp:1502
+    #15 0x6386da65c7ef in xrpl::TxQApplyImpl::apply() ~/xrpburn/rippled/src/xrpld/app/misc/detail/TxQ.cpp:1488
+    #16 0x6386da65c7ef in xrpl::TxQ::apply(xrpl::Application&, xrpl::OpenView&, std::shared_ptr<xrpl::STTx const> const&, xrpl::ApplyFlags, beast::Journal) ~/xrpburn/rippled/src/xrpld/app/misc/detail/TxQ.cpp:1477
+    #17 0x6386da5ebacf in operator() ~/xrpburn/rippled/src/xrpld/app/misc/NetworkOPs.cpp:1721
+    #18 0x6386da5ebacf in __invoke_impl<bool, xrpl::NetworkOPsImp::apply(std::unique_lock<std::mutex>&)::<lambda(xrpl::OpenView&, beast::Journal)>&, xrpl::OpenView&, beast::Journal> /usr/include/c++/15/bits/invoke.h:63
+    #19 0x6386da5ebacf in __invoke_r<bool, xrpl::NetworkOPsImp::apply(std::unique_lock<std::mutex>&)::<lambda(xrpl::OpenView&, beast::Journal)>&, xrpl::OpenView&, beast::Journal> /usr/include/c++/15/bits/invoke.h:116
+    #20 0x6386da5ebacf in _M_invoke /usr/include/c++/15/bits/std_function.h:292
+    #21 0x6386da53ea85 in std::function<bool (xrpl::OpenView&, beast::Journal)>::operator()(xrpl::OpenView&, beast::Journal) const /usr/include/c++/15/bits/std_function.h:593
+    #22 0x6386da53ea85 in xrpl::OpenLedger::modify(std::function<bool (xrpl::OpenView&, beast::Journal)> const&) ~/xrpburn/rippled/src/xrpld/app/ledger/detail/OpenLedger.cpp:67
+    #23 0x6386da5fe274 in xrpl::NetworkOPsImp::apply(std::unique_lock<std::mutex>&) ~/xrpburn/rippled/src/xrpld/app/misc/NetworkOPs.cpp:1709
+    #24 0x6386da5ff7ca in xrpl::NetworkOPsImp::doTransactionSyncBatch(std::unique_lock<std::mutex>&, std::function<bool (std::unique_lock<std::mutex> const&)>) ~/xrpburn/rippled/src/xrpld/app/misc/NetworkOPs.cpp:1596
+    #25 0x6386da5ffa91 in xrpl::NetworkOPsImp::doTransactionSync(std::shared_ptr<xrpl::Transaction>, bool, xrpl::NetworkOPs::FailHard) ~/xrpburn/rippled/src/xrpld/app/misc/NetworkOPs.cpp:1577
+    #26 0x6386da5ffdba in xrpl::NetworkOPsImp::processTransaction(std::shared_ptr<xrpl::Transaction>&, bool, bool, xrpl::NetworkOPs::FailHard) ~/xrpburn/rippled/src/xrpld/app/misc/NetworkOPs.cpp:1532
+    #27 0x6386dacef01c in xrpl::doSubmit(xrpl::rpc::JsonContext&) ~/xrpburn/rippled/src/xrpld/rpc/handlers/transaction/Submit.cpp:132
+    #28 0x6386da8afd4c in byRef<xrpl::doSubmit> ~/xrpburn/rippled/src/xrpld/rpc/detail/Handler.cpp:473
+    #29 0x6386da8f441c in xrpl::rpc::Handler::Method::operator()(xrpl::rpc::JsonContext&, json::Value&) const ~/xrpburn/rippled/src/xrpld/rpc/detail/Handler.h:76
+    #30 0x6386da8f441c in callMethod ~/xrpburn/rippled/src/xrpld/rpc/detail/RPCHandler.cpp:171
+    #31 0x6386da8f503d in xrpl::rpc::doCommand(xrpl::rpc::JsonContext&, json::Value&) ~/xrpburn/rippled/src/xrpld/rpc/detail/RPCHandler.cpp:221
+    #32 0x6386da9162b6 in xrpl::ServerHandler::processRequest(xrpl::Port const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, beast::ip::Endpoint const&, std::function<void (std::basic_string_view<char, std::char_traits<char> >)> const&, std::shared_ptr<xrpl::JobQueue::Coro>, std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> >) ~/xrpburn/rippled/src/xrpld/rpc/detail/ServerHandler.cpp:882
+    #33 0x6386da91778c in xrpl::ServerHandler::processSession(std::shared_ptr<xrpl::Session> const&, std::shared_ptr<xrpl::JobQueue::Coro>) ~/xrpburn/rippled/src/xrpld/rpc/detail/ServerHandler.cpp:562
+    #34 0x6386da917aae in operator() ~/xrpburn/rippled/src/xrpld/rpc/detail/ServerHandler.cpp:323
+    #35 0x6386da917aae in operator() ~/xrpburn/rippled/.build/modules/xrpl.libxrpl.core/xrpl/core/Coro.ipp:23
+    #36 0x6386da917aae in operator() ~/xrpburn/conan-home/p/b/boost3927b839cc627/p/include/boost/coroutine2/detail/pull_control_block_cc.ipp:376
+    #37 0x6386da917aae in __invoke_impl<boost::context::fiber, boost::coroutines2::detail::pull_coroutine<void>::control_block::control_block<boost::context::basic_protected_fixedsize_stack<boost::context::stack_traits>, xrpl::JobQueue::Coro::Coro<xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)> >(xrpl::CoroCreateT, xrpl::JobQueue&, xrpl::JobType, std::string, xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)>&&)::<lambda(boost::coroutines2::coroutine<void>::push_type&)> >(boost::context::preallocated, boost::context::basic_protected_fixedsize_stack<boost::context::stack_traits>&&, xrpl::JobQueue::Coro::Coro<xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)> >(xrpl::CoroCreateT, xrpl::JobQueue&, xrpl::JobType, std::string, xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)>&&)::<lambda(boost::coroutines2::coroutine<void>::push_type&)>&&)::<lambda(boost::context::fiber&&)>&, boost::context::fiber> /usr/include/c++/15/bits/invoke.h:63
+    #38 0x6386da917aae in __invoke<boost::coroutines2::detail::pull_coroutine<void>::control_block::control_block<boost::context::basic_protected_fixedsize_stack<boost::context::stack_traits>, xrpl::JobQueue::Coro::Coro<xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)> >(xrpl::CoroCreateT, xrpl::JobQueue&, xrpl::JobType, std::string, xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)>&&)::<lambda(boost::coroutines2::coroutine<void>::push_type&)> >(boost::context::preallocated, boost::context::basic_protected_fixedsize_stack<boost::context::stack_traits>&&, xrpl::JobQueue::Coro::Coro<xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)> >(xrpl::CoroCreateT, xrpl::JobQueue&, xrpl::JobType, std::string, xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)>&&)::<lambda(boost::coroutines2::coroutine<void>::push_type&)>&&)::<lambda(boost::context::fiber&&)>&, boost::context::fiber> /usr/include/c++/15/bits/invoke.h:99
+    #39 0x6386da917aae in invoke<boost::coroutines2::detail::pull_coroutine<void>::control_block::control_block<boost::context::basic_protected_fixedsize_stack<boost::context::stack_traits>, xrpl::JobQueue::Coro::Coro<xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)> >(xrpl::CoroCreateT, xrpl::JobQueue&, xrpl::JobType, std::string, xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)>&&)::<lambda(boost::coroutines2::coroutine<void>::push_type&)> >(boost::context::preallocated, boost::context::basic_protected_fixedsize_stack<boost::context::stack_traits>&&, xrpl::JobQueue::Coro::Coro<xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)> >(xrpl::CoroCreateT, xrpl::JobQueue&, xrpl::JobType, std::string, xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)>&&)::<lambda(boost::coroutines2::coroutine<void>::push_type&)>&&)::<lambda(boost::context::fiber&&)>&, boost::context::fiber> /usr/include/c++/15/functional:123
+    #40 0x6386da917aae in run ~/xrpburn/conan-home/p/b/boost3927b839cc627/p/include/boost/context/fiber_fcontext.hpp:206
+    #41 0x6386da917aae in fiber_entry<boost::context::detail::fiber_record<boost::context::fiber, boost::context::basic_protected_fixedsize_stack<boost::context::stack_traits>, boost::coroutines2::detail::pull_coroutine<void>::control_block::control_block<boost::context::basic_protected_fixedsize_stack<boost::context::stack_traits>, xrpl::JobQueue::Coro::Coro<xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)> >(xrpl::CoroCreateT, xrpl::JobQueue&, xrpl::JobType, std::string, xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)>&&)::<lambda(boost::coroutines2::coroutine<void>::push_type&)> >(boost::context::preallocated, boost::context::basic_protected_fixedsize_stack<boost::context::stack_traits>&&, xrpl::JobQueue::Coro::Coro<xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)> >(xrpl::CoroCreateT, xrpl::JobQueue&, xrpl::JobType, std::string, xrpl::ServerHandler::onRequest(xrpl::Session&)::<lambda(std::shared_ptr<xrpl::JobQueue::Coro>)>&&)::<lambda(boost::coroutines2::coroutine<void>::push_type&)>&&)::<lambda(boost::context::fiber&&)> > > ~/xrpburn/conan-home/p/b/boost3927b839cc627/p/include/boost/context/fiber_fcontext.hpp:146
+    #42 0x6386dd902eb6 in make_fcontext (~/xrpburn/san/xrpld-san+0x80dfeb6) (BuildId: 4f7b29ed4234ea9a4c75410bd6116301a620cf20)
+
+Address 0x71fb18dd4390 is a wild pointer inside of access range of size 0x000000000018.
+SUMMARY: AddressSanitizer: stack-buffer-overflow ~/xrpburn/rippled/src/libxrpl/tx/Transactor.cpp:948 in xrpl::Transactor::apply()
+Shadow bytes around the buggy address:
+  0x71fb18dd4100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71fb18dd4180: 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00
+  0x71fb18dd4200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71fb18dd4280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71fb18dd4300: 00 00 00 00 00 00 00 00 00 00 00 00 00 f3 f3 f3
+=>0x71fb18dd4380: f3 f3[f3]f3 f3 f3 00 00 00 00 00 00 00 00 00 00
+  0x71fb18dd4400: 00 00 00 00 00 00 00 00 f1 f1 f1 f1 f8 f2 f8 f2
+  0x71fb18dd4480: 04 f2 04 f2 f8 f2 f2 f2 00 00 f2 f2 f8 f8 f8 f2
+  0x71fb18dd4500: f2 f2 f2 f2 00 00 00 00 f2 f2 f2 f2 f8 f8 f8 f8
+  0x71fb18dd4580: f8 f2 f2 f2 f2 f2 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x71fb18dd4600: f3 f3 f3 f3 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+Thread T18621 created by T0 here:
+    #0 0x75fb32721f80 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:257
+    #1 0x6386df0fb360 in std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (~/xrpburn/san/xrpld-san+0x98d8360) (BuildId: 4f7b29ed4234ea9a4c75410bd6116301a620cf20)
+    #2 0x6386dd4b5c81 in std::thread::thread<void (xrpl::Workers::Worker::*)(), xrpl::Workers::Worker*, void>(void (xrpl::Workers::Worker::*&&)(), xrpl::Workers::Worker*&&) /usr/include/c++/15/bits/std_thread.h:175
+    #3 0x6386dd4b5c81 in xrpl::Workers::Worker::Worker(xrpl::Workers&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int) ~/xrpburn/rippled/src/libxrpl/core/detail/Workers.cpp:144
+
+==4149==ABORTING

@@ -1,0 +1,45 @@
+##### tidy: clang-tidy on commit 6fc9450 with the compile commands of the stock build of 6fc9450, started 2026-11-28_11:25:37 UTC
+extracted into src-tidy-350rc1-6fc9450: 2242 files, 4 with CR line ends, EscrowBurn mentioned in 9 files
+files in which commit 6fc9450 differs from the stock build tree:
+of them outside the translation units checked: 0
+comparison unit src/libxrpl/tx/transactors/escrow/EscrowCreate.cpp: identical to the file of tag 3.5.0-rc1
+  LLVM version 23.1.4
+.clang-tidy: sha256 f83b35fba1d5eef532966553508dddfd5fd7fa7a300a3e51d2f6d17dff4d7dcb
+compile commands taken from the build tree: 8
+src/libxrpl/protocol/BurnedEscrowAccounts.cpp: exit 1 in 8 s, 1 diagnostics, C: free 2607 MB
+~/xrpburn/src-tidy-350rc1-6fc9450/src/libxrpl/protocol/BurnedEscrowAccounts.cpp:7:1: error: included header STAccount.h is not used directly [misc-include-cleaner,-warnings-as-errors]
+16283 warnings generated.
+Suppressed 16441 warnings (16282 in non-user code, 159 NOLINT).
+src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp: exit 1 in 13 s, 1 diagnostics, C: free 2597 MB
+~/xrpburn/rippled-base/.build/modules/xrpl.libxrpl.tx/xrpl/tx/ApplyContext.h:147:26: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+25472 warnings generated.
+Suppressed 25884 warnings (25471 in non-user code, 413 NOLINT).
+src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp: exit 1 in 10 s, 1 diagnostics, C: free 2582 MB
+~/xrpburn/rippled-base/.build/modules/xrpl.libxrpl.tx/xrpl/tx/ApplyContext.h:147:26: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+25340 warnings generated.
+Suppressed 25746 warnings (25339 in non-user code, 407 NOLINT).
+src/libxrpl/tx/invariants/InvariantCheck.cpp: exit 0 in 9 s, 0 diagnostics, C: free 2572 MB
+19330 warnings generated.
+Suppressed 19724 warnings (19330 in non-user code, 394 NOLINT).
+src/test/jtx/impl/escrow.cpp: exit 0 in 14 s, 0 diagnostics, C: free 2561 MB
+27530 warnings generated.
+Suppressed 28493 warnings (27530 in non-user code, 963 NOLINT).
+src/test/app/EscrowBurn_test.cpp: exit 1 in 19 s, 1 diagnostics, C: free 2543 MB
+~/xrpburn/rippled-base/.build/modules/xrpl.libxrpl.tx/xrpl/tx/ApplyContext.h:147:26: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+29272 warnings generated.
+Suppressed 30261 warnings (29271 in non-user code, 990 NOLINT).
+src/tests/libxrpl/protocol/BurnedEscrowAccounts.cpp: exit 0 in 7 s, 0 diagnostics, C: free 2540 MB
+16721 warnings generated.
+Suppressed 16882 warnings (16721 in non-user code, 161 NOLINT).
+src/libxrpl/tx/transactors/escrow/EscrowCreate.cpp: exit 1 in 10 s, 1 diagnostics, C: free 2534 MB
+~/xrpburn/rippled-base/.build/modules/xrpl.libxrpl.tx/xrpl/tx/ApplyContext.h:147:26: error: unchecked access to optional value [bugprone-unchecked-optional-access,-warnings-as-errors]
+25355 warnings generated.
+Suppressed 25764 warnings (25354 in non-user code, 410 NOLINT).
+== where the diagnostics are
+  src/libxrpl/protocol/BurnedEscrowAccounts.cpp -> src/libxrpl/protocol/BurnedEscrowAccounts.cpp:7:1 [misc-include-cleaner,-warnings-as-errors] | IN A FILE OF THE AMENDMENT
+  src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp -> include/xrpl/tx/ApplyContext.h:147:26 [bugprone-unchecked-optional-access,-warnings-as-errors] | in an upstream file, identical to tag 3.5.0-rc1
+  src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp -> include/xrpl/tx/ApplyContext.h:147:26 [bugprone-unchecked-optional-access,-warnings-as-errors] | in an upstream file, identical to tag 3.5.0-rc1
+  src/test/app/EscrowBurn_test.cpp -> include/xrpl/tx/ApplyContext.h:147:26 [bugprone-unchecked-optional-access,-warnings-as-errors] | in an upstream file, identical to tag 3.5.0-rc1
+  src/libxrpl/tx/transactors/escrow/EscrowCreate.cpp -> include/xrpl/tx/ApplyContext.h:147:26 [bugprone-unchecked-optional-access,-warnings-as-errors] | in an upstream file, identical to tag 3.5.0-rc1
+clang-tidy on commit 6fc9450: 7 translation units; diagnostics in the amendment's files: 1; in unchanged upstream files: 3; elsewhere: 0; units not parsed: 0; in the comparison unit (upstream's own, untouched): 1; logs in ~/xrpburn/tidy-350rc1-6fc9450
+##### stage tidy ended with 1 at 2026-11-28_11:27:39 UTC

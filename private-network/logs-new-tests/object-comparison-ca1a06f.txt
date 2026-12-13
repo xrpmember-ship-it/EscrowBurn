@@ -1,0 +1,25 @@
+﻿=== rippled-base
+compiler and flags: /usr/bin/g++ -DBOOST_ASIO_DISABLE_HANDLER_TYPE_REQUIREMENTS -DBOOST_ASIO_USE_TS_EXECUTOR_AS_DEFAULT -DBOOST_BEAST_ALLOW_ ...
+old: a10aaea096db435c6421e9c597b763a21dc4b4b742d470e85014c219dd6cf99a  1285488 bytes  (83 source lines)
+new: cc7da4bef89051e99f50e4ed9eb930df79be6a3ef846ec05aea2e7519b25be8d  1285488 bytes  (91 source lines)
+RESULT: the object files differ
+without their debug information the two object files are identical, byte for byte:
+  b05afe6ee59fa74458476838c81a5a3ac3b63efd3d827ac132e4930b0d82a2d3  47288 bytes
+the machine code is identical; only other sections differ
+=== rippled
+compiler and flags: /usr/bin/g++ -DBOOST_ASIO_DISABLE_HANDLER_TYPE_REQUIREMENTS -DBOOST_ASIO_USE_TS_EXECUTOR_AS_DEFAULT -DBOOST_BEAST_ALLOW_ ...
+old: 12d10dce1c3f2691854e1f1b10b26262b81b104d02d48833ec23e9f8ce116b78  1289752 bytes  (83 source lines)
+new: 1a4bd4b3c8795ef5a66a427d93813ff7faa884cdf194b9e7c440bfa59a1efb7e  1289752 bytes  (91 source lines)
+RESULT: the object files differ
+without their debug information the two object files are identical, byte for byte:
+  8a6ed1748b4cb8120b6c0ae63b3df7109da13ab929016b2bafd1c1e7ff8cfc41  49360 bytes
+the machine code is identical; only other sections differ
+=== variant object in the tree, before and after
+f6644f21a0ed10e1e8e65333597dcd5c3f988b684dd034e4adc826051b8f1702
+eb78c2d7452f5879c24ecf66593a157ff53c7ed5e174e637b671b5aad9399664
+=== logs
+ 
+510578 stock-all-run1.log
+590132 stock-gtest.log
+510550 variant-all-run1.log
+590027 variant-gtest.log

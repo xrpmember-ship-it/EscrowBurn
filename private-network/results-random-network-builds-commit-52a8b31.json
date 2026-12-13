@@ -1,0 +1,130 @@
+{
+ "seed": 502,
+ "mode": "plain",
+ "build": "0.0.0-dev+52a8b31",
+ "transactions": 9196,
+ "on_a_network": true,
+ "seconds": 2703,
+ "ledgers": 654,
+ "final_ledger": "1058",
+ "results": {
+  "cancel tecNO_PERMISSION": 1176,
+  "cancel tecNO_TARGET": 202,
+  "cancel tesSUCCESS": 26,
+  "create tecNO_DST": 83,
+  "create temBAD_EXPIRATION": 138,
+  "create temMALFORMED": 42,
+  "create tesSUCCESS": 1545,
+  "deposit tesSUCCESS": 560,
+  "finish tecCRYPTOCONDITION_ERROR": 80,
+  "finish tecNO_DST": 103,
+  "finish tecNO_PERMISSION": 3172,
+  "finish tecNO_TARGET": 625,
+  "finish temMALFORMED": 156,
+  "finish tesSUCCESS": 181,
+  "payment tecNO_PERMISSION": 74,
+  "payment tesSUCCESS": 1033
+ },
+ "malformed_sent_twice": 0,
+ "mismatches": [],
+ "audit_problems": [],
+ "supply_start": 100000000000000000,
+ "supply_end": 99999999994202372,
+ "burned_drops": 0,
+ "escrows_left": 1598,
+ "trace_digest": "287caa717f953ca124ca7d8787c02183bb63e9d98010f3d2e39ca96d12608ae8",
+ "state_digest": "4a47fd009778d01a14c32a2e5c18d7388e99d6fe54cc0f0f582a17312032a863",
+ "pass": true,
+ "network": {
+  "validators": 6,
+  "still_running": 6,
+  "servers": {
+   "v1": {
+    "build": "0.0.0-dev+52a8b31",
+    "state": "proposing",
+    "ledger_hash": "9C71A63CE32BDDC937EA382567DA75099657F5785FA077B0B0FCE2EB6AC32DF8",
+    "account_hash": "0F1A1EB6E749DB814AB3C17F32BBD4B9F952D9BD9766FE025CA31E37BE50185F",
+    "total_coins": "99999999994202372"
+   },
+   "v2": {
+    "build": "0.0.0-base+4d9c957",
+    "state": "proposing",
+    "ledger_hash": "9C71A63CE32BDDC937EA382567DA75099657F5785FA077B0B0FCE2EB6AC32DF8",
+    "account_hash": "0F1A1EB6E749DB814AB3C17F32BBD4B9F952D9BD9766FE025CA31E37BE50185F",
+    "total_coins": "99999999994202372"
+   },
+   "v3": {
+    "build": "3.4.1",
+    "state": "proposing",
+    "ledger_hash": "9C71A63CE32BDDC937EA382567DA75099657F5785FA077B0B0FCE2EB6AC32DF8",
+    "account_hash": "0F1A1EB6E749DB814AB3C17F32BBD4B9F952D9BD9766FE025CA31E37BE50185F",
+    "total_coins": "99999999994202372"
+   },
+   "v4": {
+    "build": "0.0.0-dev+52a8b31",
+    "state": "proposing",
+    "ledger_hash": "9C71A63CE32BDDC937EA382567DA75099657F5785FA077B0B0FCE2EB6AC32DF8",
+    "account_hash": "0F1A1EB6E749DB814AB3C17F32BBD4B9F952D9BD9766FE025CA31E37BE50185F",
+    "total_coins": "99999999994202372"
+   },
+   "v5": {
+    "build": "0.0.0-base+4d9c957",
+    "state": "proposing",
+    "ledger_hash": "9C71A63CE32BDDC937EA382567DA75099657F5785FA077B0B0FCE2EB6AC32DF8",
+    "account_hash": "0F1A1EB6E749DB814AB3C17F32BBD4B9F952D9BD9766FE025CA31E37BE50185F",
+    "total_coins": "99999999994202372"
+   },
+   "v6": {
+    "build": "3.4.1",
+    "state": "proposing",
+    "ledger_hash": "9C71A63CE32BDDC937EA382567DA75099657F5785FA077B0B0FCE2EB6AC32DF8",
+    "account_hash": "0F1A1EB6E749DB814AB3C17F32BBD4B9F952D9BD9766FE025CA31E37BE50185F",
+    "total_coins": "99999999994202372"
+   }
+  },
+  "logs": {
+   "v1": {
+    "invariant_failures": 0,
+    "fatal": 0,
+    "errors": 0,
+    "error_kinds": {}
+   },
+   "v2": {
+    "invariant_failures": 0,
+    "fatal": 0,
+    "errors": 0,
+    "error_kinds": {}
+   },
+   "v3": {
+    "invariant_failures": 0,
+    "fatal": 0,
+    "errors": 0,
+    "error_kinds": {}
+   },
+   "v4": {
+    "invariant_failures": 0,
+    "fatal": 0,
+    "errors": 0,
+    "error_kinds": {}
+   },
+   "v5": {
+    "invariant_failures": 0,
+    "fatal": 0,
+    "errors": 0,
+    "error_kinds": {}
+   },
+   "v6": {
+    "invariant_failures": 0,
+    "fatal": 0,
+    "errors": 0,
+    "error_kinds": {}
+   }
+  },
+  "all_agree_on_final_ledger": true,
+  "builds": [
+   "0.0.0-base+4d9c957",
+   "0.0.0-dev+52a8b31",
+   "3.4.1"
+  ]
+ }
+}

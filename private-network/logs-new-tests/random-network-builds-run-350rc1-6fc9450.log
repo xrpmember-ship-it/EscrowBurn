@@ -1,0 +1,31 @@
+validator 1: xrpld version 3.5.0-rc1+escrowburn.6fc9450
+validator 2: xrpld version 3.5.0-rc1
+validator 3: xrpld version 3.4.1
+validator 4: xrpld version 3.5.0-rc1+escrowburn.6fc9450
+validator 5: xrpld version 3.5.0-rc1
+validator 6: xrpld version 3.4.1
+seed 502 plain: 260 escrows, 160 owned by listed wallets
+6 validators started
+validators 6: proposing 6
+validated ledger 203 to 203; 6 are on 203 with 1 hash(es); quorum 5; peers per validator 5 to 5
+processes: 6
+memory (rss, counts shared pages): 2247 MB in total, 382 MB largest; cpu since start: 139% of one core in total; threads: 144
+machine: 2533 MB used, 5314 MB available of 7847 MB
+network files: 3.2M; drive C: free 4868M
+load average: 1.52, 1.26, 1.16
+=== 22:12:17 random transactions for 2700 seconds
+seed 502 plain on 3.5.0-rc1+escrowburn.6fc9450: 9530 transactions in 678 groups, 0 mismatches, 0 audit problems, burned 0.000000 XRP -> PASS
+=== 22:57:19 done
+validators 6: proposing 6
+validated ledger 1070 to 1070; 6 are on 1070 with 1 hash(es); quorum 5; peers per validator 5 to 5
+processes: 6
+memory (rss, counts shared pages): 3095 MB in total, 533 MB largest; cpu since start: 27% of one core in total; threads: 144
+machine: 3391 MB used, 4456 MB available of 7847 MB
+network files: 255M; drive C: free 4611M
+load average: 0.23, 0.58, 0.66
+validators running: 6 of 6; all agree on ledger 1070: True; builds: ['3.4.1', '3.5.0-rc1', '3.5.0-rc1+escrowburn.6fc9450']
+logs: {'v1': (0, 0, 0), 'v2': (0, 0, 0), 'v3': (0, 0, 1), 'v4': (0, 0, 0), 'v5': (0, 0, 0), 'v6': (0, 0, 1)}
+   v3 1 LedgerMaster:ERR Check for upgrade: A majority of trusted validators are running a newer version.
+   v6 1 LedgerMaster:ERR Check for upgrade: A majority of trusted validators are running a newer version.
+RESULT: PASS - 9530 transactions, 0 mismatches, 0 audit problems
+stopped

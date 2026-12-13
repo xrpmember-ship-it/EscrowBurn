@@ -1,0 +1,1467 @@
+{
+ "rpc": "https://xrplcluster.com/",
+ "accounts": {
+  "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK": {
+   "error": null,
+   "balanceXrp": 215,
+   "flags": 1048576,
+   "ownerCount": 18,
+   "sequence": 55,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 17,
+   "escrowXrp": 5000000000,
+   "escrowDestinations": [
+    "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK"
+   ],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "F4A7A363DADD7F8AC457C0167995430A93AFF30814C03DB6D3A43A04ABC147AC"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "date": "2017-12-03",
+     "hash": "672FDD7B13D578FB7D597396A79B07C928B8941D76F03A05ED8212EDC5D5235B"
+    },
+    {
+     "type": "Payment",
+     "from": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "to": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "F7A18528EA2BA1A9D910B16C259A0B73C3CA2FD4927FBFD7D944A071DD0475EE"
+    },
+    {
+     "type": "Payment",
+     "from": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "to": "rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "E96C176EB445109CEC7C763303DEE4DE9DD01FBF515C80D0F28FCCAACFDB1743"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "to": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "amount": 3,
+     "date": "2017-12-05",
+     "hash": "7EDC954821F5D8AF5940EB4CA258C73C9B6932CB17483B3EF3A83ABFAB51FDF7"
+    },
+    {
+     "type": "EscrowCancel",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "date": "2017-12-06",
+     "hash": "3CF0C95A181678068B1F736B7508FD08044BBBBC585A2DE7B549C3FDC52CB035"
+    },
+    {
+     "type": "AccountSet",
+     "from": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "date": "2017-12-06",
+     "hash": "A37B85CE86267AC08B223746613846BE48D4E1F24041C55BA2E0472BD7ED58CD"
+    },
+    {
+     "type": "Payment",
+     "from": "r9Y4AZ5odEaQEJ1ev7wLNbQThBCFnCMBoV",
+     "to": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "amount": 885372264,
+     "date": "2017-12-08",
+     "hash": "D29B5A8030F27BDE1F0B6EB7F98FD6812A2FA66824408B027D96574E05A901FA"
+    },
+    {
+     "type": "Payment",
+     "from": "r9ZWnxoJajbnyL1W73uYkQbztrwf3qRBTt",
+     "to": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "amount": 4114627735,
+     "date": "2017-12-08",
+     "hash": "F8EE1712CAC30BD7AA2E4CC6BF9A87F5BCC90F759F9FEBB5AF79DC1F059B3602"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "to": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "amount": 1000000000,
+     "date": "2017-12-08",
+     "hash": "301AD6D3E90D8EFF0D3F1DF34B40CF017E182751A74B4F5A0CEBB39CC1AC012F"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "12",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:40:30.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5": {
+   "error": null,
+   "balanceXrp": 202,
+   "flags": 1048576,
+   "ownerCount": 17,
+   "sequence": 68,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 16,
+   "escrowXrp": 5000000000,
+   "escrowDestinations": [
+    "rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5"
+   ],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "2DB608CDAE78F3F14AB4DBA9871EA96416B3AC22AEF17A5AB797BA5EF3554ADE"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5",
+     "date": "2017-12-03",
+     "hash": "86C5892CD7FE6A64309BD8B734B890AAE3997B06CE5527CE68D99E219F702BBE"
+    },
+    {
+     "type": "Payment",
+     "from": "rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op",
+     "to": "rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "C77A29E3BE84779C43656C91C7BDF271754F11114FBDC7A02760818A23A8E230"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "14",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:41:02.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op": {
+   "error": null,
+   "balanceXrp": 201,
+   "flags": 1048576,
+   "ownerCount": 17,
+   "sequence": 50,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 16,
+   "escrowXrp": 5000000000,
+   "escrowDestinations": [
+    "rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op"
+   ],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "0C7DDC0341FED1DA87626272926A8A442DF226B08A18124E15EEB147367ADDD4"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op",
+     "date": "2017-12-03",
+     "hash": "1DFF970647013E57C8DB7B0CF87977034244437EBCA26E292E2A79634BAF7E5E"
+    },
+    {
+     "type": "Payment",
+     "from": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "to": "rKDvgGUsNPZxsgmoemfrgXPS2Not4co2op",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "E96C176EB445109CEC7C763303DEE4DE9DD01FBF515C80D0F28FCCAACFDB1743"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "13",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:40:42.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o": {
+   "error": null,
+   "balanceXrp": 197,
+   "flags": 1048576,
+   "ownerCount": 17,
+   "sequence": 58,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 16,
+   "escrowXrp": 5000000000,
+   "escrowDestinations": [
+    "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o"
+   ],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "FA86EAB24B2C9DEDE9015BFA5FBD1DDC73A60718A55F6E0100E83A19A9F0B33C"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "date": "2017-12-03",
+     "hash": "DDBBA7BC8D227DBA530E72D691B51090A20D3ED07613FFD2A0E4BEAC08000B9A"
+    },
+    {
+     "type": "Payment",
+     "from": "rKwJaGmB5Hz24Qs2iyCaTdUuL1WsEXUWy5",
+     "to": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "97A8BD859ACF584178518843A77AF54A9DCA57D14627CFB254CEFFB04E64631A"
+    },
+    {
+     "type": "Payment",
+     "from": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "to": "rNASJdZjY9dToHnNURi3HAUku3duPwbtD1",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "1858311A6F74E0F38FC95AD3E17DBAEDA9F45BE756577A53693FEB041AA62904"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "to": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "amount": 3,
+     "date": "2017-12-05",
+     "hash": "997A651E38AD6C6B3DDA15D8130B2612C579C5414C3542924E342F135ED9DCC1"
+    },
+    {
+     "type": "EscrowCancel",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "date": "2017-12-06",
+     "hash": "E96D7A5E42A03911DEFDC00F4B12AA6F2BA45C7FFBFB9297B9FBB8362B33F328"
+    },
+    {
+     "type": "AccountSet",
+     "from": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "date": "2017-12-06",
+     "hash": "B006BADCB7CF6C5DDB407BCE8825BFD19D5E1D8A00CDA6ED4B40B7543339C5B8"
+    },
+    {
+     "type": "Payment",
+     "from": "radkxo6zoVUyYt2NfRFSnELWnxbHUuuyBp",
+     "to": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "amount": 5000000000,
+     "date": "2017-12-08",
+     "hash": "C8240993BDA415BB50AD789111DBE9BDB09368FEF84D9FD648CF08D796F95411"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "to": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "amount": 500000000,
+     "date": "2017-12-08",
+     "hash": "5BA85A122123F608B0E3C3799768D7D28B92589372ED452CAE30481B84067FB1"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "to": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "amount": 500000000,
+     "date": "2017-12-08",
+     "hash": "9362139A67D6807F67299DDFC7A71F2F6A2711D846FCAE3280C2E712190317D6"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "15",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:41:22.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn": {
+   "error": null,
+   "balanceXrp": 500000235,
+   "flags": 1048576,
+   "ownerCount": 13,
+   "sequence": 54,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 12,
+   "escrowXrp": 4000000000,
+   "escrowDestinations": [
+    "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn"
+   ],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "89CC591655CBE24BECE97C5F68E3F15876C7928CB6404999674390FC331D3F3C"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "date": "2017-12-03",
+     "hash": "2B93DED707570321E7D692DEE34753DAD646994ECB665A259B7CD6C7A062FD63"
+    },
+    {
+     "type": "Payment",
+     "from": "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp",
+     "to": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "7A4B8511E18D532DCF3BB3D21E76BDA708DD67A6BF6C65857ADC3DC6552662AB"
+    },
+    {
+     "type": "Payment",
+     "from": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "to": "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "F7A18528EA2BA1A9D910B16C259A0B73C3CA2FD4927FBFD7D944A071DD0475EE"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "to": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "amount": 3,
+     "date": "2017-12-05",
+     "hash": "8A4FA67CE6CA0109F611246D344AE292C32D94A157E40AD5A41AB1F4F225DB65"
+    },
+    {
+     "type": "EscrowCancel",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "date": "2017-12-06",
+     "hash": "9BDFEB32D53225390E75D8F2133406DE0647361A0EB3C68F66495E63F440BBAC"
+    },
+    {
+     "type": "AccountSet",
+     "from": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "date": "2017-12-06",
+     "hash": "5A2D437F985163E46951B80F7595A3FEEB4614B9408BD556FBA77F9E612827EA"
+    },
+    {
+     "type": "Payment",
+     "from": "r9Y4AZ5odEaQEJ1ev7wLNbQThBCFnCMBoV",
+     "to": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "amount": 5000000000,
+     "date": "2017-12-08",
+     "hash": "EB0F75A71933FBD17ADA7EE96530F21F0A78E34D3E40342DE65BF84A1809187C"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "to": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "amount": 1000000000,
+     "date": "2017-12-08",
+     "hash": "4F264014C6DDF3B2894EB975BE2C8E3DB3575859DDF064B3C56501E41A1FB69B"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "to": "rB3WNZc45gxzW31zxfXdkx8HusAhoqscPn",
+     "amount": 1000000000,
+     "date": "2017-12-08",
+     "hash": "B9C78F9A6F0D6D491E65FA6C9B29FA08E49057CBB7AFC07EFFB8D77148F18C47"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "11",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:40:10.000Z",
+    "initialBalance": 100
+   }
+  },
+  "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp": {
+   "error": null,
+   "balanceXrp": 500000219,
+   "flags": 1048576,
+   "ownerCount": 13,
+   "sequence": 53,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 12,
+   "escrowXrp": 4000000000,
+   "escrowDestinations": [
+    "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp"
+   ],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "3FA00EA615083C972025CE22DDA4CC63CD6609901268B50B0D58F368D914E5C1"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp",
+     "date": "2017-12-03",
+     "hash": "30BD5C0142FEB9ACC47228104016C1440CBAB33F7A7D11EA200C52B147CD1C43"
+    },
+    {
+     "type": "Payment",
+     "from": "r9NpyVfLfUG8hatuCCHKzosyDtKnBdsEN3",
+     "to": "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "E6292F83CCD66B1FB3F07FCEB09E3FED3102FB01E50F0D55203373C8F1807272"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "10",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:39:51.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rJ9Ey7HbscSECamgDRzvw5wrVbFUgaUDt7": {
+   "error": null,
+   "balanceXrp": 1801172630,
+   "flags": 0,
+   "ownerCount": 0,
+   "sequence": 92485992,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": false,
+   "signerLists": [],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rLD5k36bJkNk1HkYSSCJwM4jBXChHjRViQ",
+     "to": "rJ9Ey7HbscSECamgDRzvw5wrVbFUgaUDt7",
+     "amount": 10,
+     "date": "2024-12-01",
+     "hash": "17699DDBD562E6919F907D889CD639EC933E26BBB361B21E1F1DAE4E938EDC49"
+    },
+    {
+     "type": "Payment",
+     "from": "rLD5k36bJkNk1HkYSSCJwM4jBXChHjRViQ",
+     "to": "rJ9Ey7HbscSECamgDRzvw5wrVbFUgaUDt7",
+     "amount": 23000000,
+     "date": "2024-12-01",
+     "hash": "A213975E693EC4CC3435540B2BB7E8C639E088BFC36E86C9CC2307B25279C3D8"
+    },
+    {
+     "type": "Payment",
+     "from": "rLD5k36bJkNk1HkYSSCJwM4jBXChHjRViQ",
+     "to": "rJ9Ey7HbscSECamgDRzvw5wrVbFUgaUDt7",
+     "amount": 23000000,
+     "date": "2024-12-01",
+     "hash": "5E05394EFD00DB5FC875E23F005A194262869A988DAA9BB88F76C3A028589D21"
+    }
+   ],
+   "label": {
+    "name": "Robinhood",
+    "desc": "5",
+    "domain": "robinhood.com",
+    "parent": "rLD5k36bJkNk1HkYSSCJwM4jBXChHjRViQ",
+    "parentName": "Robinhood",
+    "inception": "2024-12-01T22:01:01.000Z",
+    "initialBalance": 10
+   }
+  },
+  "rPyCQm8E5j78PDbrfKF24fRC7qUAk1kDMZ": {
+   "error": null,
+   "balanceXrp": 1773612953,
+   "flags": 0,
+   "ownerCount": 3,
+   "sequence": 91879281,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": false,
+   "signerLists": [],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rwW6jcaXtJtmg2EVUv9aWcZ21DKeujRVxE",
+     "to": "rPyCQm8E5j78PDbrfKF24fRC7qUAk1kDMZ",
+     "amount": 12,
+     "date": "2024-11-04",
+     "hash": "317D5D525AB09710EAFB4B4658A462E5F84F9D8F4C0BAB221E57ECB8BFBEE794"
+    },
+    {
+     "type": "Payment",
+     "from": "rwma6unHYV1Ks9pTTaEBKzQ4WUKfGg3rp",
+     "to": "rPyCQm8E5j78PDbrfKF24fRC7qUAk1kDMZ",
+     "amount": 0,
+     "date": "2024-11-04",
+     "hash": "CB748CB03E0D88945241BC53C772C50538D85C1C7364BCCC1BC9D12BFFDA57C1"
+    },
+    {
+     "type": "Payment",
+     "from": "rPyCQm8E5j78PDbrfKF24fRC7qUAk1kDMZ",
+     "to": "r3mTBPwfq5i91wW4RSYDEUMaCKExQUTvTm",
+     "amount": 0,
+     "date": "2024-11-05",
+     "hash": "4277A9C31B154D8984CDECCB920DE5AA3645B6220FEA5C546CA024493AE967F7"
+    }
+   ],
+   "label": {
+    "name": "Bithumb",
+    "desc": "12",
+    "domain": "bithumb.com",
+    "parent": "rwW6jcaXtJtmg2EVUv9aWcZ21DKeujRVxE",
+    "parentName": null,
+    "inception": "2024-11-04T07:05:10.000Z",
+    "initialBalance": 12
+   }
+  },
+  "rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T": {
+   "error": null,
+   "balanceXrp": 199,
+   "flags": 1048576,
+   "ownerCount": 6,
+   "sequence": 44,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 5,
+   "escrowXrp": 1600000000,
+   "escrowDestinations": [
+    "rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T"
+   ],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "1DDD2DD23D677C422BFAF6F54966DAF44242CCF604F43DF2803CE63C09F14391"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T",
+     "date": "2017-12-03",
+     "hash": "B1B0AD215F072E7BB15B2260B1AC1102D578FFA2F92CB9034ED70258FDF035F0"
+    },
+    {
+     "type": "Payment",
+     "from": "rNASJdZjY9dToHnNURi3HAUku3duPwbtD1",
+     "to": "rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "EE957E029C15A7B4D0733DE4D76A2C439522969BF37882AEB7266AE3802D5193"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "17",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:42:11.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rNASJdZjY9dToHnNURi3HAUku3duPwbtD1": {
+   "error": null,
+   "balanceXrp": 199,
+   "flags": 1048576,
+   "ownerCount": 6,
+   "sequence": 54,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 5,
+   "escrowXrp": 1500000000,
+   "escrowDestinations": [
+    "rNASJdZjY9dToHnNURi3HAUku3duPwbtD1"
+   ],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rNASJdZjY9dToHnNURi3HAUku3duPwbtD1",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "631D26E91DAE5AE779B60B79BC531854A6BCC518B0F4E039402C3701BB12B2E2"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rNASJdZjY9dToHnNURi3HAUku3duPwbtD1",
+     "date": "2017-12-03",
+     "hash": "CC1E8B8963BAFDAC0FCC4DF633A841313B663DA3C9D26192482C9F8487A958B1"
+    },
+    {
+     "type": "Payment",
+     "from": "rN8pqRwLYuuvY7pUHurybPC8P6rLqVsu6o",
+     "to": "rNASJdZjY9dToHnNURi3HAUku3duPwbtD1",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "1858311A6F74E0F38FC95AD3E17DBAEDA9F45BE756577A53693FEB041AA62904"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "16",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:41:41.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rMQ98K56yXJbDGv49ZSmW51sLn94Xe1mu1": {
+   "error": null,
+   "balanceXrp": 1330027111,
+   "flags": 1048576,
+   "ownerCount": 1,
+   "sequence": 30,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rMQ98K56yXJbDGv49ZSmW51sLn94Xe1mu1",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "40279A3DE51148BD41409DADF29DE8DCCD50F5AEE30840827B2C4C81C4E36505"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rMQ98K56yXJbDGv49ZSmW51sLn94Xe1mu1",
+     "date": "2017-12-03",
+     "hash": "0B3A832DC409E51D53651839C89A05CF52293F83A0E431820C71575C390522E1"
+    },
+    {
+     "type": "Payment",
+     "from": "rMQ98K56yXJbDGv49ZSmW51sLn94Xe1mu1",
+     "to": "r4MoybfgCHDoUByYyMejimaX6a8CEtWtav",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "89BB38F93A332F89A22B0DDFE2373FB66F904F564D4EEA3EAB79EA2CCD142DE0"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "29",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:45:30.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rKveEyR1SrkWbJX214xcfH43ZsoGMb3PEv": {
+   "error": null,
+   "balanceXrp": 797925773,
+   "flags": 1048576,
+   "ownerCount": 1,
+   "sequence": 57,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rKveEyR1SrkWbJX214xcfH43ZsoGMb3PEv",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "8DCE6C7130C829C5E9074DB3FF9AA30F65459DE66C2BB70F3CB9769045BDC022"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rKveEyR1SrkWbJX214xcfH43ZsoGMb3PEv",
+     "date": "2017-12-03",
+     "hash": "2BB364119A66D227468277AA00DFC949851BABC81BCDFB11A6658966F774BC87"
+    },
+    {
+     "type": "Payment",
+     "from": "rKveEyR1SrkWbJX214xcfH43ZsoGMb3PEv",
+     "to": "rNuF65SoNFRgi7KomddPeSpLhdB2Y7RnsN",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "160C605AB4B36E45B0BD6EC380A074B75ED7F7DDB1FA129B657C7159D88A99E3"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "39",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:54:32.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rPz2qA93PeRCyHyFCqyNggnyycJR1N4iNf": {
+   "error": null,
+   "balanceXrp": 598412278,
+   "flags": 0,
+   "ownerCount": 1,
+   "sequence": 84744364,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": false,
+   "signerLists": [],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rPJ5GFpyDLv7gqeB1uZVUBwDwi41kaXN5A",
+     "to": "rPz2qA93PeRCyHyFCqyNggnyycJR1N4iNf",
+     "amount": 70,
+     "date": "2023-12-21",
+     "hash": "CBF6B1F7365F582CA2695043BDB36A1FDF53E54A54246312AC20C8C7451AEBE5"
+    },
+    {
+     "type": "Payment",
+     "from": "rPz2qA93PeRCyHyFCqyNggnyycJR1N4iNf",
+     "to": "rPJ5GFpyDLv7gqeB1uZVUBwDwi41kaXN5A",
+     "amount": 10,
+     "date": "2023-12-26",
+     "hash": "474953C400411694C28A9F6DF3297AC2879F4FFB406D5FCC944EBDC9772AD73F"
+    },
+    {
+     "type": "Payment",
+     "from": "rs8ZPbYqgecRcDzQpJYAMhSxSi5htsjnza",
+     "to": "rPz2qA93PeRCyHyFCqyNggnyycJR1N4iNf",
+     "amount": 300000000,
+     "date": "2023-12-26",
+     "hash": "DB3D26DC672CAD8DA51068E55AC9180B40FFD4262B12AF16BB6DB30EF121D61C"
+    }
+   ],
+   "label": {
+    "name": "Binance",
+    "desc": "13",
+    "domain": "binance.com",
+    "parent": "rPJ5GFpyDLv7gqeB1uZVUBwDwi41kaXN5A",
+    "parentName": "Binance",
+    "inception": "2023-12-21T15:05:20.000Z",
+    "initialBalance": 70
+   }
+  },
+  "r9NpyVfLfUG8hatuCCHKzosyDtKnBdsEN3": {
+   "error": null,
+   "balanceXrp": 208,
+   "flags": 1048576,
+   "ownerCount": 1,
+   "sequence": 69,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "r9NpyVfLfUG8hatuCCHKzosyDtKnBdsEN3",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "2422751B016817CBF4CFDFD121132F288CADAE050B006D0AFCEACF1B1015F2D2"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "r9NpyVfLfUG8hatuCCHKzosyDtKnBdsEN3",
+     "date": "2017-12-03",
+     "hash": "F361B8DB92422F0C768E8E44689A213B451C202805E9BAB9F206547718A7D833"
+    },
+    {
+     "type": "Payment",
+     "from": "r9NpyVfLfUG8hatuCCHKzosyDtKnBdsEN3",
+     "to": "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "E6292F83CCD66B1FB3F07FCEB09E3FED3102FB01E50F0D55203373C8F1807272"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "9",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:39:32.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rMhkqz3DeU7GUUJKGZofusbrTwZe6bDyb1": {
+   "error": null,
+   "balanceXrp": 207,
+   "flags": 1048576,
+   "ownerCount": 1,
+   "sequence": 39,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rMhkqz3DeU7GUUJKGZofusbrTwZe6bDyb1",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "7040A099F51E0DC386B909FB4C01DCCF23CB61D3D05B0EC562C01359FB60C754"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rMhkqz3DeU7GUUJKGZofusbrTwZe6bDyb1",
+     "date": "2017-12-03",
+     "hash": "AEFD62E58B0B9AE7F250DE4D7AEDF8DF80FE0EB8C8CE6A7ECA12FD5872875AE2"
+    },
+    {
+     "type": "Payment",
+     "from": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "to": "rMhkqz3DeU7GUUJKGZofusbrTwZe6bDyb1",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "5994761CBFD0B4E393FBC3169DFBA916C622EF755E9BD03EB404383688F2E859"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "28",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:45:11.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh": {
+   "error": null,
+   "balanceXrp": 203,
+   "flags": 1048576,
+   "ownerCount": 1,
+   "sequence": 46,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "A9FE27450C253FD7FFAED1C605859348613DB5E3DC2784F3EA38F01B6162338E"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "date": "2017-12-03",
+     "hash": "97BE7798C0C028140482DD8298E34F8E5DF2C36CCA9D44F97581D5C9EAE73FF2"
+    },
+    {
+     "type": "Payment",
+     "from": "rDqGA2GfveHypDguQ1KXrJzYymFZmKxEsF",
+     "to": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "637FE19B3508C01FD32DE3BF3EF0174EE3E5527C9189132ABA5E9E1CE2E64927"
+    },
+    {
+     "type": "Payment",
+     "from": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "to": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "6A4E8BB069597DADF69D530B82DFBAB3C26A334E38B377925F81F23FFA237D37"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "to": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "amount": 3,
+     "date": "2017-12-05",
+     "hash": "5224A07F1ACF9486C529FA6C94200A39AC616EA601073776E14F51F4B7BB5326"
+    },
+    {
+     "type": "EscrowCancel",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "date": "2017-12-06",
+     "hash": "3DF8A6EE0FC59BDA655A0075608398EEB874287EF3EC2DC0A970B40A9DD1AA1D"
+    },
+    {
+     "type": "AccountSet",
+     "from": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "date": "2017-12-06",
+     "hash": "2049A2B96341410A8190BF89A37AAC32366C68FB04BF6DDE5C667C8302ED6F5E"
+    },
+    {
+     "type": "Payment",
+     "from": "rBg2FuZT91C52Nny68houguJ4vt5x1o91m",
+     "to": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "amount": 100,
+     "date": "2018-05-16",
+     "hash": "E9B26F5A838FCB344489B29788CBF5A438C72D549705BD2A0382C71B30BAB5BD"
+    },
+    {
+     "type": "Payment",
+     "from": "rNASJdZjY9dToHnNURi3HAUku3duPwbtD1",
+     "to": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "amount": 100000000,
+     "date": "2021-01-01",
+     "hash": "9BF8F2AF7350AE65D45DB488919CE1082D3D2164BF75A9426FDB985639310295"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "to": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "amount": 100000000,
+     "date": "2021-01-01",
+     "hash": "E0F9457458E8F146E5B08C20C8AB622EE0A41F8306F82602125C59D4898C0A4B"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "26",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:44:41.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG": {
+   "error": null,
+   "balanceXrp": 200,
+   "flags": 1048576,
+   "ownerCount": 1,
+   "sequence": 40,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "06C77BA708E969FC6ADF7E37664638BA1AF66BA27DAE0251B893122D9608256E"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG",
+     "date": "2017-12-03",
+     "hash": "97908BC3A572B087C20FF22940924BF343AA3E90A4B7C8B754BA0362EF5B58F0"
+    },
+    {
+     "type": "Payment",
+     "from": "rp6aTJmW3nq1aKt3Jmuz4DPRxksT5PBjpH",
+     "to": "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "659A4D3BAA23B2032FD1A4101B6D5C4C623F25691A9A4F5094964F5DC9815E9E"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "23",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:44:00.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr": {
+   "error": null,
+   "balanceXrp": 200,
+   "flags": 1048576,
+   "ownerCount": 1,
+   "sequence": 39,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "3CB159D45726E0563E3D988987BE7C381B8DB3730613B7B4AF6B45ABB3AB14E5"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "date": "2017-12-03",
+     "hash": "A309968358D0891C7833CC9AF411952FFF2AEC552CA7E49059F6539FE8F4A395"
+    },
+    {
+     "type": "Payment",
+     "from": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "to": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "6A4E8BB069597DADF69D530B82DFBAB3C26A334E38B377925F81F23FFA237D37"
+    },
+    {
+     "type": "Payment",
+     "from": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "to": "rMhkqz3DeU7GUUJKGZofusbrTwZe6bDyb1",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "5994761CBFD0B4E393FBC3169DFBA916C622EF755E9BD03EB404383688F2E859"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "to": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "amount": 3,
+     "date": "2017-12-05",
+     "hash": "2005F5D2A2824D91FACCF48FED9BF6FC5B53B4068C143A50B2D677F2C4655BD7"
+    },
+    {
+     "type": "EscrowCancel",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "date": "2017-12-06",
+     "hash": "E80B9319C50D732A97A48042E52B2D0F21975210B423EB3D075ADA1890684A2E"
+    },
+    {
+     "type": "AccountSet",
+     "from": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "date": "2017-12-06",
+     "hash": "01F41485A9BE4A757B17EE4312B24C787561C364C316F28C1406C0F09ABBCA3C"
+    },
+    {
+     "type": "Payment",
+     "from": "rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T",
+     "to": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "amount": 500000000,
+     "date": "2021-02-01",
+     "hash": "F15213B18AF5FA36C31A650056FCC3043BFEEFF688B7C7478CB9EAEE4010365B"
+    },
+    {
+     "type": "EscrowCreate",
+     "from": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "to": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "amount": 500000000,
+     "date": "2021-02-01",
+     "hash": "83B82E789048BD2E011FF1D20C02DD11F56925A6898A7A28D0CE4A1F6457C1A8"
+    },
+    {
+     "type": "Payment",
+     "from": "rU9qmGM4Y6WWDhiNzkwVKBwwatcoE7YL1T",
+     "to": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+     "amount": 500000000,
+     "date": "2021-03-01",
+     "hash": "F969949A09C3052044600EB24A22EF65D4CF71A1172FF38E27717DCAFE7ACE68"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "27",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:45:00.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rDqGA2GfveHypDguQ1KXrJzYymFZmKxEsF": {
+   "error": null,
+   "balanceXrp": 199,
+   "flags": 1048576,
+   "ownerCount": 1,
+   "sequence": 36,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rDqGA2GfveHypDguQ1KXrJzYymFZmKxEsF",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "5531A8E1C4DDFC826995C2E10E8667394E538F52643894EF926818583558438B"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rDqGA2GfveHypDguQ1KXrJzYymFZmKxEsF",
+     "date": "2017-12-03",
+     "hash": "2C3E24AE0643B84783AD14F4984DCFAC5BADF17DF36C559E0B3B2B470A18071E"
+    },
+    {
+     "type": "Payment",
+     "from": "rDqGA2GfveHypDguQ1KXrJzYymFZmKxEsF",
+     "to": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "637FE19B3508C01FD32DE3BF3EF0174EE3E5527C9189132ABA5E9E1CE2E64927"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "25",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:44:22.000Z",
+    "initialBalance": 100
+   }
+  },
+  "rp6aTJmW3nq1aKt3Jmuz4DPRxksT5PBjpH": {
+   "error": null,
+   "balanceXrp": 199,
+   "flags": 1048576,
+   "ownerCount": 1,
+   "sequence": 47,
+   "regularKey": null,
+   "domain": null,
+   "masterDisabled": true,
+   "signerLists": [
+    {
+     "quorum": 4,
+     "signers": [
+      "r3vw3FnkXn2L7St45tzpySZsXVgG75seNk:1",
+      "r4N8Xujz5XBCri9PP8pztkCtwusQLySy57:1",
+      "rBGX6A1Toy2zKaH1sknT24RFuptDsRbHeZ:1",
+      "rEHBvynZRPxiAHs1ghZmvNrJYHxDAzL7jc:1",
+      "rJ4wmkgK8n93UjtaqQTaj1vxBwQWdLrBjP:1",
+      "rLW75SfEdnGVsa3fTFkSaDTzXuFapwNYtf:1",
+      "rMJRs8fZGgYxk9XZUHujcCninzBgEpMnir:1",
+      "re3LGjhrCvthtWWwrfKbVJjXN9PYDeQDJ:1"
+     ]
+    }
+   ],
+   "escrows": 0,
+   "escrowXrp": 0,
+   "escrowDestinations": [],
+   "firstTx": [
+    {
+     "type": "Payment",
+     "from": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+     "to": "rp6aTJmW3nq1aKt3Jmuz4DPRxksT5PBjpH",
+     "amount": 100,
+     "date": "2017-12-01",
+     "hash": "0657F63FE8F272CDE308B61F3E438ABBD1E9AD10812E93DB7479E1D0E841B6D8"
+    },
+    {
+     "type": "SignerListSet",
+     "from": "rp6aTJmW3nq1aKt3Jmuz4DPRxksT5PBjpH",
+     "date": "2017-12-03",
+     "hash": "3A6A0F602D9BDDBA04B77EE7BC1D94823E18D03E6D6915B9E7C2586552D3DAC9"
+    },
+    {
+     "type": "Payment",
+     "from": "rncKvRcdDq9hVJpdLdTcKoxsS3NSkXsvfM",
+     "to": "rp6aTJmW3nq1aKt3Jmuz4DPRxksT5PBjpH",
+     "amount": 2,
+     "date": "2017-12-05",
+     "hash": "6A9C498A8075A4C259BCD83A3A8879951D50C48B8052D556EB448D521544FFE3"
+    }
+   ],
+   "label": {
+    "name": "Ripple",
+    "desc": "22",
+    "domain": "ripple.com",
+    "parent": "rGSxFjoqmWz54PycrgQBQ5dB6e7TUpMxzq",
+    "parentName": "Ripple",
+    "inception": "2017-12-01T22:43:41.000Z",
+    "initialBalance": 100
+   }
+  }
+ },
+ "ledgerIndex": 108412921,
+ "closeTime": "2026-Nov-18 14:59:40.000000000 UTC"
+}

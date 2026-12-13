@@ -1,0 +1,39 @@
+[==========] Running 14 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 8 tests from JsonView
+[ RUN      ] JsonView.field_types
+[       OK ] JsonView.field_types (0 ms)
+[ RUN      ] JsonView.field_absent
+[       OK ] JsonView.field_absent (0 ms)
+[ RUN      ] JsonView.field_navigation
+[       OK ] JsonView.field_navigation (0 ms)
+[ RUN      ] JsonView.field_set
+[       OK ] JsonView.field_set (0 ms)
+[ RUN      ] JsonView.field_set_spans_both_32_bit_types
+[       OK ] JsonView.field_set_spans_both_32_bit_types (0 ms)
+[ RUN      ] JsonView.mutable_navigation
+[       OK ] JsonView.mutable_navigation (0 ms)
+[ RUN      ] JsonView.object_root
+[       OK ] JsonView.object_root (0 ms)
+[ RUN      ] JsonView.mutable_root_over_const_source_reads
+[       OK ] JsonView.mutable_root_over_const_source_reads (0 ms)
+[----------] 8 tests from JsonView (0 ms total)
+
+[----------] 6 tests from SpecBridge
+[ RUN      ] SpecBridge.shared_spec_parses_json_value
+[       OK ] SpecBridge.shared_spec_parses_json_value (0 ms)
+[ RUN      ] SpecBridge.shared_spec_reports_a_bad_json_value
+[       OK ] SpecBridge.shared_spec_reports_a_bad_json_value (0 ms)
+[ RUN      ] SpecBridge.shared_spec_warns_on_a_deprecated_field
+[       OK ] SpecBridge.shared_spec_warns_on_a_deprecated_field (0 ms)
+[ RUN      ] SpecBridge.inject_spec_error_uses_default_message
+[       OK ] SpecBridge.inject_spec_error_uses_default_message (0 ms)
+[ RUN      ] SpecBridge.inject_spec_error_uses_custom_message
+[       OK ] SpecBridge.inject_spec_error_uses_custom_message (0 ms)
+[ RUN      ] SpecBridge.inject_spec_warnings
+[       OK ] SpecBridge.inject_spec_warnings (0 ms)
+[----------] 6 tests from SpecBridge (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 14 tests from 2 test suites ran. (0 ms total)
+[  PASSED  ] 14 tests.

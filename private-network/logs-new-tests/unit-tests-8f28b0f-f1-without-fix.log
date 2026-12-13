@@ -1,0 +1,339 @@
+xrpl.app.EscrowBurn
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A Batch that fails takes its burn back
+xrpl.app.EscrowBurn An escrow made by EscrowCreate is burned and the supply adds up
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn A listed owner's MPT escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn An expired credential stops a burn
+#37 failed: apply (~/xrpburn/rippled-base/src/test/app/EscrowBurn_test.cpp:980): Got tesSUCCESS (The transaction was applied. Only final in a validated ledger.); Expected tecEXPIRED (Expiration time is passed.)
+{
+   "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+   "CredentialIDs" : [ "5E6D960261FF892B2176A3C6CF880D43F3CD1FDEF953B61E0A0951A524A0186A" ],
+   "Fee" : "10",
+   "Flags" : 2147483648,
+   "OfferSequence" : 7,
+   "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+   "Sequence" : 5,
+   "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+   "TransactionType" : "EscrowFinish",
+   "TxnSignature" : "304402206428B23E1A980F76EEF947043157C3689F776A47F8013C2B8917A72CC8DC89DF02205A221979CA395893A3AAEDD6A0C8D1C83D416A3B9A700ED6345D53EE87440BC0"
+}
+
+{
+   "result" : {
+      "accepted" : true,
+      "account_sequence_available" : 6,
+      "account_sequence_next" : 6,
+      "applied" : true,
+      "broadcast" : true,
+      "engine_result" : "tesSUCCESS",
+      "engine_result_code" : 0,
+      "engine_result_message" : "The transaction was applied. Only final in a validated ledger.",
+      "kept" : true,
+      "open_ledger_cost" : "10",
+      "queued" : false,
+      "status" : "success",
+      "tx_blob" : "1200022280000000240000000520190000000768400000000000000A73210388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C0527446304402206428B23E1A980F76EEF947043157C3689F776A47F8013C2B8917A72CC8DC89DF02205A221979CA395893A3AAEDD6A0C8D1C83D416A3B9A700ED6345D53EE87440BC08114AE123A8556F3CF91154711376AFB0F894F832B3D82148A8A3ED443DB8AF1037051D704C66A91A32E6F7D0513205E6D960261FF892B2176A3C6CF880D43F3CD1FDEF953B61E0A0951A524A0186A",
+      "tx_json" : {
+         "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+         "CredentialIDs" : [ "5E6D960261FF892B2176A3C6CF880D43F3CD1FDEF953B61E0A0951A524A0186A" ],
+         "Fee" : "10",
+         "Flags" : 2147483648,
+         "OfferSequence" : 7,
+         "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+         "Sequence" : 5,
+         "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+         "TransactionType" : "EscrowFinish",
+         "TxnSignature" : "304402206428B23E1A980F76EEF947043157C3689F776A47F8013C2B8917A72CC8DC89DF02205A221979CA395893A3AAEDD6A0C8D1C83D416A3B9A700ED6345D53EE87440BC0",
+         "hash" : "CE06EAEA96B8D362C44EA285ECB94A1AC700C1395DEE7FF48EE4C0B44F6F7AEE"
+      },
+      "validated_ledger_index" : 9
+   }
+}
+
+#38 failed: EscrowBurn_test.cpp(983)
+#39 failed: EscrowBurn_test.cpp(984)
+#42 failed: EscrowBurn_test.cpp(987)
+#45 failed: apply (~/xrpburn/rippled-base/src/test/app/EscrowBurn_test.cpp:992): Got tecNO_TARGET (Target account does not exist.); Expected tesSUCCESS (The transaction was applied. Only final in a validated ledger.)
+{
+   "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+   "Fee" : "10",
+   "Flags" : 2147483648,
+   "OfferSequence" : 7,
+   "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+   "Sequence" : 6,
+   "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+   "TransactionType" : "EscrowFinish",
+   "TxnSignature" : "304402200097DDB6DE2B84C1E7C92D54AA729EA56E72A90AEF35B9F06CA9A0F91394D32F022072E9561825B4534947629B85808A4563A8E1C9B1AE75269C7BF51F36073E8A80"
+}
+
+{
+   "result" : {
+      "accepted" : true,
+      "account_sequence_available" : 7,
+      "account_sequence_next" : 7,
+      "applied" : true,
+      "broadcast" : true,
+      "engine_result" : "tecNO_TARGET",
+      "engine_result_code" : 138,
+      "engine_result_message" : "Target account does not exist.",
+      "kept" : true,
+      "open_ledger_cost" : "10",
+      "queued" : false,
+      "status" : "success",
+      "tx_blob" : "1200022280000000240000000620190000000768400000000000000A73210388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C0527446304402200097DDB6DE2B84C1E7C92D54AA729EA56E72A90AEF35B9F06CA9A0F91394D32F022072E9561825B4534947629B85808A4563A8E1C9B1AE75269C7BF51F36073E8A808114AE123A8556F3CF91154711376AFB0F894F832B3D82148A8A3ED443DB8AF1037051D704C66A91A32E6F7D",
+      "tx_json" : {
+         "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+         "Fee" : "10",
+         "Flags" : 2147483648,
+         "OfferSequence" : 7,
+         "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+         "Sequence" : 6,
+         "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+         "TransactionType" : "EscrowFinish",
+         "TxnSignature" : "304402200097DDB6DE2B84C1E7C92D54AA729EA56E72A90AEF35B9F06CA9A0F91394D32F022072E9561825B4534947629B85808A4563A8E1C9B1AE75269C7BF51F36073E8A80",
+         "hash" : "09E3B6ACEF1566001FEF511D244F27A8F8380AD1AD67A597ED51E83F88986F60"
+      },
+      "validated_ledger_index" : 9
+   }
+}
+
+xrpl.app.EscrowBurn A burn does not run a release function
+xrpl.app.EscrowBurn A burn releases the reserve of a sponsored escrow
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A Batch that fails takes its burn back
+xrpl.app.EscrowBurn An escrow made by EscrowCreate is burned and the supply adds up
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn A listed owner's MPT escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn An expired credential stops a burn
+#37 failed: apply (~/xrpburn/rippled-base/src/test/app/EscrowBurn_test.cpp:980): Got tesSUCCESS (The transaction was applied. Only final in a validated ledger.); Expected tecEXPIRED (Expiration time is passed.)
+{
+   "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+   "CredentialIDs" : [ "5E6D960261FF892B2176A3C6CF880D43F3CD1FDEF953B61E0A0951A524A0186A" ],
+   "Fee" : "10",
+   "Flags" : 2147483648,
+   "OfferSequence" : 7,
+   "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+   "Sequence" : 5,
+   "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+   "TransactionType" : "EscrowFinish",
+   "TxnSignature" : "304402206428B23E1A980F76EEF947043157C3689F776A47F8013C2B8917A72CC8DC89DF02205A221979CA395893A3AAEDD6A0C8D1C83D416A3B9A700ED6345D53EE87440BC0"
+}
+
+{
+   "result" : {
+      "accepted" : true,
+      "account_sequence_available" : 6,
+      "account_sequence_next" : 6,
+      "applied" : true,
+      "broadcast" : true,
+      "engine_result" : "tesSUCCESS",
+      "engine_result_code" : 0,
+      "engine_result_message" : "The transaction was applied. Only final in a validated ledger.",
+      "kept" : true,
+      "open_ledger_cost" : "10",
+      "queued" : false,
+      "status" : "success",
+      "tx_blob" : "1200022280000000240000000520190000000768400000000000000A73210388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C0527446304402206428B23E1A980F76EEF947043157C3689F776A47F8013C2B8917A72CC8DC89DF02205A221979CA395893A3AAEDD6A0C8D1C83D416A3B9A700ED6345D53EE87440BC08114AE123A8556F3CF91154711376AFB0F894F832B3D82148A8A3ED443DB8AF1037051D704C66A91A32E6F7D0513205E6D960261FF892B2176A3C6CF880D43F3CD1FDEF953B61E0A0951A524A0186A",
+      "tx_json" : {
+         "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+         "CredentialIDs" : [ "5E6D960261FF892B2176A3C6CF880D43F3CD1FDEF953B61E0A0951A524A0186A" ],
+         "Fee" : "10",
+         "Flags" : 2147483648,
+         "OfferSequence" : 7,
+         "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+         "Sequence" : 5,
+         "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+         "TransactionType" : "EscrowFinish",
+         "TxnSignature" : "304402206428B23E1A980F76EEF947043157C3689F776A47F8013C2B8917A72CC8DC89DF02205A221979CA395893A3AAEDD6A0C8D1C83D416A3B9A700ED6345D53EE87440BC0",
+         "hash" : "CE06EAEA96B8D362C44EA285ECB94A1AC700C1395DEE7FF48EE4C0B44F6F7AEE"
+      },
+      "validated_ledger_index" : 9
+   }
+}
+
+#38 failed: EscrowBurn_test.cpp(983)
+#39 failed: EscrowBurn_test.cpp(984)
+#42 failed: EscrowBurn_test.cpp(987)
+#45 failed: apply (~/xrpburn/rippled-base/src/test/app/EscrowBurn_test.cpp:992): Got tecNO_TARGET (Target account does not exist.); Expected tesSUCCESS (The transaction was applied. Only final in a validated ledger.)
+{
+   "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+   "Fee" : "10",
+   "Flags" : 2147483648,
+   "OfferSequence" : 7,
+   "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+   "Sequence" : 6,
+   "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+   "TransactionType" : "EscrowFinish",
+   "TxnSignature" : "304402200097DDB6DE2B84C1E7C92D54AA729EA56E72A90AEF35B9F06CA9A0F91394D32F022072E9561825B4534947629B85808A4563A8E1C9B1AE75269C7BF51F36073E8A80"
+}
+
+{
+   "result" : {
+      "accepted" : true,
+      "account_sequence_available" : 7,
+      "account_sequence_next" : 7,
+      "applied" : true,
+      "broadcast" : true,
+      "engine_result" : "tecNO_TARGET",
+      "engine_result_code" : 138,
+      "engine_result_message" : "Target account does not exist.",
+      "kept" : true,
+      "open_ledger_cost" : "10",
+      "queued" : false,
+      "status" : "success",
+      "tx_blob" : "1200022280000000240000000620190000000768400000000000000A73210388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C0527446304402200097DDB6DE2B84C1E7C92D54AA729EA56E72A90AEF35B9F06CA9A0F91394D32F022072E9561825B4534947629B85808A4563A8E1C9B1AE75269C7BF51F36073E8A808114AE123A8556F3CF91154711376AFB0F894F832B3D82148A8A3ED443DB8AF1037051D704C66A91A32E6F7D",
+      "tx_json" : {
+         "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+         "Fee" : "10",
+         "Flags" : 2147483648,
+         "OfferSequence" : 7,
+         "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+         "Sequence" : 6,
+         "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+         "TransactionType" : "EscrowFinish",
+         "TxnSignature" : "304402200097DDB6DE2B84C1E7C92D54AA729EA56E72A90AEF35B9F06CA9A0F91394D32F022072E9561825B4534947629B85808A4563A8E1C9B1AE75269C7BF51F36073E8A80",
+         "hash" : "09E3B6ACEF1566001FEF511D244F27A8F8380AD1AD67A597ED51E83F88986F60"
+      },
+      "validated_ledger_index" : 9
+   }
+}
+
+xrpl.app.EscrowBurn A burn releases the reserve of a sponsored escrow
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Finish burns a locked escrow
+xrpl.app.EscrowBurn Burn reduces the XRP supply
+xrpl.app.EscrowBurn Burns inside a Batch reduce the XRP supply
+xrpl.app.EscrowBurn Burns in a Batch signed by two accounts
+xrpl.app.EscrowBurn A Batch that fails takes its burn back
+xrpl.app.EscrowBurn An escrow made by EscrowCreate is burned and the supply adds up
+xrpl.app.EscrowBurn A listed owner's token escrow is not a burn target
+xrpl.app.EscrowBurn A listed owner's MPT escrow is not a burn target
+xrpl.app.EscrowBurn Deposit Authorization does not block a burn
+xrpl.app.EscrowBurn A burn needs no destination account
+xrpl.app.EscrowBurn Cancel is refused, finish ignores the cancel time
+xrpl.app.EscrowBurn An unlocked escrow is burned too
+xrpl.app.EscrowBurn A crypto-condition still has to be fulfilled
+xrpl.app.EscrowBurn Credentials on a burn are checked as on any finish
+xrpl.app.EscrowBurn An expired credential stops a burn
+#37 failed: apply (~/xrpburn/rippled-base/src/test/app/EscrowBurn_test.cpp:980): Got tesSUCCESS (The transaction was applied. Only final in a validated ledger.); Expected tecEXPIRED (Expiration time is passed.)
+{
+   "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+   "CredentialIDs" : [ "5E6D960261FF892B2176A3C6CF880D43F3CD1FDEF953B61E0A0951A524A0186A" ],
+   "Fee" : "10",
+   "Flags" : 2147483648,
+   "OfferSequence" : 7,
+   "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+   "Sequence" : 5,
+   "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+   "TransactionType" : "EscrowFinish",
+   "TxnSignature" : "304402206428B23E1A980F76EEF947043157C3689F776A47F8013C2B8917A72CC8DC89DF02205A221979CA395893A3AAEDD6A0C8D1C83D416A3B9A700ED6345D53EE87440BC0"
+}
+
+{
+   "result" : {
+      "accepted" : true,
+      "account_sequence_available" : 6,
+      "account_sequence_next" : 6,
+      "applied" : true,
+      "broadcast" : true,
+      "engine_result" : "tesSUCCESS",
+      "engine_result_code" : 0,
+      "engine_result_message" : "The transaction was applied. Only final in a validated ledger.",
+      "kept" : true,
+      "open_ledger_cost" : "10",
+      "queued" : false,
+      "status" : "success",
+      "tx_blob" : "1200022280000000240000000520190000000768400000000000000A73210388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C0527446304402206428B23E1A980F76EEF947043157C3689F776A47F8013C2B8917A72CC8DC89DF02205A221979CA395893A3AAEDD6A0C8D1C83D416A3B9A700ED6345D53EE87440BC08114AE123A8556F3CF91154711376AFB0F894F832B3D82148A8A3ED443DB8AF1037051D704C66A91A32E6F7D0513205E6D960261FF892B2176A3C6CF880D43F3CD1FDEF953B61E0A0951A524A0186A",
+      "tx_json" : {
+         "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+         "CredentialIDs" : [ "5E6D960261FF892B2176A3C6CF880D43F3CD1FDEF953B61E0A0951A524A0186A" ],
+         "Fee" : "10",
+         "Flags" : 2147483648,
+         "OfferSequence" : 7,
+         "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+         "Sequence" : 5,
+         "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+         "TransactionType" : "EscrowFinish",
+         "TxnSignature" : "304402206428B23E1A980F76EEF947043157C3689F776A47F8013C2B8917A72CC8DC89DF02205A221979CA395893A3AAEDD6A0C8D1C83D416A3B9A700ED6345D53EE87440BC0",
+         "hash" : "CE06EAEA96B8D362C44EA285ECB94A1AC700C1395DEE7FF48EE4C0B44F6F7AEE"
+      },
+      "validated_ledger_index" : 9
+   }
+}
+
+#38 failed: EscrowBurn_test.cpp(983)
+#39 failed: EscrowBurn_test.cpp(984)
+#42 failed: EscrowBurn_test.cpp(987)
+#45 failed: apply (~/xrpburn/rippled-base/src/test/app/EscrowBurn_test.cpp:992): Got tecNO_TARGET (Target account does not exist.); Expected tesSUCCESS (The transaction was applied. Only final in a validated ledger.)
+{
+   "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+   "Fee" : "10",
+   "Flags" : 2147483648,
+   "OfferSequence" : 7,
+   "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+   "Sequence" : 6,
+   "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+   "TransactionType" : "EscrowFinish",
+   "TxnSignature" : "304402200097DDB6DE2B84C1E7C92D54AA729EA56E72A90AEF35B9F06CA9A0F91394D32F022072E9561825B4534947629B85808A4563A8E1C9B1AE75269C7BF51F36073E8A80"
+}
+
+{
+   "result" : {
+      "accepted" : true,
+      "account_sequence_available" : 7,
+      "account_sequence_next" : 7,
+      "applied" : true,
+      "broadcast" : true,
+      "engine_result" : "tecNO_TARGET",
+      "engine_result_code" : 138,
+      "engine_result_message" : "Target account does not exist.",
+      "kept" : true,
+      "open_ledger_cost" : "10",
+      "queued" : false,
+      "status" : "success",
+      "tx_blob" : "1200022280000000240000000620190000000768400000000000000A73210388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C0527446304402200097DDB6DE2B84C1E7C92D54AA729EA56E72A90AEF35B9F06CA9A0F91394D32F022072E9561825B4534947629B85808A4563A8E1C9B1AE75269C7BF51F36073E8A808114AE123A8556F3CF91154711376AFB0F894F832B3D82148A8A3ED443DB8AF1037051D704C66A91A32E6F7D",
+      "tx_json" : {
+         "Account" : "rG1QQv2nh2gr7RCZ1P8YYcBUKCCN633jCn",
+         "Fee" : "10",
+         "Flags" : 2147483648,
+         "OfferSequence" : 7,
+         "Owner" : "rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK",
+         "Sequence" : 6,
+         "SigningPubKey" : "0388935426E0D08083314842EDFBB2D517BD47699F9A4527318A8E10468C97C052",
+         "TransactionType" : "EscrowFinish",
+         "TxnSignature" : "304402200097DDB6DE2B84C1E7C92D54AA729EA56E72A90AEF35B9F06CA9A0F91394D32F022072E9561825B4534947629B85808A4563A8E1C9B1AE75269C7BF51F36073E8A80",
+         "hash" : "09E3B6ACEF1566001FEF511D244F27A8F8380AD1AD67A597ED51E83F88986F60"
+      },
+      "validated_ledger_index" : 9
+   }
+}
+
+xrpl.app.EscrowBurn A burn does not run a release function
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn Without the amendment a listed owner's escrow is ordinary
+xrpl.app.EscrowBurn Other escrows are untouched
+xrpl.app.EscrowBurn XRPNotCreated allows the burn and nothing else
+failed: xrpl.app.EscrowBurn had 15 failures.
+Longest suite times:
+    8.5s xrpl.app.EscrowBurn
+8.6s, 1 suite, 56 cases, 1922 tests total, 15 failures

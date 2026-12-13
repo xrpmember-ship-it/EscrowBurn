@@ -1,0 +1,14 @@
+The stopped first attempt of the network randomized test (random-network-attempt1-run.log).
+
+The validators' own log files of this attempt were not kept: the repeated run used the same
+network folder. This line was read from a validator's debug.log before the folder was reused;
+it is the only fatal line the attempt produced:
+
+2026-Nov-20 12:02:33.185951554 UTC OpenLedger:FTL apply: xrpl::SLEBase::newSLE : entry already exists
+
+It comes from upstream EscrowCreate, when the escrow it is about to create already exists. That
+cannot happen on a real ledger: an escrow's key is made of its owner and the sequence number of
+the transaction that created it, and each sequence number is used once. The test's starting
+ledger had planted escrows at sequence numbers 1001 to 1260 while the accounts started at
+sequence 1, so in a long run an account's own sequence reached the number of an escrow planted
+for it. The fault was in the test ledger (random_test.py); accounts now start at sequence 5000.

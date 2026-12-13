@@ -1,0 +1,23 @@
+--- a/include/xrpl/shamap/SHAMapItem.h
++++ b/include/xrpl/shamap/SHAMapItem.h
+@@ -102,13 +102,13 @@
+ // based on the number of objects of each size we expect to need at any point
+ // in time and with an eye to minimize the number of slack bytes in a block.
+ inline SlabAllocatorSet<SHAMapItem> gSlabber({
+-    {  128, megabytes(std::size_t(60)) },
+-    {  192, megabytes(std::size_t(46)) },
+-    {  272, megabytes(std::size_t(60)) },
+-    {  384, megabytes(std::size_t(56)) },
+-    {  564, megabytes(std::size_t(40)) },
+-    {  772, megabytes(std::size_t(46)) },
+-    { 1052, megabytes(std::size_t(60)) },
++    {  128, megabytes(std::size_t(3)) },
++    {  192, megabytes(std::size_t(2)) },
++    {  272, megabytes(std::size_t(3)) },
++    {  384, megabytes(std::size_t(3)) },
++    {  564, megabytes(std::size_t(2)) },
++    {  772, megabytes(std::size_t(2)) },
++    { 1052, megabytes(std::size_t(3)) },
+ });
+ // clang-format on
+ 

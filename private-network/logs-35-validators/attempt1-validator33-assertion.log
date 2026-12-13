@@ -1,0 +1,6 @@
+2026-Nov-19 06:41:03.158321104 UTC JobQueue:NFO Using 2  threads
+2026-Nov-19 06:41:03.256613507 UTC LedgerConsensus:NFO Consensus engine started (cookie: 7188215893447200127)
+2026-Nov-19 06:41:03.256812031 UTC LedgerConsensus:NFO Validator identity: n9LFQQKxrFcyHq4euymNet44Wp4vV6dsvJ54ABSVTBJGNWfzipTc
+2026-Nov-19 06:41:03.259838491 UTC Application:NFO Process starting: xrpld-0.0.0-dev+4d9c957, Instance Cookie: 12441693077532862930
+2026-Nov-19 06:41:03.259898696 UTC Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)
+xrpld: ~/xrpburn/rippled/.build/modules/xrpl.libxrpl.peerfinder/xrpl/peerfinder/detail/Logic.h:366: bool xrpl::peer_finder::Logic<Checker>::onConnected(const xrpl::peer_finder::SlotImp::Ptr&, const beast::ip::Endpoint&) [with Checker = xrpl::peer_finder::Checker<boost::asio::ip::tcp>; xrpl::peer_finder::SlotImp::Ptr = std::shared_ptr<xrpl::peer_finder::SlotImp>]: Assertion `("xrpl::peer_finder::Logic::onConnected : local and remote " "endpoints do match") && (iter->second->localEndpoint() == slot->remoteEndpoint())' failed.

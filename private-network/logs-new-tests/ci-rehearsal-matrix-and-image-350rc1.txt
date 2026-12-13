@@ -1,0 +1,16 @@
+== generate.py -c linux -m (the jobs CI starts by default for a pull request)
+{'config_name': 'ubuntu-gcc-debug-amd64-coverage', 'compiler': 'gcc', 'build_type': 'Debug', 'image': 'ghcr.io/xrplf/xrpld/nix-ubuntu:sha-3d526d4', 'cmake_args': '-Dtests=ON -Dwerr=ON -Dxrpld=ON -Dwextra=ON -Drust=ON -DUNIT_TEST_REFERENCE_FEE=500 -Dcoverage=ON -Dcoverage_format=xml -DCODE_COVERAGE_VERBOSE=ON -DCMAKE_C_FLAGS=-O0 -DCMAKE_CXX_FLAGS=-O0', 'cmake_target': 'all', 'sanitizers': '', 'benchmark': False}
+{'config_name': 'ubuntu-clang-release-amd64', 'compiler': 'clang', 'build_type': 'Release', 'image': 'ghcr.io/xrplf/xrpld/nix-ubuntu:sha-3d526d4', 'cmake_args': '-Dtests=ON -Dwerr=ON -Dxrpld=ON -Dwextra=ON -Drust=ON', 'cmake_target': 'all', 'sanitizers': '', 'benchmark': True}
+keys: ['architecture', 'benchmark', 'build_only', 'build_type', 'cmake_args', 'cmake_target', 'compiler', 'config_name', 'image', 'sanitizers', 'toolchain']
+== sanitizer entries of the full set
+ubuntu-gcc-debug-amd64-asan | address | ghcr.io/xrplf/xrpld/nix-ubuntu:sha-3d526d4
+ubuntu-gcc-debug-amd64-ubsan | undefinedbehavior | ghcr.io/xrplf/xrpld/nix-ubuntu:sha-3d526d4
+ubuntu-gcc-release-amd64-asan | address | ghcr.io/xrplf/xrpld/nix-ubuntu:sha-3d526d4
+ubuntu-gcc-release-amd64-ubsan | undefinedbehavior | ghcr.io/xrplf/xrpld/nix-ubuntu:sha-3d526d4
+ubuntu-clang-debug-amd64-asan | address | ghcr.io/xrplf/xrpld/nix-ubuntu:sha-3d526d4
+ubuntu-clang-debug-amd64-ubsan | undefinedbehavior | ghcr.io/xrplf/xrpld/nix-ubuntu:sha-3d526d4
+ubuntu-clang-release-amd64-asan | address | ghcr.io/xrplf/xrpld/nix-ubuntu:sha-3d526d4
+ubuntu-clang-release-amd64-ubsan | undefinedbehavior | ghcr.io/xrplf/xrpld/nix-ubuntu:sha-3d526d4
+== does the image exist in the registry
+nix-ubuntu:sha-3d526d4 -> HTTP 200
+nix-ubuntu:sha-d3a71b2 -> HTTP 200

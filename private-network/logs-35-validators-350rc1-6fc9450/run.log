@@ -1,0 +1,139 @@
+entries 157, escrows 112, escrowed 31,100,054,000 XRP, genesis 67,896,941,848 XRP
+35 validators started
+validated 202 {'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'vetoed': True, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+xrpld version 3.5.0-rc1+escrowburn.6fc9450
+Git commit hash: 
+Git build branch: 
+validators 35: proposing 35
+validated ledger 202 to 202; 35 are on 202 with 1 hash(es); quorum 28; peers per validator 8 to 8
+processes: 35
+memory (rss, counts shared pages): 3080 MB in total, 89 MB largest; cpu since start: 30% of one core in total; threads: 455
+machine: 1600 MB used, 6247 MB available of 7847 MB
+network files: 16M; drive C: free 5366M
+load average: 0.38, 0.27, 0.11
+=== 15:36:43 28 of 35 vote yes: exactly 80%, which is not enough
+voting yes: 28 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+voting no: 7 [29, 30, 31, 32, 33, 34, 35]
+{'event': 'validators 1 to 28 vote yes', 'ledger': 203, 'yes_votes': 28, 'validators_asked': 35, 'close_time': 849108992, 'feature': {'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+PASS pre-listed-locked  Listed wallet's locked escrow cannot be finished or cancelled yet
+PASS pre-listed-unlocked  Listed wallet's unlocked escrow is delivered normally
+PASS pre-listed-expired  Listed wallet's expired escrow can be cancelled back to its owner
+PASS pre-listed-condition  Listed wallet's conditional escrow is delivered with the fulfilment
+PASS pre-listed-pays-bob  Listed wallet's unlocked escrow to another account is delivered
+PASS pre-ordinary-finish  Ordinary escrow: locked until its time, then delivered
+PASS pre-ordinary-cancel  Ordinary escrow: returned to its owner on cancel
+PASS pre-ordinary-condition  Ordinary conditional escrow: delivered with the fulfilment
+PASS pre-pays-listed  Ordinary escrow that pays a listed wallet: delivered, not burned
+pre: 9 of 9 cases passed
+validated 268 {'count': 28, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+{'event': 'vote count at ledger 257', 'ledger': 268, 'yes_votes': 28, 'validators_asked': 35, 'close_time': 849109200, 'feature': {'count': 28, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+PASS voting-28-of-35  28 of 35 validators voting yes (exactly 80%) is not a majority
+=== 15:40:01 a 29th validator votes yes
+voting yes: 29 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+voting no: 6 [30, 31, 32, 33, 34, 35]
+{'event': 'validator 29 votes yes', 'ledger': 268, 'yes_votes': 29, 'validators_asked': 35, 'close_time': 849109200, 'feature': {'count': 28, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+validated 515 {'count': 29, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+{'event': 'vote count at ledger 513', 'ledger': 516, 'yes_votes': 29, 'validators_asked': 35, 'close_time': 849109950, 'feature': {'count': 29, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+PASS voting-29-of-35  29 of 35 validators voting yes is a majority
+=== 15:52:30 the 29th validator withdraws its vote
+voting yes: 28 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+voting no: 7 [29, 30, 31, 32, 33, 34, 35]
+{'event': 'validator 29 votes no again', 'ledger': 516, 'yes_votes': 28, 'validators_asked': 35, 'close_time': 849109950, 'feature': {'count': 29, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+validated 770 {'count': 28, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+{'event': 'vote count at ledger 769', 'ledger': 770, 'yes_votes': 28, 'validators_asked': 35, 'close_time': 849110721, 'feature': {'count': 28, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+PASS voting-lost  Dropping back to 28 of 35 loses the majority, and the waiting period is abandoned
+=== 16:05:25 validators 29 to 33 vote yes
+voting yes: 33 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+voting no: 2 [34, 35]
+{'event': 'validators 29 to 33 vote yes', 'ledger': 771, 'yes_votes': 33, 'validators_asked': 35, 'close_time': 849110722, 'feature': {'count': 28, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+validated 1026 {'count': 33, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+{'event': 'vote count at ledger 1025', 'ledger': 1026, 'yes_votes': 33, 'validators_asked': 35, 'close_time': 849111492, 'feature': {'count': 33, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+PASS voting-33-of-35  33 of 35 validators voting yes regains the majority; the 4-hour wait starts again
+PASS pending-majority-not-enabled  A majority alone changes nothing
+PASS pending-listed-locked  Listed wallet's locked escrow cannot be finished or cancelled yet
+pending: 2 of 2 cases passed
+=== 16:18:31 a validator that votes no goes offline across a vote count, then returns with empty databases
+validated 1100 {'count': 33, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+validator 34 stopped
+{'event': 'validator 34 stopped', 'ledger': 1101, 'yes_votes': 33, 'validators_asked': 34, 'close_time': 849111721, 'feature': {'count': 33, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+validated 1290 {'count': 33, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+PASS voting-one-offline  A no-voting validator offline: its last vote is kept, the count stays 33 of 35 and the majority stands
+validator 34 started with empty databases
+PASS restart-wiped-before  A validator restarted with empty databases, before activation, catches up
+=== 16:31:40 a validator that votes yes goes offline across a vote count, then returns with its databases
+validated 1400 {'count': 33, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+validator 5 stopped
+{'event': 'validator 5 stopped', 'ledger': 1401, 'yes_votes': 32, 'validators_asked': 34, 'close_time': 849112630, 'feature': {'count': 33, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+validated 1547 {'count': 33, 'enabled': False, 'name': 'EscrowBurn', 'supported': True, 'threshold': 28, 'validations': 35, 'vetoed': False, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+PASS voting-yes-voter-offline  A yes-voting validator offline: its last vote is kept, the count stays 33 of 35 and the majority stands
+validator 5 started
+PASS restart-kept-before  A validator restarted with its databases catches up and still votes yes
+validators 35: proposing 35
+validated ledger 1549 to 1549; 35 are on 1549 with 1 hash(es); quorum 28; peers per validator 8 to 8
+processes: 35
+memory (rss, counts shared pages): 4947 MB in total, 145 MB largest; cpu since start: 144% of one core in total; threads: 455
+machine: 3519 MB used, 4328 MB available of 7847 MB
+network files: 890M; drive C: free 4584M
+load average: 9.95, 9.80, 9.46
+=== 16:44:35 holding the majority for 4 hours
+holding: ledger 1549 majority since 849111490
+holding: ledger 2146 majority since 849111490
+holding: ledger 2743 majority since 849111490
+holding: ledger 3340 majority since 849111490
+holding: ledger 3937 majority since 849111490
+holding: ledger 4533 majority since 849111490
+holding: ledger 5130 majority since 849111490
+holding: ledger 5727 majority since 849111490
+enabled at or before ledger 5891 {'enabled': True, 'name': 'EscrowBurn', 'supported': True, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}
+{'event': 'amendment enabled', 'ledger': 5925, 'yes_votes': 0, 'validators_asked': 35, 'close_time': 849126272, 'feature': {'enabled': True, 'name': 'EscrowBurn', 'supported': True, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+validators 35: proposing 35
+validated ledger 5925 to 5925; 35 are on 5925 with 1 hash(es); quorum 28; peers per validator 8 to 8
+processes: 35
+memory (rss, counts shared pages): 5293 MB in total, 153 MB largest; cpu since start: 166% of one core in total; threads: 455
+machine: 3894 MB used, 3952 MB available of 7847 MB
+network files: 3.3G; drive C: free 2094M
+load average: 8.07, 8.93, 9.51
+=== 20:24:37 every scenario after activation
+PASS post-enabled  The amendment is enabled on the network
+PASS post-simulate  A dry run reports the burn without changing the ledger
+PASS post-locked_both  Locked escrow is burned when finished by a third party
+PASS post-expired_post  Escrow past its cancel time: cancel is refused, finish burns it
+PASS post-condition_post  Conditional escrow: still needs its fulfilment, then burns
+PASS post-to_bob_post  Escrow paying another account that requires deposit authorization: burned
+PASS post-to_nobody_post  Escrow paying an account that does not exist: burned
+PASS post-cancellable_later_post  Escrow with a future cancel time: cancel is refused, finish burns it
+PASS post-one_drop_post  Smallest possible escrow (one drop) is burned
+PASS post-unlocked_post  Escrow that had already unlocked before the amendment is burned too
+PASS post-double_finish_post  An escrow can only be burned once
+PASS post-real-first  A copy of a real main-network escrow is burned
+PASS post-ordinary-finish  Ordinary escrow: locked until its time, then delivered
+PASS post-ordinary-cancel  Ordinary escrow: returned to its owner on cancel
+PASS post-ordinary-condition  Ordinary conditional escrow: delivered with the fulfilment
+PASS post-pays-listed  Ordinary escrow that pays a listed wallet: delivered, not burned
+post: 16 of 16 cases passed
+PASS burnall-all-real  Every remaining copy of a real escrow is burned
+PASS burnall-audit  Whole-ledger audit after the burns
+burnall: 2 of 2 cases passed
+=== 20:28:44 a validator restarted with empty databases after the burns
+validator 10 stopped
+validator 10 started with empty databases
+PASS restart-wiped-after  A validator restarted with empty databases, after the burns, catches up
+{'event': 'end', 'ledger': 6015, 'yes_votes': 0, 'validators_asked': 35, 'close_time': 849126550, 'feature': {'enabled': True, 'name': 'EscrowBurn', 'supported': True, 'id': '9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90'}}
+voting yes: 35 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+voting no: 0 []
+id 9D9C14A970E67552.. supported=True enabled=True count=None validations=None threshold=None
+validators 35: proposing 35
+validated ledger 6015 to 6015; 35 are on 6015 with 1 hash(es); quorum 28; peers per validator 8 to 8
+processes: 35
+memory (rss, counts shared pages): 5277 MB in total, 155 MB largest; cpu since start: 169% of one core in total; threads: 455
+machine: 3879 MB used, 3968 MB available of 7847 MB
+network files: 3.3G; drive C: free 2062M
+load average: 5.82, 6.28, 8.12
+all 35 logs together: 0 invariant failures, 0 fatal, 20 errors
+      4 UTC LedgerHistory:ERR valid
+      4 UTC LedgerHistory:ERR built
+      4 UTC LedgerHistory:ERR MISMATCH: seq=583 built:715A30922712800BE65CD58197A8C3B1F829424F85F8E7FE7D9E9D09A4BD305B
+      4 UTC LedgerHistory:ERR MISMATCH with same consensus transaction set: 000000000000000000000000000000000000000000
+      4 UTC LedgerHistory:ERR MISMATCH with same 0 transactions
+cases passed: 38 of 38
+stopped

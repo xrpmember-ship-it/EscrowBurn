@@ -1,0 +1,40 @@
+1751740 Validations:WRN Need validated ledger for preferred ledger analysis <hash>
+   2240 Validations:WRN Ledger N:<hash> missing recent ancestor hashes
+    768 SQLiteDatabase:WRN checkoutDb took N ms
+    241 Validations:WRN getLedgerByHash took N ms
+    227 NetworkOPs:WRN Submitted transaction invalid: Empty SigningPubKey.
+     39 Application:WRN Server stopping: RPC
+     39 Application:WRN Manifest counts: max_untrusted_count N (default), max_trusted_count N (default)
+     39 Application:WRN *** xrpld.
+     39 Application:WRN *** standalone signing solution as soon as possible.
+     39 Application:WRN *** configuration file and remove the [enable_signing] stanza.
+     39 Application:WRN *** commands. These commands have security implications and have
+     39 Application:WRN *** been deprecated. They will be removed in a future release of
+     39 Application:WRN *** The server is configured to allow the 'sign' and 'sign_for'
+     39 Application:WRN *** If you do use them to sign transactions please migrate to a
+     39 Application:WRN *** If you do not use them to sign transactions please edit your
+     35 LedgerMaster:WRN Candidate for current ledger has close time N-Jan-N N:N:N.N UTC at network time N-Dec-N N:N:N.N UTC seq N
+     35 LedgerConsensus:WRN Threading to non-existent account: rBrjRSqrbmNPzTYecoNLNxWaNPanSxsHm
+     35 LedgerConsensus:WRN ApplyStateTable::getForMod: key not found
+     24 LedgerConsensus:WRN Need consensus ledger <hash>
+     23 LedgerConsensus:WRN View of consensus changed during establish mode=proposing, <hash> to <hash>, {"account_hash":"<hash>","close_flags":N,"close_time":N,"close_time_human":"N-Dec-N N:N:N.N UTC","close_time_iso":"N-N-NTN:N:NZ","close_time_resolution":N,"closed":true,"ledger_hash":"<hash>","ledger_index":N,"parent_close_time":N,"parent_hash":"<hash>","total_coins":"N","transaction_hash":"<hash>"}. 
+     19 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMNrSVzoDGxNBzUPNRNNKGFNpNZNpNkAHJNTNEMNhzMRTKfZWS, Id: N] onReadMessage: stream truncated
+      9 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNfuuNXPdUpJhwjrunZpiTSPrwuUixNANywnbzwUkPjXXtNaq, Id: N] onReadMessage: stream truncated
+      8 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMHBwtLUZcmdrNWiRNcTNwBmJCZSJGNryTmyNgQZWarfHFqANr, Id: N] onReadMessage: stream truncated
+      8 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMCycfrNtNfLbissfBVraGpNRhYDXNvqSZpFZdNwNziNKtNs, Id: N] onReadMessage: stream truncated
+      8 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLcjNUmCvxsNrRJSEVNJNbNhNtLVNUJtwNedhNoZiNEqGSXutT, Id: N] onReadMessage: stream truncated
+      8 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLNtBNyhNMSssmJqNDuZNaMNUhmZTsCPozdCNFgXaXjhwxxkVp, Id: N] onReadMessage: stream truncated
+      7 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMHStjEXLyxfbhNBNnooJKwxNYSNWzEiqtVUEbgNbekgXpmtHF, Id: N] onReadMessage: stream truncated
+      7 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKcGYNoUNezcVNAHrBNaQJNvuHNnUgwYJMtorNNviKBNFbpjH, Id: N] onReadMessage: stream truncated
+      7 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJuFkMMWirvpNxkSpNFCErDhDLHsURiNNSLPqFwNZqtNNeWgWN, Id: N] onReadMessage: stream truncated
+      6 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMmcbTKFSNHrDswNxPrvNXNYVdtHhgWdyfdNZPEeEDsSpWQi, Id: N] onReadMessage: stream truncated
+      6 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLmGutzdhnvduaDKTnCJfxumfxxofuhbCesNBtNjPYNUPABnNY, Id: N] onReadMessage: stream truncated
+      6 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLecmpLJFxvNdNioGEKjRjpqNJDgRqnNHcNANsbJSDqNnUAxVu, Id: N] onReadMessage: stream truncated
+      6 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLdrEiBysKNtDzJKVHiRnNQrqNtkNcSNfoKbXqTybrQrRhSxN, Id: N] onReadMessage: stream truncated
+      6 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKPKNeNYoNwYNfqDFzqgNxDjXQhuZNkUbCqzdUfDqNUurofiN, Id: N] onReadMessage: stream truncated
+      6 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNKNoNjxAdNNVeQCMNKRNLNNwQxgbNtcqAooKNpgzNZbCXPyN, Id: N] onReadMessage: stream truncated
+      5 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNLUZRRHpFNXNqMxENxwKRnNANBtDvjNHNKRJNZNWcwgZXpN, Id: N] onReadMessage: stream truncated
+      5 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJNuaVAWgVyNFsQaNXNfxNFaqYsNJANcKVNJDwMNchXNvhENFN, Id: N] onReadMessage: stream truncated
+      5 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNJNRerDbDJEucNwXbpFTVcSMpRuBNLAPkSVgCkkrEvErtNXxTYp, Id: N] onReadMessage: stream truncated
+      5 LedgerConsensus:WRN View of consensus changed during establish mode=wrongLedger, <hash> to <hash>, {"account_hash":"<hash>","close_flags":N,"close_time":N,"close_time_human":"N-Dec-N N:N:N.N UTC","close_time_iso":"N-N-NTN:N:NZ","close_time_resolution":N,"closed":true,"ledger_hash":"<hash>","ledger_index":N,"parent_close_time":N,"parent_hash":"<hash>","total_coins":"N","transaction_hash":"<hash>"}. 
+      4 Peer:WRN [IP Address: N.N.N.N:N, Public Key: nNMuJDFjKNJqNSNoNUBBeUgQJuNVFdLwsVNjNPZryVskUdrNozhA, Id: N] onReadMessage: stream truncated

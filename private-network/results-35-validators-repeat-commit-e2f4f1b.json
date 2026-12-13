@@ -1,0 +1,3190 @@
+{
+ "records": [
+  {
+   "phase": "pre",
+   "id": "pre-listed-locked",
+   "title": "Listed wallet's locked escrow cannot be finished or cancelled yet",
+   "steps": [
+    {
+     "label": "finish a locked test escrow",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG",
+      "OfferSequence": 9010
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "69D4B9935289BB73ECCF4F7E97E8E8487D48644CDFC480BE45D1161B8461944B",
+     "applied": true,
+     "fee": 10,
+     "ledger": 205
+    },
+    {
+     "label": "cancel it",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCancel",
+      "Owner": "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG",
+      "OfferSequence": 9010
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "84E990A13DF93F3D16B59FCE1757F97C998F11BB55C5E8BDA8413E028EFE825A",
+     "applied": true,
+     "fee": 10,
+     "ledger": 206
+    },
+    {
+     "label": "finish a real main-network escrow",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp",
+      "OfferSequence": 38
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "10E0C4BB9A3D942B3AFF827B15447C6CA4C06B4DB0CA3F800D3DE73394D5DDC7",
+     "applied": true,
+     "fee": 10,
+     "ledger": 207
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish a locked test escrow: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "cancel it: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "finish a real main-network escrow: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "test escrow still in the ledger",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "real escrow still in the ledger",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "failed finish: drops destroyed beyond fees in ledger 205",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "failed finish of real escrow: drops destroyed beyond fees in ledger 207",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "pass": true
+  },
+  {
+   "phase": "pre",
+   "id": "pre-listed-unlocked",
+   "title": "Listed wallet's unlocked escrow is delivered normally",
+   "steps": [
+    {
+     "label": "finish",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "r9NpyVfLfUG8hatuCCHKzosyDtKnBdsEN3",
+      "OfferSequence": 9001
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "F51FC48AFD77324A77245EEACE7464F97B83C3010CA2275E7F7D0BC72B5BF968",
+     "applied": true,
+     "fee": 10,
+     "ledger": 208
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "owner (its own destination) received it",
+     "expected": 1208052674,
+     "actual": 1208052674,
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 208",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "pass": true
+  },
+  {
+   "phase": "pre",
+   "id": "pre-listed-expired",
+   "title": "Listed wallet's expired escrow can be cancelled back to its owner",
+   "steps": [
+    {
+     "label": "finish after the cancel time",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rfWPPQBYqYmoFMdVnjzXCagJbz5uajSBXL",
+      "OfferSequence": 9002
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "2639D9836F3FAC6A906B2707098A5CDA48CEBA59893171E2EE47AC240870D9FF",
+     "applied": true,
+     "fee": 10,
+     "ledger": 209
+    },
+    {
+     "label": "cancel",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCancel",
+      "Owner": "rfWPPQBYqYmoFMdVnjzXCagJbz5uajSBXL",
+      "OfferSequence": 9002
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "1442A5D76157293000D8DCCBA35E5D3BFDC6AF6ACEB19B377228B8394BC6DE4F",
+     "applied": true,
+     "fee": 10,
+     "ledger": 210
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish after the cancel time: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "cancel: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "owner got it back",
+     "expected": 2199859256,
+     "actual": 2199859256,
+     "ok": true
+    },
+    {
+     "name": "cancel: drops destroyed beyond fees in ledger 210",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "pass": true
+  },
+  {
+   "phase": "pre",
+   "id": "pre-listed-condition",
+   "title": "Listed wallet's conditional escrow is delivered with the fulfilment",
+   "steps": [
+    {
+     "label": "finish without the fulfilment",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rh2EsAe2xVE71ZBjx7oEL2zpD4zmSs3sY9",
+      "OfferSequence": 9004
+     },
+     "expected": "tecCRYPTOCONDITION_ERROR",
+     "result": "tecCRYPTOCONDITION_ERROR",
+     "hash": "DFA2D4EB5FAFC3584127D29FB009BDD94CA5342902CFDED4E6C3F123CE4229F3",
+     "applied": true,
+     "fee": 10,
+     "ledger": 211
+    },
+    {
+     "label": "finish with the fulfilment",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rh2EsAe2xVE71ZBjx7oEL2zpD4zmSs3sY9",
+      "OfferSequence": 9004,
+      "Condition": "A0258020E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855810100",
+      "Fulfillment": "A0028000"
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "18B12F47FFD38CF31D9BC3895310F63B4B37383F500272FAB51F14582C9445A0",
+     "applied": true,
+     "fee": 5000,
+     "ledger": 212
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish without the fulfilment: result",
+     "expected": "tecCRYPTOCONDITION_ERROR",
+     "actual": "tecCRYPTOCONDITION_ERROR",
+     "ok": true
+    },
+    {
+     "name": "finish with the fulfilment: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "owner (its own destination) received it",
+     "expected": 3199866800,
+     "actual": 3199866800,
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 212",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "pass": true
+  },
+  {
+   "phase": "pre",
+   "id": "pre-listed-pays-bob",
+   "title": "Listed wallet's unlocked escrow to another account is delivered",
+   "steps": [
+    {
+     "label": "finish",
+     "signer": "carol",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rhEwsCWDCVxDiKxGJAKM6VuXC8EFtJP5gQ",
+      "OfferSequence": 9006
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "2454A50061C9EA10035FB5F5E0C90091454817776E3DD436EA771BEFA41F6406",
+     "applied": true,
+     "fee": 10,
+     "ledger": 213
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "bob received it",
+     "expected": 1004000000000,
+     "actual": 1004000000000,
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 213",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "pass": true
+  },
+  {
+   "phase": "pre",
+   "id": "pre-ordinary-finish",
+   "title": "Ordinary escrow: locked until its time, then delivered",
+   "steps": [
+    {
+     "label": "create",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCreate",
+      "Destination": "rMHuFw9G5U5UdfQNjUq7cgwrb86vCQYQtn",
+      "Amount": "50000000",
+      "FinishAfter": 848438055
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "629D99DF1FEF86C1DF4901A5D15C0DDA9CBF6ED79AF30CF66B0E192A9657287B",
+     "applied": true,
+     "fee": 10,
+     "ledger": 214
+    },
+    {
+     "label": "finish while locked",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 9
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "542280A37B0F6D417937CF2AA0557602C14B0CC33D329417B202F1FAE37CA84C",
+     "applied": true,
+     "fee": 10,
+     "ledger": 215
+    },
+    {
+     "label": "finish after its time",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 9
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "81576668831711055E072E59EF21CB2D643691120FA54368D4555B53F1FBABA8",
+     "applied": true,
+     "fee": 10,
+     "ledger": 226
+    }
+   ],
+   "checks": [
+    {
+     "name": "create: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish while locked: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "finish after its time: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "destination received the escrow",
+     "expected": 1000049999990,
+     "actual": 1000049999990,
+     "ok": true
+    },
+    {
+     "name": "ordinary finish: drops destroyed beyond fees in ledger 226",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "pass": true
+  },
+  {
+   "phase": "pre",
+   "id": "pre-ordinary-cancel",
+   "title": "Ordinary escrow: returned to its owner on cancel",
+   "steps": [
+    {
+     "label": "create",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCreate",
+      "Destination": "rMHuFw9G5U5UdfQNjUq7cgwrb86vCQYQtn",
+      "Amount": "60000000",
+      "FinishAfter": 848438084,
+      "CancelAfter": 848438094
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "737743BE426710B21D0E9DBEB8E134050E531EA6AEEFBD30FAF1B0A6E3B3DECA",
+     "applied": true,
+     "fee": 10,
+     "ledger": 227
+    },
+    {
+     "label": "cancel after its cancel time",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowCancel",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 10
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "B641A28551DD0E07E77F70404D1B207630ABC4A0E80DE62B82407BC5D03CDF1D",
+     "applied": true,
+     "fee": 10,
+     "ledger": 239
+    }
+   ],
+   "checks": [
+    {
+     "name": "create: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "cancel after its cancel time: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "owner got the escrow back",
+     "expected": 999949994910,
+     "actual": 999949994910,
+     "ok": true
+    },
+    {
+     "name": "ordinary cancel: drops destroyed beyond fees in ledger 239",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "pass": true
+  },
+  {
+   "phase": "pre",
+   "id": "pre-ordinary-condition",
+   "title": "Ordinary conditional escrow: delivered with the fulfilment",
+   "steps": [
+    {
+     "label": "create",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCreate",
+      "Destination": "rMHuFw9G5U5UdfQNjUq7cgwrb86vCQYQtn",
+      "Amount": "70000000",
+      "Condition": "A0258020E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855810100",
+      "CancelAfter": 848441703
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "0FB5FC62677E8228905C8A1867E7813710316EC17B25549C7DF7D1F9FE8C841C",
+     "applied": true,
+     "fee": 10,
+     "ledger": 240
+    },
+    {
+     "label": "finish without the fulfilment",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 11
+     },
+     "expected": "tecCRYPTOCONDITION_ERROR",
+     "result": "tecCRYPTOCONDITION_ERROR",
+     "hash": "28E87211F1A2E6D98902FB4BC65A6F6116FA864B84C0A88002BFBD90CF860D0B",
+     "applied": true,
+     "fee": 10,
+     "ledger": 241
+    },
+    {
+     "label": "finish with the fulfilment",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 11,
+      "Condition": "A0258020E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855810100",
+      "Fulfillment": "A0028000"
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "0513664018ED0412B9E7C041842A5D47E9073F6880471368FBD68A9433DB0659",
+     "applied": true,
+     "fee": 5000,
+     "ledger": 242
+    }
+   ],
+   "checks": [
+    {
+     "name": "create: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish without the fulfilment: result",
+     "expected": "tecCRYPTOCONDITION_ERROR",
+     "actual": "tecCRYPTOCONDITION_ERROR",
+     "ok": true
+    },
+    {
+     "name": "finish with the fulfilment: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "destination received the escrow",
+     "expected": 1000119999990,
+     "actual": 1000119999990,
+     "ok": true
+    },
+    {
+     "name": "conditional finish: drops destroyed beyond fees in ledger 242",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "pass": true
+  },
+  {
+   "phase": "pre",
+   "id": "pre-pays-listed",
+   "title": "Ordinary escrow that pays a listed wallet: delivered, not burned",
+   "steps": [
+    {
+     "label": "create",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCreate",
+      "Destination": "rw2hzLZgiQ9q62KCuaTWuFHWfiX7JWg3wY",
+      "Amount": "80000000",
+      "FinishAfter": 848438132
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "C2E23D37C1E1B70786C1172956E531793378D6440DCA777B7A305C92F6828BA1",
+     "applied": true,
+     "fee": 10,
+     "ledger": 243
+    },
+    {
+     "label": "finish",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 12
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "D597ECBAD1FA475F448AD72E19CA7B0D9B31228627878DE7D63D77F427DDF01B",
+     "applied": true,
+     "fee": 10,
+     "ledger": 253
+    }
+   ],
+   "checks": [
+    {
+     "name": "create: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "listed wallet received the escrow",
+     "expected": 338050424,
+     "actual": 338050424,
+     "ok": true
+    },
+    {
+     "name": "finish to a listed wallet: drops destroyed beyond fees in ledger 253",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "pass": true
+  },
+  {
+   "phase": "voting",
+   "id": "voting-28-of-35",
+   "title": "28 of 35 validators voting yes (exactly 80%) is not a majority",
+   "steps": [],
+   "checks": [
+    {
+     "name": "validators voting yes at the last count",
+     "expected": 28,
+     "actual": 28,
+     "ok": true
+    },
+    {
+     "name": "validators counted",
+     "expected": 35,
+     "actual": 35,
+     "ok": true
+    },
+    {
+     "name": "yes votes needed: more than",
+     "expected": 28,
+     "actual": 28,
+     "ok": true
+    },
+    {
+     "name": "the ledger records a majority for the amendment",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "amendment enabled",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "latest amendment pseudo-transaction",
+     "expected": "none",
+     "actual": "none",
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "ledger": 258,
+   "majority_since": null,
+   "pass": true
+  },
+  {
+   "phase": "voting",
+   "id": "voting-29-of-35",
+   "title": "29 of 35 validators voting yes is a majority",
+   "steps": [],
+   "checks": [
+    {
+     "name": "validators voting yes at the last count",
+     "expected": 29,
+     "actual": 29,
+     "ok": true
+    },
+    {
+     "name": "validators counted",
+     "expected": 35,
+     "actual": 35,
+     "ok": true
+    },
+    {
+     "name": "yes votes needed: more than",
+     "expected": 28,
+     "actual": 28,
+     "ok": true
+    },
+    {
+     "name": "the ledger records a majority for the amendment",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "amendment enabled",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "latest amendment pseudo-transaction",
+     "expected": "got majority",
+     "actual": "got majority",
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "ledger": 514,
+   "majority_since": 848438923,
+   "pass": true
+  },
+  {
+   "phase": "voting",
+   "id": "voting-lost",
+   "title": "Dropping back to 28 of 35 loses the majority, and the waiting period is abandoned",
+   "steps": [],
+   "checks": [
+    {
+     "name": "validators voting yes at the last count",
+     "expected": 28,
+     "actual": 28,
+     "ok": true
+    },
+    {
+     "name": "validators counted",
+     "expected": 35,
+     "actual": 35,
+     "ok": true
+    },
+    {
+     "name": "yes votes needed: more than",
+     "expected": 28,
+     "actual": 28,
+     "ok": true
+    },
+    {
+     "name": "the ledger records a majority for the amendment",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "amendment enabled",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "latest amendment pseudo-transaction",
+     "expected": "lost majority",
+     "actual": "lost majority",
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "ledger": 770,
+   "majority_since": null,
+   "pass": true
+  },
+  {
+   "phase": "voting",
+   "id": "voting-33-of-35",
+   "title": "33 of 35 validators voting yes regains the majority; the 4-hour wait starts again",
+   "steps": [],
+   "checks": [
+    {
+     "name": "validators voting yes at the last count",
+     "expected": 33,
+     "actual": 33,
+     "ok": true
+    },
+    {
+     "name": "validators counted",
+     "expected": 35,
+     "actual": 35,
+     "ok": true
+    },
+    {
+     "name": "yes votes needed: more than",
+     "expected": 28,
+     "actual": 28,
+     "ok": true
+    },
+    {
+     "name": "the ledger records a majority for the amendment",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "amendment enabled",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "latest amendment pseudo-transaction",
+     "expected": "got majority",
+     "actual": "got majority",
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "ledger": 1026,
+   "majority_since": 848440470,
+   "pass": true
+  },
+  {
+   "phase": "pending",
+   "id": "pending-majority-not-enabled",
+   "title": "A majority alone changes nothing",
+   "steps": [],
+   "checks": [
+    {
+     "name": "the ledger records a majority for the amendment",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "amendment is not enabled",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "majority_close_time": 848440470,
+   "pass": true
+  },
+  {
+   "phase": "pending",
+   "id": "pending-listed-locked",
+   "title": "Listed wallet's locked escrow cannot be finished or cancelled yet",
+   "steps": [
+    {
+     "label": "finish a locked test escrow",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG",
+      "OfferSequence": 9010
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "EF539E217747FEE63EEC97B4775363E0BE471710EDC26575AE9C4391EDE3C2FE",
+     "applied": true,
+     "fee": 10,
+     "ledger": 1028
+    },
+    {
+     "label": "cancel it",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCancel",
+      "Owner": "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG",
+      "OfferSequence": 9010
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "19AFAC33AE042E8295071351B1CDDC2E6AAE67C61EFB0836E01809BB808CBA7B",
+     "applied": true,
+     "fee": 10,
+     "ledger": 1029
+    },
+    {
+     "label": "finish a real main-network escrow",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp",
+      "OfferSequence": 38
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "6200700BF634BAA7BF6CF16E74103D8B87D659B23400477C1BEBB7C449802A0C",
+     "applied": true,
+     "fee": 10,
+     "ledger": 1030
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish a locked test escrow: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "cancel it: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "finish a real main-network escrow: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "test escrow still in the ledger",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "real escrow still in the ledger",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "failed finish: drops destroyed beyond fees in ledger 1028",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "failed finish of real escrow: drops destroyed beyond fees in ledger 1030",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "pass": true
+  },
+  {
+   "phase": "voting",
+   "id": "voting-one-offline",
+   "title": "A no-voting validator offline: its last vote is kept, the count stays 33 of 35 and the majority stands",
+   "steps": [],
+   "checks": [
+    {
+     "name": "validators voting yes at the last count",
+     "expected": 33,
+     "actual": 33,
+     "ok": true
+    },
+    {
+     "name": "validators counted",
+     "expected": 35,
+     "actual": 35,
+     "ok": true
+    },
+    {
+     "name": "yes votes needed: more than",
+     "expected": 28,
+     "actual": 28,
+     "ok": true
+    },
+    {
+     "name": "the ledger records a majority for the amendment",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "amendment enabled",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "latest amendment pseudo-transaction",
+     "expected": "got majority",
+     "actual": "got majority",
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "ledger": 1290,
+   "majority_since": 848440470,
+   "pass": true
+  },
+  {
+   "phase": "restart",
+   "id": "restart-wiped-before",
+   "title": "A validator restarted with empty databases, before activation, catches up",
+   "steps": [],
+   "checks": [
+    {
+     "name": "server state is full, validating or proposing",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "hash of ledger 1293 matches validator 1",
+     "expected": "DC442037173A6B5D85CC9ABA728402A54D5B057D8DDDFF001F914096F0C53263",
+     "actual": "DC442037173A6B5D85CC9ABA728402A54D5B057D8DDDFF001F914096F0C53263",
+     "ok": true
+    },
+    {
+     "name": "total XRP matches validator 1",
+     "expected": "99999999999982510",
+     "actual": "99999999999982510",
+     "ok": true
+    },
+    {
+     "name": "amendment enabled, as on validator 1",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "validator": 34,
+   "seconds_to_catch_up": 5,
+   "ledger": 1293,
+   "pass": true
+  },
+  {
+   "phase": "voting",
+   "id": "voting-yes-voter-offline",
+   "title": "A yes-voting validator offline: its last vote is kept, the count stays 33 of 35 and the majority stands",
+   "steps": [],
+   "checks": [
+    {
+     "name": "validators voting yes at the last count",
+     "expected": 33,
+     "actual": 33,
+     "ok": true
+    },
+    {
+     "name": "validators counted",
+     "expected": 35,
+     "actual": 35,
+     "ok": true
+    },
+    {
+     "name": "yes votes needed: more than",
+     "expected": 28,
+     "actual": 28,
+     "ok": true
+    },
+    {
+     "name": "the ledger records a majority for the amendment",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "amendment enabled",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "latest amendment pseudo-transaction",
+     "expected": "got majority",
+     "actual": "got majority",
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "ledger": 1547,
+   "majority_since": 848440470,
+   "pass": true
+  },
+  {
+   "phase": "restart",
+   "id": "restart-kept-before",
+   "title": "A validator restarted with its databases catches up and still votes yes",
+   "steps": [],
+   "checks": [
+    {
+     "name": "server state is full, validating or proposing",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "hash of ledger 1549 matches validator 1",
+     "expected": "2DEA94AB800A6DCF4EADDC0253A27FBC3AEE94BE4783ED80257A77740E1AE9D3",
+     "actual": "2DEA94AB800A6DCF4EADDC0253A27FBC3AEE94BE4783ED80257A77740E1AE9D3",
+     "ok": true
+    },
+    {
+     "name": "total XRP matches validator 1",
+     "expected": "99999999999980790",
+     "actual": "99999999999980790",
+     "ok": true
+    },
+    {
+     "name": "amendment enabled, as on validator 1",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "its vote survived the restart: voting no",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    }
+   ],
+   "feature_enabled": false,
+   "validator": 5,
+   "seconds_to_catch_up": 5,
+   "ledger": 1549,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-enabled",
+   "title": "The amendment is enabled on the network",
+   "steps": [],
+   "checks": [
+    {
+     "name": "amendment is enabled",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-simulate",
+   "title": "A dry run reports the burn without changing the ledger",
+   "steps": [
+    {
+     "label": "simulate",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG",
+      "OfferSequence": 9010
+     },
+     "result": "tesSUCCESS"
+    }
+   ],
+   "checks": [
+    {
+     "name": "simulated result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "escrow still in the ledger afterwards",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-locked_both",
+   "title": "Locked escrow is burned when finished by a third party",
+   "steps": [
+    {
+     "label": "finish",
+     "signer": "carol",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG",
+      "OfferSequence": 9010
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "7F7B10958ADAD8096A6B8175F791090DD44DD9096C38D56E2B3CC6F9DA3076D1",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5929
+    },
+    {
+     "label": "finish the same escrow again",
+     "signer": "carol",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG",
+      "OfferSequence": 9010
+     },
+     "expected": "tecNO_TARGET",
+     "result": "tecNO_TARGET",
+     "hash": "333866082D59A5CC40BDD9BFD3DBFB29E41FD2D2688AAD05F61B58C773408289",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5931
+    },
+    {
+     "label": "cancel it after the burn",
+     "signer": "carol",
+     "tx": {
+      "TransactionType": "EscrowCancel",
+      "Owner": "rsjFB8mPWqiZgPUaVh8XYqdfa59PE2d5LG",
+      "OfferSequence": 9010
+     },
+     "expected": "tecNO_TARGET",
+     "result": "tecNO_TARGET",
+     "hash": "59648EFEB6DA03B257E43831A3712F2AA00D99F16FE95E8DB072748E440E3425",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5932
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 5929",
+     "expected": 7000000000,
+     "actual": 7000000000,
+     "ok": true
+    },
+    {
+     "name": "owner's balance unchanged",
+     "expected": 200991999,
+     "actual": 200991999,
+     "ok": true
+    },
+    {
+     "name": "owner's object count fell by one",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "escrow removed from the ledger",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "finish the same escrow again: result",
+     "expected": "tecNO_TARGET",
+     "actual": "tecNO_TARGET",
+     "ok": true
+    },
+    {
+     "name": "cancel it after the burn: result",
+     "expected": "tecNO_TARGET",
+     "actual": "tecNO_TARGET",
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-expired_post",
+   "title": "Escrow past its cancel time: cancel is refused, finish burns it",
+   "steps": [
+    {
+     "label": "cancel",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCancel",
+      "Owner": "rfWPPQBYqYmoFMdVnjzXCagJbz5uajSBXL",
+      "OfferSequence": 9003
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "955AF639E3EB316E11B90BD93B0E9BBA2D55E345F501876D85893D21AB0C28C7",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5933
+    },
+    {
+     "label": "finish",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rfWPPQBYqYmoFMdVnjzXCagJbz5uajSBXL",
+      "OfferSequence": 9003
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "21C5BF31FA35394FC3A67167619FF183569DF1ADEACC68B8E24987757E2B14CC",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5934
+    }
+   ],
+   "checks": [
+    {
+     "name": "cancel: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 5934",
+     "expected": 2000000000,
+     "actual": 2000000000,
+     "ok": true
+    },
+    {
+     "name": "owner's balance unchanged",
+     "expected": 2199859256,
+     "actual": 2199859256,
+     "ok": true
+    },
+    {
+     "name": "owner's object count fell by one",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "escrow removed from the ledger",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-condition_post",
+   "title": "Conditional escrow: still needs its fulfilment, then burns",
+   "steps": [
+    {
+     "label": "finish without the fulfilment",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rh2EsAe2xVE71ZBjx7oEL2zpD4zmSs3sY9",
+      "OfferSequence": 9005
+     },
+     "expected": "tecCRYPTOCONDITION_ERROR",
+     "result": "tecCRYPTOCONDITION_ERROR",
+     "hash": "C03829F3EF47BA2B8178BC3255C6AE831887D588BCD2B409DC707F32EC7F7860",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5935
+    },
+    {
+     "label": "finish",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rh2EsAe2xVE71ZBjx7oEL2zpD4zmSs3sY9",
+      "OfferSequence": 9005,
+      "Condition": "A0258020E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855810100",
+      "Fulfillment": "A0028000"
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "C9908AB57EAE5F09EF38A59F04997F6E126A57ADD81C5CCD14C532A7B27CB33E",
+     "applied": true,
+     "fee": 5000,
+     "ledger": 5936
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish without the fulfilment: result",
+     "expected": "tecCRYPTOCONDITION_ERROR",
+     "actual": "tecCRYPTOCONDITION_ERROR",
+     "ok": true
+    },
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 5936",
+     "expected": 3000000000,
+     "actual": 3000000000,
+     "ok": true
+    },
+    {
+     "name": "owner's balance unchanged",
+     "expected": 3199866800,
+     "actual": 3199866800,
+     "ok": true
+    },
+    {
+     "name": "owner's object count fell by one",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "escrow removed from the ledger",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-to_bob_post",
+   "title": "Escrow paying another account that requires deposit authorization: burned",
+   "steps": [
+    {
+     "label": "bob turns on Deposit Authorization",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "AccountSet",
+      "SetFlag": 9
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "4F583857F271621705F0260196BB07690F470D04E40B96C91BD64903ED26740D",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5937
+    },
+    {
+     "label": "finish",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rhEwsCWDCVxDiKxGJAKM6VuXC8EFtJP5gQ",
+      "OfferSequence": 9007
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "86EB9EEB28EBD14E629458B5F716D9329DB2E11CB7C16B42E3BAF019AD10CF29",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5938
+    }
+   ],
+   "checks": [
+    {
+     "name": "bob turns on Deposit Authorization: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 5938",
+     "expected": 4000000000,
+     "actual": 4000000000,
+     "ok": true
+    },
+    {
+     "name": "owner's balance unchanged",
+     "expected": 201856502,
+     "actual": 201856502,
+     "ok": true
+    },
+    {
+     "name": "owner's object count fell by one",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "escrow removed from the ledger",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "destination's balance unchanged",
+     "expected": 1003999994940,
+     "actual": 1003999994940,
+     "ok": true
+    },
+    {
+     "name": "escrow no longer listed under the destination",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-to_nobody_post",
+   "title": "Escrow paying an account that does not exist: burned",
+   "steps": [
+    {
+     "label": "finish",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rncKvRcdDq9hVJpdLdTcKoxsS3NSkXsvfM",
+      "OfferSequence": 9008
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "8A854A3E598F4096EAA27B1693202643CC75E57D7D1DE5E2F6688932B4BD8AD0",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5939
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 5939",
+     "expected": 5000000000,
+     "actual": 5000000000,
+     "ok": true
+    },
+    {
+     "name": "owner's balance unchanged",
+     "expected": 199809000,
+     "actual": 199809000,
+     "ok": true
+    },
+    {
+     "name": "owner's object count fell by one",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "escrow removed from the ledger",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "destination's balance unchanged",
+     "expected": null,
+     "actual": null,
+     "ok": true
+    },
+    {
+     "name": "destination account still does not exist",
+     "expected": null,
+     "actual": null,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-cancellable_later_post",
+   "title": "Escrow with a future cancel time: cancel is refused, finish burns it",
+   "steps": [
+    {
+     "label": "cancel",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCancel",
+      "Owner": "rp6aTJmW3nq1aKt3Jmuz4DPRxksT5PBjpH",
+      "OfferSequence": 9009
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "20BC2012EEA7BB77053A7BD40636530D0DDACE25AD8CB70A24C126F03B892F0A",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5940
+    },
+    {
+     "label": "finish",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rp6aTJmW3nq1aKt3Jmuz4DPRxksT5PBjpH",
+      "OfferSequence": 9009
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "48C23FF63336FD30BD67AA3D2B029161F745E045FDE00D7CC2EC8C0A1E18EA9B",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5941
+    }
+   ],
+   "checks": [
+    {
+     "name": "cancel: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 5941",
+     "expected": 6000000000,
+     "actual": 6000000000,
+     "ok": true
+    },
+    {
+     "name": "owner's balance unchanged",
+     "expected": 199954894,
+     "actual": 199954894,
+     "ok": true
+    },
+    {
+     "name": "owner's object count fell by one",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "escrow removed from the ledger",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-one_drop_post",
+   "title": "Smallest possible escrow (one drop) is burned",
+   "steps": [
+    {
+     "label": "finish",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rDqGA2GfveHypDguQ1KXrJzYymFZmKxEsF",
+      "OfferSequence": 9011
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "413EDCEF6BF6173D9670CDEE0A3DB41D289B6FFF6C5A388BAC8D4936DEF3F544",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5942
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 5942",
+     "expected": 1,
+     "actual": 1,
+     "ok": true
+    },
+    {
+     "name": "owner's balance unchanged",
+     "expected": 199987439,
+     "actual": 199987439,
+     "ok": true
+    },
+    {
+     "name": "owner's object count fell by one",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "escrow removed from the ledger",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-unlocked_post",
+   "title": "Escrow that had already unlocked before the amendment is burned too",
+   "steps": [
+    {
+     "label": "finish",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rGKHDyj4L6pc7DzRB6LWCR4YfZfzXj2Bdh",
+      "OfferSequence": 9012
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "2264980627B706A28C9C0C4987CD2AC2B33A564C51D76CF8DE6D82C0E8468648",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5943
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 5943",
+     "expected": 8000000000,
+     "actual": 8000000000,
+     "ok": true
+    },
+    {
+     "name": "owner's balance unchanged",
+     "expected": 203080304,
+     "actual": 203080304,
+     "ok": true
+    },
+    {
+     "name": "owner's object count fell by one",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "escrow removed from the ledger",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-double_finish_post",
+   "title": "An escrow can only be burned once",
+   "steps": [
+    {
+     "label": "finish",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+      "OfferSequence": 9013
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "5EC904D3D13B956287850332A427525DD4808464A07403A7CB640AF667494A8E",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5944
+    },
+    {
+     "label": "second finish",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rHGfmgv54kpc3QCZGRXEQKUhLPndbasbQr",
+      "OfferSequence": 9013
+     },
+     "expected": "tecNO_TARGET",
+     "result": "tecNO_TARGET",
+     "hash": "36955756830424A41C2ADBD98C8C9921D2194B7E57CDED59DDD22350FE1F27AD",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5945
+    }
+   ],
+   "checks": [
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 5944",
+     "expected": 9000000000,
+     "actual": 9000000000,
+     "ok": true
+    },
+    {
+     "name": "owner's balance unchanged",
+     "expected": 200874844,
+     "actual": 200874844,
+     "ok": true
+    },
+    {
+     "name": "owner's object count fell by one",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "escrow removed from the ledger",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "name": "second finish: result",
+     "expected": "tecNO_TARGET",
+     "actual": "tecNO_TARGET",
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-real-first",
+   "title": "A copy of a real main-network escrow is burned",
+   "steps": [
+    {
+     "label": "cancel",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCancel",
+      "Owner": "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp",
+      "OfferSequence": 38
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "C6683ECB871E6B3D7EDAA2558F9101F6869CD702F506056C6F223C874FBDE6F8",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5946
+    },
+    {
+     "label": "finish",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "r9UUEXn3cx2seufBkDa8F86usfjWM6HiYp",
+      "OfferSequence": 38
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "18680E84C9DF638EA9B350770AD6E5D9267C89EA51B2595A33A60B3CC7BF4B60",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5947
+    }
+   ],
+   "checks": [
+    {
+     "name": "cancel: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: drops destroyed beyond fees in ledger 5947",
+     "expected": 500000000000000,
+     "actual": 500000000000000,
+     "ok": true
+    },
+    {
+     "name": "owner's balance unchanged",
+     "expected": 500000219727555,
+     "actual": 500000219727555,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-ordinary-finish",
+   "title": "Ordinary escrow: locked until its time, then delivered",
+   "steps": [
+    {
+     "label": "create",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCreate",
+      "Destination": "rMHuFw9G5U5UdfQNjUq7cgwrb86vCQYQtn",
+      "Amount": "50000000",
+      "FinishAfter": 848455349
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "E520FBAFF248A3698638978CE95A6F70E828481A0460FDC29A506B65F2CC567F",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5948
+    },
+    {
+     "label": "finish while locked",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 29
+     },
+     "expected": "tecNO_PERMISSION",
+     "result": "tecNO_PERMISSION",
+     "hash": "03C9A76CC36F55A8E3CA5266BF7E5F87F372FB5E18A123CDD406DF8915BDD498",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5949
+    },
+    {
+     "label": "finish after its time",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 29
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "8212B8BD9CA9F9B4DBC49CA668363535D6788E4BB96FB7F6B6CFA592975F3988",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5961
+    }
+   ],
+   "checks": [
+    {
+     "name": "create: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish while locked: result",
+     "expected": "tecNO_PERMISSION",
+     "actual": "tecNO_PERMISSION",
+     "ok": true
+    },
+    {
+     "name": "finish after its time: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "destination received the escrow",
+     "expected": 1000169999960,
+     "actual": 1000169999960,
+     "ok": true
+    },
+    {
+     "name": "ordinary finish: drops destroyed beyond fees in ledger 5961",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-ordinary-cancel",
+   "title": "Ordinary escrow: returned to its owner on cancel",
+   "steps": [
+    {
+     "label": "create",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCreate",
+      "Destination": "rMHuFw9G5U5UdfQNjUq7cgwrb86vCQYQtn",
+      "Amount": "60000000",
+      "FinishAfter": 848455381,
+      "CancelAfter": 848455391
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "AC9530016582657A5EEAB43581D8DF2A0C7064184CD5A5AF0F6A5681381D0365",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5962
+    },
+    {
+     "label": "cancel after its cancel time",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowCancel",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 30
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "B25C599CDA8344511E003421AE7AB208782B8C69F0D0FF0B02726DA0BA52CC34",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5975
+    }
+   ],
+   "checks": [
+    {
+     "name": "create: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "cancel after its cancel time: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "owner got the escrow back",
+     "expected": 999749989720,
+     "actual": 999749989720,
+     "ok": true
+    },
+    {
+     "name": "ordinary cancel: drops destroyed beyond fees in ledger 5975",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-ordinary-condition",
+   "title": "Ordinary conditional escrow: delivered with the fulfilment",
+   "steps": [
+    {
+     "label": "create",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCreate",
+      "Destination": "rMHuFw9G5U5UdfQNjUq7cgwrb86vCQYQtn",
+      "Amount": "70000000",
+      "Condition": "A0258020E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855810100",
+      "CancelAfter": 848459005
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "A3162B09D13FB9BD2278CD08284D1C6C649D2321C933A2CB2B2B63396643A1F0",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5976
+    },
+    {
+     "label": "finish without the fulfilment",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 31
+     },
+     "expected": "tecCRYPTOCONDITION_ERROR",
+     "result": "tecCRYPTOCONDITION_ERROR",
+     "hash": "A1AF9430688CA905F8C855E848C0FF633A32EBFDCE1B5681522999F7B0FC5A71",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5977
+    },
+    {
+     "label": "finish with the fulfilment",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 31,
+      "Condition": "A0258020E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855810100",
+      "Fulfillment": "A0028000"
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "50BA4B60B1975826F2AAFF7E4052F983454CFF7B94F14327F7EA0E4D27D53EB3",
+     "applied": true,
+     "fee": 5000,
+     "ledger": 5978
+    }
+   ],
+   "checks": [
+    {
+     "name": "create: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish without the fulfilment: result",
+     "expected": "tecCRYPTOCONDITION_ERROR",
+     "actual": "tecCRYPTOCONDITION_ERROR",
+     "ok": true
+    },
+    {
+     "name": "finish with the fulfilment: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "destination received the escrow",
+     "expected": 1000239999960,
+     "actual": 1000239999960,
+     "ok": true
+    },
+    {
+     "name": "conditional finish: drops destroyed beyond fees in ledger 5978",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "post",
+   "id": "post-pays-listed",
+   "title": "Ordinary escrow that pays a listed wallet: delivered, not burned",
+   "steps": [
+    {
+     "label": "create",
+     "signer": "alice",
+     "tx": {
+      "TransactionType": "EscrowCreate",
+      "Destination": "rw2hzLZgiQ9q62KCuaTWuFHWfiX7JWg3wY",
+      "Amount": "80000000",
+      "FinishAfter": 848455434
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "13999B51D0A5B6E34C426D685B6F5FD9F290E3A1ED9FEE15ADE0FC7242DA7159",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5979
+    },
+    {
+     "label": "finish",
+     "signer": "bob",
+     "tx": {
+      "TransactionType": "EscrowFinish",
+      "Owner": "rDtjeuUaQsWyovDBiHwcBhuPW5h9WnAg4f",
+      "OfferSequence": 32
+     },
+     "expected": "tesSUCCESS",
+     "result": "tesSUCCESS",
+     "hash": "0C5B95762C59808B36EC6E434C0DA3318190FEC291EA387071706D11CC4F6564",
+     "applied": true,
+     "fee": 10,
+     "ledger": 5987
+    }
+   ],
+   "checks": [
+    {
+     "name": "create: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "finish: result",
+     "expected": "tesSUCCESS",
+     "actual": "tesSUCCESS",
+     "ok": true
+    },
+    {
+     "name": "listed wallet received the escrow",
+     "expected": 418050424,
+     "actual": 418050424,
+     "ok": true
+    },
+    {
+     "name": "finish to a listed wallet: drops destroyed beyond fees in ledger 5987",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "pass": true
+  },
+  {
+   "phase": "burnall",
+   "id": "burnall-all-real",
+   "title": "Every remaining copy of a real escrow is burned",
+   "steps": [
+    {
+     "label": "finish 98 escrows",
+     "outcomes": {
+      "tesSUCCESS": 98
+     },
+     "ledgers": [
+      5989,
+      5991,
+      5993,
+      5995,
+      5997,
+      5999,
+      6001,
+      6002,
+      6003
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "name": "escrows finished",
+     "expected": {
+      "tesSUCCESS": 98
+     },
+     "actual": {
+      "tesSUCCESS": 98
+     },
+     "ok": true
+    },
+    {
+     "name": "drops destroyed beyond fees",
+     "expected": 30600000000000000,
+     "actual": 30600000000000000,
+     "ok": true
+    },
+    {
+     "name": "real escrows left",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "supply_before": 99499955999940819,
+   "supply_after": 68899955999939729,
+   "pass": true
+  },
+  {
+   "phase": "burnall",
+   "id": "burnall-audit",
+   "title": "Whole-ledger audit after the burns",
+   "steps": [],
+   "checks": [
+    {
+     "name": "supply equals every balance plus every escrow (ledger 6003)",
+     "expected": 68899955999939729,
+     "actual": 68899955999939729,
+     "ok": true
+    },
+    {
+     "name": "escrows still owned by listed wallets",
+     "expected": 0,
+     "actual": 0,
+     "ok": true
+    },
+    {
+     "name": "all 35 validators agree on that ledger",
+     "expected": 1,
+     "actual": 1,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "audit_ledger": 6003,
+   "ledger_hash": "816FFD25BA77D4BAE44B4CB7206436B6C2D89D3F5990F882F6C17DF7A625DAB9",
+   "supply_start": 100000000000000000,
+   "supply_now": 68899955999939729,
+   "supply_removed": 31100044000060271,
+   "escrows_left": 0,
+   "pass": true
+  },
+  {
+   "phase": "restart",
+   "id": "restart-wiped-after",
+   "title": "A validator restarted with empty databases, after the burns, catches up",
+   "steps": [],
+   "checks": [
+    {
+     "name": "server state is full, validating or proposing",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "name": "hash of ledger 6013 matches validator 1",
+     "expected": "B2A789CE3FC0C835657A99E9E11C90C39FC63F196485F06D5BB1B644674EEF8F",
+     "actual": "B2A789CE3FC0C835657A99E9E11C90C39FC63F196485F06D5BB1B644674EEF8F",
+     "ok": true
+    },
+    {
+     "name": "total XRP matches validator 1",
+     "expected": "68899955999939669",
+     "actual": "68899955999939669",
+     "ok": true
+    },
+    {
+     "name": "amendment enabled, as on validator 1",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    }
+   ],
+   "feature_enabled": true,
+   "validator": 10,
+   "seconds_to_catch_up": 5,
+   "ledger": 6013,
+   "pass": true
+  }
+ ],
+ "events": [
+  {
+   "event": "validators 1 to 28 vote yes",
+   "ledger": 204,
+   "yes_votes": 28,
+   "validators_asked": 35,
+   "close_time": 848438010,
+   "feature": {
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": false,
+    "v2": false,
+    "v3": false,
+    "v4": false,
+    "v5": false,
+    "v6": false,
+    "v7": false,
+    "v8": false,
+    "v9": false,
+    "v10": false,
+    "v11": false,
+    "v12": false,
+    "v13": false,
+    "v14": false,
+    "v15": false,
+    "v16": false,
+    "v17": false,
+    "v18": false,
+    "v19": false,
+    "v20": false,
+    "v21": false,
+    "v22": false,
+    "v23": false,
+    "v24": false,
+    "v25": false,
+    "v26": false,
+    "v27": false,
+    "v28": false,
+    "v29": true,
+    "v30": true,
+    "v31": true,
+    "v32": true,
+    "v33": true,
+    "v34": true,
+    "v35": true
+   }
+  },
+  {
+   "event": "pre phase",
+   "ledger": 204,
+   "feature": {
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   }
+  },
+  {
+   "event": "vote count at ledger 257",
+   "ledger": 258,
+   "yes_votes": 28,
+   "validators_asked": 35,
+   "close_time": 848438161,
+   "feature": {
+    "count": 28,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": false,
+    "v2": false,
+    "v3": false,
+    "v4": false,
+    "v5": false,
+    "v6": false,
+    "v7": false,
+    "v8": false,
+    "v9": false,
+    "v10": false,
+    "v11": false,
+    "v12": false,
+    "v13": false,
+    "v14": false,
+    "v15": false,
+    "v16": false,
+    "v17": false,
+    "v18": false,
+    "v19": false,
+    "v20": false,
+    "v21": false,
+    "v22": false,
+    "v23": false,
+    "v24": false,
+    "v25": false,
+    "v26": false,
+    "v27": false,
+    "v28": false,
+    "v29": true,
+    "v30": true,
+    "v31": true,
+    "v32": true,
+    "v33": true,
+    "v34": true,
+    "v35": true
+   }
+  },
+  {
+   "event": "validator 29 votes yes",
+   "ledger": 258,
+   "yes_votes": 29,
+   "validators_asked": 35,
+   "close_time": 848438161,
+   "feature": {
+    "count": 28,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": false,
+    "v2": false,
+    "v3": false,
+    "v4": false,
+    "v5": false,
+    "v6": false,
+    "v7": false,
+    "v8": false,
+    "v9": false,
+    "v10": false,
+    "v11": false,
+    "v12": false,
+    "v13": false,
+    "v14": false,
+    "v15": false,
+    "v16": false,
+    "v17": false,
+    "v18": false,
+    "v19": false,
+    "v20": false,
+    "v21": false,
+    "v22": false,
+    "v23": false,
+    "v24": false,
+    "v25": false,
+    "v26": false,
+    "v27": false,
+    "v28": false,
+    "v29": false,
+    "v30": true,
+    "v31": true,
+    "v32": true,
+    "v33": true,
+    "v34": true,
+    "v35": true
+   }
+  },
+  {
+   "event": "vote count at ledger 513",
+   "ledger": 514,
+   "yes_votes": 29,
+   "validators_asked": 35,
+   "close_time": 848438931,
+   "feature": {
+    "count": 29,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": false,
+    "v2": false,
+    "v3": false,
+    "v4": false,
+    "v5": false,
+    "v6": false,
+    "v7": false,
+    "v8": false,
+    "v9": false,
+    "v10": false,
+    "v11": false,
+    "v12": false,
+    "v13": false,
+    "v14": false,
+    "v15": false,
+    "v16": false,
+    "v17": false,
+    "v18": false,
+    "v19": false,
+    "v20": false,
+    "v21": false,
+    "v22": false,
+    "v23": false,
+    "v24": false,
+    "v25": false,
+    "v26": false,
+    "v27": false,
+    "v28": false,
+    "v29": false,
+    "v30": true,
+    "v31": true,
+    "v32": true,
+    "v33": true,
+    "v34": true,
+    "v35": true
+   }
+  },
+  {
+   "event": "validator 29 votes no again",
+   "ledger": 514,
+   "yes_votes": 28,
+   "validators_asked": 35,
+   "close_time": 848438931,
+   "feature": {
+    "count": 29,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": false,
+    "v2": false,
+    "v3": false,
+    "v4": false,
+    "v5": false,
+    "v6": false,
+    "v7": false,
+    "v8": false,
+    "v9": false,
+    "v10": false,
+    "v11": false,
+    "v12": false,
+    "v13": false,
+    "v14": false,
+    "v15": false,
+    "v16": false,
+    "v17": false,
+    "v18": false,
+    "v19": false,
+    "v20": false,
+    "v21": false,
+    "v22": false,
+    "v23": false,
+    "v24": false,
+    "v25": false,
+    "v26": false,
+    "v27": false,
+    "v28": false,
+    "v29": true,
+    "v30": true,
+    "v31": true,
+    "v32": true,
+    "v33": true,
+    "v34": true,
+    "v35": true
+   }
+  },
+  {
+   "event": "vote count at ledger 769",
+   "ledger": 770,
+   "yes_votes": 28,
+   "validators_asked": 35,
+   "close_time": 848439702,
+   "feature": {
+    "count": 28,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": false,
+    "v2": false,
+    "v3": false,
+    "v4": false,
+    "v5": false,
+    "v6": false,
+    "v7": false,
+    "v8": false,
+    "v9": false,
+    "v10": false,
+    "v11": false,
+    "v12": false,
+    "v13": false,
+    "v14": false,
+    "v15": false,
+    "v16": false,
+    "v17": false,
+    "v18": false,
+    "v19": false,
+    "v20": false,
+    "v21": false,
+    "v22": false,
+    "v23": false,
+    "v24": false,
+    "v25": false,
+    "v26": false,
+    "v27": false,
+    "v28": false,
+    "v29": true,
+    "v30": true,
+    "v31": true,
+    "v32": true,
+    "v33": true,
+    "v34": true,
+    "v35": true
+   }
+  },
+  {
+   "event": "validators 29 to 33 vote yes",
+   "ledger": 770,
+   "yes_votes": 33,
+   "validators_asked": 35,
+   "close_time": 848439702,
+   "feature": {
+    "count": 28,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": false,
+    "v2": false,
+    "v3": false,
+    "v4": false,
+    "v5": false,
+    "v6": false,
+    "v7": false,
+    "v8": false,
+    "v9": false,
+    "v10": false,
+    "v11": false,
+    "v12": false,
+    "v13": false,
+    "v14": false,
+    "v15": false,
+    "v16": false,
+    "v17": false,
+    "v18": false,
+    "v19": false,
+    "v20": false,
+    "v21": false,
+    "v22": false,
+    "v23": false,
+    "v24": false,
+    "v25": false,
+    "v26": false,
+    "v27": false,
+    "v28": false,
+    "v29": false,
+    "v30": false,
+    "v31": false,
+    "v32": false,
+    "v33": false,
+    "v34": true,
+    "v35": true
+   }
+  },
+  {
+   "event": "vote count at ledger 1025",
+   "ledger": 1026,
+   "yes_votes": 33,
+   "validators_asked": 35,
+   "close_time": 848440472,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": false,
+    "v2": false,
+    "v3": false,
+    "v4": false,
+    "v5": false,
+    "v6": false,
+    "v7": false,
+    "v8": false,
+    "v9": false,
+    "v10": false,
+    "v11": false,
+    "v12": false,
+    "v13": false,
+    "v14": false,
+    "v15": false,
+    "v16": false,
+    "v17": false,
+    "v18": false,
+    "v19": false,
+    "v20": false,
+    "v21": false,
+    "v22": false,
+    "v23": false,
+    "v24": false,
+    "v25": false,
+    "v26": false,
+    "v27": false,
+    "v28": false,
+    "v29": false,
+    "v30": false,
+    "v31": false,
+    "v32": false,
+    "v33": false,
+    "v34": true,
+    "v35": true
+   }
+  },
+  {
+   "event": "pending phase",
+   "ledger": 1026,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   }
+  },
+  {
+   "event": "validator 34 stopped",
+   "ledger": 1101,
+   "yes_votes": 33,
+   "validators_asked": 34,
+   "close_time": 848440702,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": false,
+    "v2": false,
+    "v3": false,
+    "v4": false,
+    "v5": false,
+    "v6": false,
+    "v7": false,
+    "v8": false,
+    "v9": false,
+    "v10": false,
+    "v11": false,
+    "v12": false,
+    "v13": false,
+    "v14": false,
+    "v15": false,
+    "v16": false,
+    "v17": false,
+    "v18": false,
+    "v19": false,
+    "v20": false,
+    "v21": false,
+    "v22": false,
+    "v23": false,
+    "v24": false,
+    "v25": false,
+    "v26": false,
+    "v27": false,
+    "v28": false,
+    "v29": false,
+    "v30": false,
+    "v31": false,
+    "v32": false,
+    "v33": false,
+    "v35": true
+   }
+  },
+  {
+   "event": "validator 5 stopped",
+   "ledger": 1401,
+   "yes_votes": 32,
+   "validators_asked": 34,
+   "close_time": 848441610,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": false,
+    "v2": false,
+    "v3": false,
+    "v4": false,
+    "v6": false,
+    "v7": false,
+    "v8": false,
+    "v9": false,
+    "v10": false,
+    "v11": false,
+    "v12": false,
+    "v13": false,
+    "v14": false,
+    "v15": false,
+    "v16": false,
+    "v17": false,
+    "v18": false,
+    "v19": false,
+    "v20": false,
+    "v21": false,
+    "v22": false,
+    "v23": false,
+    "v24": false,
+    "v25": false,
+    "v26": false,
+    "v27": false,
+    "v28": false,
+    "v29": false,
+    "v30": false,
+    "v31": false,
+    "v32": false,
+    "v33": false,
+    "v34": true,
+    "v35": true
+   }
+  },
+  {
+   "event": "majority still held",
+   "ledger": 1550,
+   "close_time": 848442060,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "majority_since": 848440470
+  },
+  {
+   "event": "majority still held",
+   "ledger": 2147,
+   "close_time": 848443860,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "majority_since": 848440470
+  },
+  {
+   "event": "majority still held",
+   "ledger": 2744,
+   "close_time": 848445660,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "majority_since": 848440470
+  },
+  {
+   "event": "majority still held",
+   "ledger": 3341,
+   "close_time": 848447460,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "majority_since": 848440470
+  },
+  {
+   "event": "majority still held",
+   "ledger": 3938,
+   "close_time": 848449260,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "majority_since": 848440470
+  },
+  {
+   "event": "majority still held",
+   "ledger": 4535,
+   "close_time": 848451060,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "majority_since": 848440470
+  },
+  {
+   "event": "majority still held",
+   "ledger": 5132,
+   "close_time": 848452861,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "majority_since": 848440470
+  },
+  {
+   "event": "majority still held",
+   "ledger": 5729,
+   "close_time": 848454661,
+   "feature": {
+    "count": 33,
+    "enabled": false,
+    "name": "EscrowBurn",
+    "supported": true,
+    "threshold": 28,
+    "validations": 35,
+    "vetoed": false,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "majority_since": 848440470
+  },
+  {
+   "event": "amendment enabled",
+   "ledger": 5927,
+   "yes_votes": 0,
+   "validators_asked": 35,
+   "close_time": 848455260,
+   "feature": {
+    "enabled": true,
+    "name": "EscrowBurn",
+    "supported": true,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": null,
+    "v2": null,
+    "v3": null,
+    "v4": null,
+    "v5": null,
+    "v6": null,
+    "v7": null,
+    "v8": null,
+    "v9": null,
+    "v10": null,
+    "v11": null,
+    "v12": null,
+    "v13": null,
+    "v14": null,
+    "v15": null,
+    "v16": null,
+    "v17": null,
+    "v18": null,
+    "v19": null,
+    "v20": null,
+    "v21": null,
+    "v22": null,
+    "v23": null,
+    "v24": null,
+    "v25": null,
+    "v26": null,
+    "v27": null,
+    "v28": null,
+    "v29": null,
+    "v30": null,
+    "v31": null,
+    "v32": null,
+    "v33": null,
+    "v34": null,
+    "v35": null
+   }
+  },
+  {
+   "event": "post phase",
+   "ledger": 5927,
+   "feature": {
+    "enabled": true,
+    "name": "EscrowBurn",
+    "supported": true,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   }
+  },
+  {
+   "event": "final",
+   "ledger": 6003,
+   "total_coins": 68899955999939729,
+   "feature": {
+    "enabled": true,
+    "name": "EscrowBurn",
+    "supported": true,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   }
+  },
+  {
+   "event": "end",
+   "ledger": 6013,
+   "yes_votes": 0,
+   "validators_asked": 35,
+   "close_time": 848455520,
+   "feature": {
+    "enabled": true,
+    "name": "EscrowBurn",
+    "supported": true,
+    "id": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90"
+   },
+   "vetoed": {
+    "v1": null,
+    "v2": null,
+    "v3": null,
+    "v4": null,
+    "v5": null,
+    "v6": null,
+    "v7": null,
+    "v8": null,
+    "v9": null,
+    "v10": null,
+    "v11": null,
+    "v12": null,
+    "v13": null,
+    "v14": null,
+    "v15": null,
+    "v16": null,
+    "v17": null,
+    "v18": null,
+    "v19": null,
+    "v20": null,
+    "v21": null,
+    "v22": null,
+    "v23": null,
+    "v24": null,
+    "v25": null,
+    "v26": null,
+    "v27": null,
+    "v28": null,
+    "v29": null,
+    "v30": null,
+    "v31": null,
+    "v32": null,
+    "v33": null,
+    "v34": null,
+    "v35": null
+   }
+  }
+ ],
+ "amendment_history": [
+  {
+   "ledger": 513,
+   "close_time": 848438930,
+   "amendment": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90",
+   "what": "got majority",
+   "hash": "5EBBF14308E84A390E669C62C645B806390A45FA9D67B77627DDA89631672343"
+  },
+  {
+   "ledger": 769,
+   "close_time": 848439701,
+   "amendment": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90",
+   "what": "lost majority",
+   "hash": "9DB101DE8C41891351F34C052F9439D688D256332D37BC72A15C83A09761D63F"
+  },
+  {
+   "ledger": 1025,
+   "close_time": 848440471,
+   "amendment": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90",
+   "what": "got majority",
+   "hash": "B4309403383A97533F88515D02B669611ABF4CC203D5B1225FC7EA9A6F402E2B"
+  },
+  {
+   "ledger": 5889,
+   "close_time": 848455142,
+   "amendment": "9D9C14A970E6755255C22856C527738F03177EC637D80DDC144C04B65C00BF90",
+   "what": "enabled",
+   "hash": "F011341A87ECA313FFCD206A16160D37FB36CDBDA8A625C2A92A72B27B0B1921"
+  }
+ ],
+ "logs": {
+  "validators": 35,
+  "invariant_failures": 0,
+  "fatal": 0,
+  "errors": 0
+ }
+}

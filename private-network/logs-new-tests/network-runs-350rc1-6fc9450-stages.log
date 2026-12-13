@@ -1,0 +1,70 @@
+##### listed
+stage listed started 2026-11-25_16:19:25 UTC; drive C: free 5567 MB; memory available 7221 MB
+rippled/.build/xrpld: xrpld version 3.5.0-rc1+escrowburn.6fc9450, sha256 153a85ac6b3ad865bbe50874e3273c956d8aa5d275497acad2deddc7cfc12a44
+5 validators; validator 1 dials: 2 3 4 5 
+stage ended 2026-11-25_17:16:13 UTC with exit 0; drive C: free 5564 MB; xrpld still running: 0
+all 5 logs together: 0 invariant failures, 0 fatal, 0 errors
+cases passed: 58 of 58
+##### listed exit 0
+##### mixed
+stage mixed started 2026-11-25_17:16:33 UTC; drive C: free 5563 MB; memory available 7237 MB
+rippled-base/.build/xrpld: xrpld version 3.5.0-rc1+escrowburn.6fc9450, sha256 3dea28ca5057c90f7954c7165289c8c0b5bd140ab060bb3d19d1404f51e7077e
+xrpld-341: xrpld version 3.4.1, sha256 4576423849d0d4e94c9a8dc7e47d4597b40c8643b8d8df9e8ec974d99896a0f4
+xrpld-350rc1: xrpld version 3.5.0-rc1, sha256 d56d3ecacf559f0bbbf62bc32a1b3c39574ff55abb49a1d0a074bec3c19d15cf
+10 validators and 1 more server(s); validator 1 dials: 2 3 4 5 8 9 10 11 
+stage ended 2026-11-25_18:05:59 UTC with exit 0; drive C: free 5563 MB; xrpld still running: 0
+cases passed: 46 of 46
+##### mixed exit 0
+##### mixed-same
+stage mixed-same started 2026-11-25_18:06:19 UTC; drive C: free 5562 MB; memory available 7251 MB
+rippled-base/.build/xrpld: xrpld version 3.5.0-rc1+escrowburn.6fc9450, sha256 3dea28ca5057c90f7954c7165289c8c0b5bd140ab060bb3d19d1404f51e7077e
+xrpld-350rc1: xrpld version 3.5.0-rc1, sha256 d56d3ecacf559f0bbbf62bc32a1b3c39574ff55abb49a1d0a074bec3c19d15cf
+xrpld-341: xrpld version 3.4.1, sha256 4576423849d0d4e94c9a8dc7e47d4597b40c8643b8d8df9e8ec974d99896a0f4
+10 validators and 1 more server(s); validator 1 dials: 2 3 4 5 8 9 10 11 
+stage ended 2026-11-25_18:55:24 UTC with exit 0; drive C: free 5646 MB; xrpld still running: 0
+cases passed: 46 of 46
+##### mixed-same exit 0
+##### random
+stage random started 2026-11-25_18:55:44 UTC; drive C: free 5645 MB; memory available 7252 MB
+rippled-base/.build/xrpld: xrpld version 3.5.0-rc1+escrowburn.6fc9450, sha256 3dea28ca5057c90f7954c7165289c8c0b5bd140ab060bb3d19d1404f51e7077e
+xrpld-350rc1: xrpld version 3.5.0-rc1, sha256 d56d3ecacf559f0bbbf62bc32a1b3c39574ff55abb49a1d0a074bec3c19d15cf
+xrpld-341: xrpld version 3.4.1, sha256 4576423849d0d4e94c9a8dc7e47d4597b40c8643b8d8df9e8ec974d99896a0f4
+stage ended 2026-11-25_20:08:00 UTC with exit 0; drive C: free 5354 MB; xrpld still running: 0
+   log: 0 invariant failures, 0 fatal, 0 errors
+   log: 0 invariant failures, 0 fatal, 0 errors
+   log: 0 invariant failures, 0 fatal, 0 errors
+   log: 0 invariant failures, 0 fatal, 0 errors
+   log: 0 invariant failures, 0 fatal, 0 errors
+   log: 0 invariant failures, 0 fatal, 0 errors
+runs 400, transactions 600341, failed runs 0, seeds compared between builds 100, seeds that differ 0 -> PASS
+all server logs together: 0 invariant failures, 0 fatal, 0 errors
+##### random exit 0
+##### randnet-burn
+stage randnet-burn started 2026-11-25_20:08:20 UTC; drive C: free 5354 MB; memory available 7240 MB
+rippled/.build/xrpld: xrpld version 3.5.0-rc1+escrowburn.6fc9450, sha256 153a85ac6b3ad865bbe50874e3273c956d8aa5d275497acad2deddc7cfc12a44
+5 validators; validator 1 dials: 2 3 4 5 
+stage ended 2026-11-25_22:09:44 UTC with exit 0; drive C: free 4867 MB; xrpld still running: 0
+RESULT: PASS - 26960 transactions, 0 mismatches, 0 audit problems
+##### randnet-burn exit 0
+##### randnet-plain
+stage randnet-plain started 2026-11-25_22:10:04 UTC; drive C: free 4867 MB; memory available 7246 MB
+rippled-base/.build/xrpld: xrpld version 3.5.0-rc1+escrowburn.6fc9450, sha256 3dea28ca5057c90f7954c7165289c8c0b5bd140ab060bb3d19d1404f51e7077e
+xrpld-350rc1: xrpld version 3.5.0-rc1, sha256 d56d3ecacf559f0bbbf62bc32a1b3c39574ff55abb49a1d0a074bec3c19d15cf
+xrpld-341: xrpld version 3.4.1, sha256 4576423849d0d4e94c9a8dc7e47d4597b40c8643b8d8df9e8ec974d99896a0f4
+6 validators; validator 1 dials: 2 3 4 5 6 
+stage ended 2026-11-25_22:57:24 UTC with exit 0; drive C: free 4611 MB; xrpld still running: 0
+RESULT: PASS - 9530 transactions, 0 mismatches, 0 audit problems
+##### randnet-plain exit 0
+##### run35
+stage run35 started 2026-11-25_22:57:44 UTC; drive C: free 4611 MB; memory available 7241 MB
+rippled/.build/xrpld: xrpld version 3.5.0-rc1+escrowburn.6fc9450, sha256 153a85ac6b3ad865bbe50874e3273c956d8aa5d275497acad2deddc7cfc12a44
+35 validators; validator 1 dials: 2 3 4 5 32 33 34 35 
+##### run35
+stage run35 started 2026-11-27_15:35:27 UTC; drive C: free 5172 MB; memory available 7146 MB
+rippled/.build/xrpld: xrpld version 3.5.0-rc1+escrowburn.6fc9450, sha256 153a85ac6b3ad865bbe50874e3273c956d8aa5d275497acad2deddc7cfc12a44
+35 validators; validator 1 dials: 2 3 4 5 32 33 34 35 
+stage ended 2026-11-27_20:29:26 UTC with exit 0; drive C: free 2062 MB; xrpld still running: 18
+all 35 logs together: 0 invariant failures, 0 fatal, 20 errors
+cases passed: 38 of 38
+##### run35 exit 0
+##### chain ended 2026-11-27_20:29:46 UTC

@@ -1,0 +1,3393 @@
+        -:    0:Source:~/xrpburn/rippled/src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp
+        -:    0:Graph:~/xrpburn/san/obj/src_libxrpl_tx_transactors_escrow_EscrowFinish.cpp.gcno
+        -:    0:Data:~/xrpburn/san/obj/src_libxrpl_tx_transactors_escrow_EscrowFinish.cpp.gcda
+        -:    0:Runs:1
+        -:    1:#include <xrpl/tx/transactors/escrow/EscrowFinish.h>
+        -:    2:
+        -:    3:#include <xrpl/basics/Log.h>
+        -:    4:#include <xrpl/basics/Slice.h>
+        -:    5:#include <xrpl/basics/chrono.h>
+        -:    6:#include <xrpl/conditions/Condition.h>
+        -:    7:#include <xrpl/conditions/Fulfillment.h>
+        -:    8:#include <xrpl/core/HashRouter.h>
+        -:    9:#include <xrpl/ledger/ApplyView.h>
+        -:   10:#include <xrpl/ledger/ReadView.h>
+        -:   11:#include <xrpl/ledger/View.h>
+        -:   12:#include <xrpl/ledger/entries/EscrowEntry.h>
+        -:   13:#include <xrpl/ledger/helpers/AccountRootHelpers.h>
+        -:   14:#include <xrpl/ledger/helpers/CredentialHelpers.h>
+        -:   15:#include <xrpl/ledger/helpers/EscrowHelpers.h>
+        -:   16:#include <xrpl/protocol/AccountID.h>
+        -:   17:#include <xrpl/protocol/BurnedEscrowAccounts.h>
+        -:   18:#include <xrpl/protocol/Concepts.h>
+        -:   19:#include <xrpl/protocol/Feature.h>
+        -:   20:#include <xrpl/protocol/Fees.h>
+        -:   21:#include <xrpl/protocol/Indexes.h>
+        -:   22:#include <xrpl/protocol/Rate.h>
+        -:   23:#include <xrpl/protocol/SField.h>
+        -:   24:#include <xrpl/protocol/STAmount.h>
+        -:   25:#include <xrpl/protocol/STLedgerEntry.h>
+        -:   26:#include <xrpl/protocol/STTx.h>
+        -:   27:#include <xrpl/protocol/SeqProxy.h>
+        -:   28:#include <xrpl/protocol/TER.h>
+        -:   29:#include <xrpl/protocol/XRPAmount.h>
+        -:   30:#include <xrpl/tx/ApplyContext.h>
+        -:   31:#include <xrpl/tx/Transactor.h>
+        -:   32:
+        -:   33:#include <cstdint>
+        -:   34:#include <optional>
+        -:   35:#include <system_error>
+        -:   36:#include <variant>
+        -:   37:
+        -:   38:namespace xrpl {
+        -:   39:
+        -:   40:// During an EscrowFinish, the transaction must specify both
+        -:   41:// a condition and a fulfillment. We track whether that
+        -:   42:// fulfillment matches and validates the condition.
+        -:   43:constexpr HashRouterFlags kSfCfInvalid = HashRouterFlags::PRIVATE5;
+        -:   44:constexpr HashRouterFlags kSfCfValid = HashRouterFlags::PRIVATE6;
+        -:   45:
+        -:   46://------------------------------------------------------------------------------
+        -:   47:
+        -:   48:static bool
+function _ZN4xrplL14checkConditionENS_5SliceES0_ called 231 returned 100% blocks executed 78%
+      231:   49:checkCondition(Slice f, Slice c)
+        -:   50:{
+        -:   51:    using namespace xrpl::cryptoconditions;
+        -:   52:
+      231:   53:    std::error_code ec;
+call    0 returned 231
+call    1 returned 231
+        -:   54:
+      231:   55:    auto const condition = Condition::deserialize(c, ec);
+call    0 returned 231
+call    1 returned 231
+branch  2 taken 231 (fallthrough)
+branch  3 taken 0 (throw)
+      231:   56:    if (!condition)
+call    0 returned 231
+branch  1 taken 50 (fallthrough)
+branch  2 taken 181
+       50:   57:        return false;
+        -:   58:
+      181:   59:    auto const fulfillment = Fulfillment::deserialize(f, ec);
+call    0 returned 181
+call    1 returned 181
+branch  2 taken 181 (fallthrough)
+branch  3 taken 0 (throw)
+      181:   60:    if (!fulfillment)
+call    0 returned 181
+branch  1 taken 60 (fallthrough)
+branch  2 taken 121
+       60:   61:        return false;
+        -:   62:
+      121:   63:    return validate(*fulfillment, *condition);
+call    0 returned 121
+call    1 returned 121
+call    2 returned 121
+call    3 returned 121
+call    4 returned 121
+branch  5 taken 121 (fallthrough)
+branch  6 taken 0 (throw)
+      231:   64:}
+call    0 returned 181
+call    1 returned 231
+call    2 never executed
+call    3 never executed
+        -:   65:
+        -:   66:bool
+function _ZN4xrpl12EscrowFinish18checkExtraFeaturesERKNS_16PreflightContextE called 2720 returned 100% blocks executed 100%
+     2720:   67:EscrowFinish::checkExtraFeatures(PreflightContext const& ctx)
+        -:   68:{
+     2720:   69:    if (ctx.tx.isFieldPresent(sfCredentialIDs) && !ctx.rules.enabled(featureCredentials))
+call    0 returned 2720
+call    1 returned 2720
+call    2 returned 2720
+call    3 returned 2720
+call    4 returned 2720
+call    5 returned 2720
+call    6 returned 2720
+call    7 returned 2720
+call    8 returned 2720
+call    9 returned 2720
+call   10 returned 2720
+call   11 returned 2720
+call   12 returned 2720
+call   13 returned 2720
+call   14 returned 2720
+call   15 returned 2720
+branch 16 taken 162 (fallthrough)
+branch 17 taken 2558
+call   18 returned 162
+call   19 returned 162
+call   20 returned 162
+call   21 returned 162
+call   22 returned 162
+call   23 returned 162
+call   24 returned 162
+branch 25 taken 5 (fallthrough)
+branch 26 taken 157
+branch 27 taken 5 (fallthrough)
+branch 28 taken 2715
+        5:   70:        return false;
+        -:   71:
+     2715:   72:    if (ctx.tx.isFieldPresent(sfGas) && !ctx.rules.enabled(featureSmartEscrow))
+call    0 returned 2715
+call    1 returned 2715
+call    2 returned 2715
+call    3 returned 2715
+call    4 returned 2715
+call    5 returned 2715
+call    6 returned 2715
+call    7 returned 2715
+call    8 returned 2715
+call    9 returned 2715
+call   10 returned 2715
+call   11 returned 2715
+call   12 returned 2715
+call   13 returned 2715
+call   14 returned 2715
+call   15 returned 2715
+branch 16 taken 26 (fallthrough)
+branch 17 taken 2689
+call   18 returned 26
+call   19 returned 26
+call   20 returned 26
+call   21 returned 26
+call   22 returned 26
+call   23 returned 26
+call   24 returned 26
+branch 25 taken 2 (fallthrough)
+branch 26 taken 24
+branch 27 taken 2 (fallthrough)
+branch 28 taken 2713
+        2:   73:        return false;
+        -:   74:
+     2713:   75:    return true;
+        -:   76:}
+        -:   77:
+        -:   78:NotTEC
+function _ZN4xrpl12EscrowFinish9preflightERKNS_16PreflightContextE called 2713 returned 100% blocks executed 85%
+     2713:   79:EscrowFinish::preflight(PreflightContext const& ctx)
+        -:   80:{
+     2713:   81:    auto const cb = ctx.tx[~sfCondition];
+call    0 returned 2713
+call    1 returned 2713
+call    2 returned 2713
+call    3 returned 2713
+call    4 returned 2713
+call    5 returned 2713
+call    6 returned 2713
+call    7 returned 2713
+call    8 returned 2713
+call    9 returned 2713
+call   10 returned 2713
+call   11 returned 2713
+call   12 returned 2713
+call   13 returned 2713
+call   14 returned 2713
+call   15 returned 2713
+call   16 returned 2713
+call   17 returned 2713
+branch 18 taken 2713 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 2713
+call   21 returned 2713
+branch 22 taken 2713 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 2713
+call   25 never executed
+     2713:   82:    auto const fb = ctx.tx[~sfFulfillment];
+call    0 returned 2713
+call    1 returned 2713
+call    2 returned 2713
+call    3 returned 2713
+call    4 returned 2713
+call    5 returned 2713
+call    6 returned 2713
+call    7 returned 2713
+call    8 returned 2713
+call    9 returned 2713
+call   10 returned 2713
+call   11 returned 2713
+call   12 returned 2713
+call   13 returned 2713
+call   14 returned 2713
+call   15 returned 2713
+call   16 returned 2713
+call   17 returned 2713
+branch 18 taken 2713 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 2713
+call   21 returned 2713
+branch 22 taken 2713 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 2713
+call   25 never executed
+        -:   83:
+        -:   84:    // If you specify a condition, then you must also specify
+        -:   85:    // a fulfillment.
+     2713:   86:    if (static_cast<bool>(cb) != static_cast<bool>(fb))
+call    0 returned 2713
+call    1 returned 2713
+branch  2 taken 10 (fallthrough)
+branch  3 taken 2703
+        -:   87:    {
+       10:   88:        JLOG(ctx.j.debug()) << "Condition != Fulfillment";
+call    0 returned 10
+call    1 returned 10
+call    2 returned 10
+call    3 returned 10
+call    4 returned 10
+call    5 returned 10
+branch  6 taken 10 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 10
+branch  9 taken 10 (fallthrough)
+branch 10 taken 0
+call   11 returned 10
+call   12 returned 10
+call   13 returned 10
+call   14 returned 10
+call   15 returned 10
+call   16 returned 10
+branch 17 taken 10 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 10
+call   20 returned 10
+call   21 returned 10
+call   22 never executed
+call   23 never executed
+call   24 never executed
+       10:   89:        return temMALFORMED;
+call    0 returned 10
+call    1 returned 10
+call    2 returned 10
+        -:   90:    }
+        -:   91:
+     2703:   92:    if (auto const allowance = ctx.tx[~sfGas]; allowance)
+call    0 returned 2703
+call    1 returned 2703
+call    2 returned 2703
+call    3 returned 2703
+call    4 returned 2703
+call    5 returned 2703
+call    6 returned 2703
+call    7 returned 2703
+call    8 returned 2703
+call    9 returned 2703
+call   10 returned 2703
+call   11 returned 2703
+call   12 returned 2703
+call   13 returned 2703
+call   14 returned 2703
+call   15 returned 2703
+call   16 returned 2703
+call   17 returned 2703
+branch 18 taken 2703 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 2703
+call   21 returned 2703
+branch 22 taken 2703 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 2703
+call   25 returned 2703
+branch 26 taken 24 (fallthrough)
+branch 27 taken 2679
+call   28 never executed
+        -:   93:    {
+        -:   94:        // Protocol ceiling only; `preflight` has no view.
+       24:   95:        if (*allowance == 0)
+call    0 returned 24
+call    1 returned 24
+branch  2 taken 1 (fallthrough)
+branch  3 taken 23
+        -:   96:        {
+        1:   97:            return temBAD_LIMIT;
+call    0 returned 1
+call    1 returned 1
+call    2 returned 1
+        -:   98:        }
+       23:   99:        if (*allowance > kMaxGasLimit)
+call    0 returned 23
+call    1 returned 23
+branch  2 taken 1 (fallthrough)
+branch  3 taken 22
+        -:  100:        {
+        1:  101:            JLOG(ctx.j.debug()) << "Gas too large: " << *allowance;
+call    0 returned 1
+call    1 returned 1
+call    2 returned 1
+call    3 returned 1
+call    4 returned 1
+call    5 returned 1
+branch  6 taken 1 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 1
+branch  9 taken 1 (fallthrough)
+branch 10 taken 0
+call   11 returned 1
+call   12 returned 1
+call   13 returned 1
+call   14 returned 1
+call   15 returned 1
+call   16 returned 1
+branch 17 taken 1 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 1
+call   20 returned 1
+call   21 returned 1
+branch 22 taken 1 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 1
+call   25 returned 1
+call   26 returned 1
+call   27 never executed
+call   28 never executed
+call   29 never executed
+call   30 never executed
+        1:  102:            return temBAD_LIMIT;
+call    0 returned 1
+call    1 returned 1
+call    2 returned 1
+        -:  103:        }
+        -:  104:    }
+        -:  105:
+     2701:  106:    return tesSUCCESS;
+call    0 returned 2701
+call    1 returned 2701
+call    2 returned 2701
+        -:  107:}
+        -:  108:
+        -:  109:NotTEC
+function _ZN4xrpl12EscrowFinish21preflightSigValidatedERKNS_16PreflightContextE called 2701 returned 100% blocks executed 86%
+     2701:  110:EscrowFinish::preflightSigValidated(PreflightContext const& ctx)
+        -:  111:{
+     2701:  112:    auto const cb = ctx.tx[~sfCondition];
+call    0 returned 2701
+call    1 returned 2701
+call    2 returned 2701
+call    3 returned 2701
+call    4 returned 2701
+call    5 returned 2701
+call    6 returned 2701
+call    7 returned 2701
+call    8 returned 2701
+call    9 returned 2701
+call   10 returned 2701
+call   11 returned 2701
+call   12 returned 2701
+call   13 returned 2701
+call   14 returned 2701
+call   15 returned 2701
+call   16 returned 2701
+call   17 returned 2701
+branch 18 taken 2701 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 2701
+call   21 returned 2701
+branch 22 taken 2701 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 2701
+call   25 never executed
+     2701:  113:    auto const fb = ctx.tx[~sfFulfillment];
+call    0 returned 2701
+call    1 returned 2701
+call    2 returned 2701
+call    3 returned 2701
+call    4 returned 2701
+call    5 returned 2701
+call    6 returned 2701
+call    7 returned 2701
+call    8 returned 2701
+call    9 returned 2701
+call   10 returned 2701
+call   11 returned 2701
+call   12 returned 2701
+call   13 returned 2701
+call   14 returned 2701
+call   15 returned 2701
+call   16 returned 2701
+call   17 returned 2701
+branch 18 taken 2701 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 2701
+call   21 returned 2701
+branch 22 taken 2701 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 2701
+call   25 never executed
+        -:  114:
+     2701:  115:    if (cb && fb)
+call    0 returned 2701
+branch  1 taken 528 (fallthrough)
+branch  2 taken 2173
+call    3 returned 528
+branch  4 taken 528 (fallthrough)
+branch  5 taken 0
+branch  6 taken 528 (fallthrough)
+branch  7 taken 2173
+        -:  116:    {
+      528:  117:        auto& router = ctx.registry.get().getHashRouter();
+call    0 returned 528
+call    1 returned 528
+call    2 returned 528
+call    3 returned 528
+call    4 returned 528
+call    5 returned 528
+call    6 returned 528
+call    7 returned 528
+call    8 returned 528
+call    9 returned 528
+call   10 returned 528
+branch 11 taken 528 (fallthrough)
+branch 12 taken 0 (throw)
+        -:  118:
+      528:  119:        auto const id = ctx.tx.getTransactionID();
+call    0 returned 528
+call    1 returned 528
+call    2 returned 528
+call    3 returned 528
+call    4 returned 528
+call    5 returned 528
+call    6 returned 528
+branch  7 taken 528 (fallthrough)
+branch  8 taken 0 (throw)
+      528:  120:        auto flags = router.getFlags(id);
+call    0 returned 528
+call    1 returned 528
+call    2 returned 528
+call    3 returned 528
+branch  4 taken 528 (fallthrough)
+branch  5 taken 0 (throw)
+        -:  121:
+        -:  122:        // If we haven't checked the condition, check it
+        -:  123:        // now. Other than a malformed condition, whether
+        -:  124:        // it passes or not isn't important in preflight.
+      528:  125:        if (!any(flags & (kSfCfInvalid | kSfCfValid)))
+call    0 returned 528
+call    1 returned 528
+call    2 returned 528
+branch  3 taken 231 (fallthrough)
+branch  4 taken 297
+        -:  126:        {
+      231:  127:            if (checkCondition(*fb, *cb))
+call    0 returned 231
+call    1 returned 231
+call    2 returned 231
+call    3 returned 231
+call    4 returned 231
+branch  5 taken 231 (fallthrough)
+branch  6 taken 0 (throw)
+branch  7 taken 111 (fallthrough)
+branch  8 taken 120
+        -:  128:            {
+      111:  129:                router.setFlags(id, kSfCfValid);
+call    0 returned 111
+call    1 returned 111
+call    2 returned 111
+call    3 returned 111
+branch  4 taken 111 (fallthrough)
+branch  5 taken 0 (throw)
+      111:  130:                flags = kSfCfValid;
+        -:  131:            }
+        -:  132:            else
+        -:  133:            {
+      120:  134:                router.setFlags(id, kSfCfInvalid);
+call    0 returned 120
+call    1 returned 120
+call    2 returned 120
+call    3 returned 120
+branch  4 taken 120 (fallthrough)
+branch  5 taken 0 (throw)
+      120:  135:                flags = kSfCfInvalid;
+        -:  136:            }
+        -:  137:        }
+        -:  138:
+        -:  139:        // The invalid flag also covers a bad fulfillment, so
+        -:  140:        // check the condition itself. This runs whether or not
+        -:  141:        // the flag was cached, so the result is the same on
+        -:  142:        // every node.
+      528:  143:        if (any(flags & kSfCfInvalid) && ctx.rules.enabled(fixCleanup3_5_0))
+call    0 returned 528
+call    1 returned 528
+branch  2 taken 212 (fallthrough)
+branch  3 taken 316
+call    4 returned 212
+call    5 returned 212
+call    6 returned 212
+call    7 returned 212
+call    8 returned 212
+call    9 returned 212
+call   10 returned 212
+branch 11 taken 212 (fallthrough)
+branch 12 taken 0 (throw)
+branch 13 taken 160 (fallthrough)
+branch 14 taken 52
+branch 15 taken 160 (fallthrough)
+branch 16 taken 368
+        -:  144:        {
+        -:  145:            using namespace xrpl::cryptoconditions;
+        -:  146:
+      160:  147:            std::error_code ec;
+call    0 returned 160
+call    1 returned 160
+        -:  148:
+      160:  149:            auto const condition = Condition::deserialize(*cb, ec);
+call    0 returned 160
+call    1 returned 160
+call    2 returned 160
+call    3 returned 160
+branch  4 taken 160 (fallthrough)
+branch  5 taken 0 (throw)
+      160:  150:            if (!condition)
+call    0 returned 160
+branch  1 taken 48 (fallthrough)
+branch  2 taken 112
+        -:  151:            {
+       48:  152:                JLOG(ctx.j.debug()) << "Malformed condition during escrow finish: " << ec.message();
+call    0 returned 48
+call    1 returned 48
+call    2 returned 48
+call    3 returned 48
+call    4 returned 48
+call    5 returned 48
+branch  6 taken 48 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 48
+branch  9 taken 48 (fallthrough)
+branch 10 taken 0
+call   11 returned 48
+call   12 returned 48
+call   13 returned 48
+call   14 returned 48
+call   15 returned 48
+call   16 returned 48
+branch 17 taken 48 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 48
+call   20 returned 48
+call   21 returned 48
+branch 22 taken 48 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 48
+call   25 returned 48
+branch 26 taken 48 (fallthrough)
+branch 27 taken 0 (throw)
+call   28 returned 48
+call   29 returned 48
+call   30 returned 48
+call   31 returned 48
+call   32 returned 48
+call   33 never executed
+call   34 never executed
+call   35 never executed
+call   36 never executed
+call   37 never executed
+call   38 never executed
+       48:  153:                return temMALFORMED;
+call    0 returned 48
+call    1 returned 48
+call    2 returned 48
+        -:  154:            }
+      160:  155:        }
+call    0 returned 160
+branch  1 taken 112 (fallthrough)
+branch  2 taken 48
+call    3 never executed
+        -:  156:    }
+        -:  157:
+     2653:  158:    if (auto const err = credentials::checkFields(ctx.tx, ctx.rules, ctx.j); !isTesSuccess(err))
+call    0 returned 2653
+call    1 returned 2653
+call    2 returned 2653
+call    3 returned 2653
+call    4 returned 2653
+call    5 returned 2653
+call    6 returned 2653
+call    7 returned 2653
+call    8 returned 2653
+call    9 returned 2653
+call   10 returned 2653
+branch 11 taken 2653 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 2653
+call   14 returned 2653
+branch 15 taken 2653 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 2653
+call   18 returned 2653
+branch 19 taken 0 (fallthrough)
+branch 20 taken 2653
+call   21 never executed
+    #####:  159:        return err;
+        -:  160:
+     2653:  161:    return tesSUCCESS;
+call    0 returned 2653
+call    1 returned 2653
+call    2 returned 2653
+        -:  162:}
+        -:  163:
+        -:  164:XRPAmount
+function _ZN4xrpl12EscrowFinish16calculateBaseFeeERKNS_8ReadViewERKNS_4STTxE called 4921 returned 100% blocks executed 82%
+     4921:  165:EscrowFinish::calculateBaseFee(ReadView const& view, STTx const& tx)
+        -:  166:{
+     4921:  167:    XRPAmount extraFee{0};
+call    0 returned 4921
+        -:  168:
+     4921:  169:    if (auto const fb = tx[~sfFulfillment])
+call    0 returned 4921
+call    1 returned 4921
+call    2 returned 4921
+call    3 returned 4921
+call    4 returned 4921
+call    5 returned 4921
+call    6 returned 4921
+call    7 returned 4921
+call    8 returned 4921
+call    9 returned 4921
+branch 10 taken 4921 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 4921
+call   13 returned 4921
+branch 14 taken 4921 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 4921
+call   17 returned 4921
+branch 18 taken 949 (fallthrough)
+branch 19 taken 3972
+call   20 never executed
+        -:  170:    {
+      949:  171:        extraFee += view.fees().base * (32 + (fb->size() / 16));
+call    0 returned 949
+call    1 returned 949
+call    2 returned 949
+call    3 returned 949
+call    4 returned 949
+call    5 returned 949
+call    6 returned 949
+call    7 returned 949
+call    8 returned 949
+call    9 returned 949
+call   10 returned 949
+call   11 returned 949
+call   12 returned 949
+branch 13 taken 949 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 949
+call   16 returned 949
+call   17 returned 949
+branch 18 taken 949 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 949
+call   21 returned 949
+branch 22 taken 949 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 949
+call   25 returned 949
+call   26 never executed
+call   27 never executed
+        -:  172:    }
+     4921:  173:    if (auto const allowance = tx[~sfGas]; allowance)
+call    0 returned 4921
+call    1 returned 4921
+call    2 returned 4921
+call    3 returned 4921
+call    4 returned 4921
+call    5 returned 4921
+call    6 returned 4921
+call    7 returned 4921
+call    8 returned 4921
+call    9 returned 4921
+branch 10 taken 4921 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 4921
+call   13 returned 4921
+branch 14 taken 4921 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 4921
+call   17 returned 4921
+branch 18 taken 50 (fallthrough)
+branch 19 taken 4871
+call   20 never executed
+        -:  174:    {
+        -:  175:        // The extra fee is the allowance in drops, rounded up to the nearest
+        -:  176:        // whole drop. Widen before multiplying: both factors are 32-bit.
+        -:  177:        std::uint64_t const allowanceFee =
+       50:  178:            ((std::uint64_t{*allowance} * view.fees().gasPrice) + microDropsPerDrop - 1) /
+call    0 returned 50
+call    1 returned 50
+call    2 returned 50
+call    3 returned 50
+call    4 returned 50
+call    5 returned 50
+call    6 returned 50
+call    7 returned 50
+call    8 returned 50
+branch  9 taken 50 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 50
+call   12 returned 50
+       50:  179:            microDropsPerDrop;
+       50:  180:        extraFee += allowanceFee;
+call    0 returned 50
+call    1 returned 50
+call    2 returned 50
+branch  3 taken 50 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 50
+call    6 never executed
+        -:  181:    }
+     9842:  182:    return Transactor::calculateBaseFee(view, tx) + extraFee;
+call    0 returned 4921
+call    1 returned 4921
+branch  2 taken 4921 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 4921
+call    5 returned 4921
+branch  6 taken 4921 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 4921
+call    9 never executed
+        -:  183:}
+        -:  184:
+        -:  185:TER
+function _ZN4xrpl12EscrowFinish8preclaimERKNS_15PreclaimContextE called 1374 returned 100% blocks executed 89%
+     1374:  186:EscrowFinish::preclaim(PreclaimContext const& ctx)
+        -:  187:{
+     1374:  188:    if (ctx.view.rules().enabled(featureCredentials))
+call    0 returned 1374
+call    1 returned 1374
+call    2 returned 1374
+call    3 returned 1374
+call    4 returned 1374
+call    5 returned 1374
+call    6 returned 1374
+call    7 returned 1374
+call    8 returned 1374
+call    9 returned 1374
+call   10 returned 1374
+call   11 returned 1374
+call   12 returned 1374
+call   13 returned 1374
+call   14 returned 1374
+call   15 returned 1374
+call   16 returned 1374
+call   17 returned 1374
+branch 18 taken 1374 (fallthrough)
+branch 19 taken 0
+        -:  189:    {
+     1374:  190:        if (auto const err = credentials::valid(ctx.tx, ctx.view, ctx.tx[sfAccount], ctx.j);
+call    0 returned 1374
+call    1 returned 1374
+call    2 returned 1374
+call    3 returned 1374
+call    4 returned 1374
+call    5 returned 1374
+call    6 returned 1374
+call    7 returned 1374
+call    8 returned 1374
+call    9 returned 1374
+call   10 returned 1374
+call   11 returned 1374
+call   12 returned 1374
+call   13 returned 1374
+call   14 returned 1374
+call   15 returned 1374
+call   16 returned 1374
+call   17 returned 1374
+branch 18 taken 1374 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 1374
+call   21 returned 1374
+call   22 returned 1374
+call   23 returned 1374
+call   24 returned 1374
+call   25 returned 1374
+call   26 returned 1374
+call   27 returned 1374
+branch 28 taken 1374 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 1374
+call   31 never executed
+     1374:  191:            !isTesSuccess(err))
+call    0 returned 1374
+branch  1 taken 38 (fallthrough)
+branch  2 taken 1336
+       38:  192:            return err;
+        -:  193:    }
+        -:  194:
+     1830:  195:    if (ctx.view.rules().enabled(featureTokenEscrow) ||
+call    0 returned 1336
+call    1 returned 1336
+call    2 returned 1336
+call    3 returned 1336
+call    4 returned 1336
+call    5 returned 1336
+call    6 returned 1336
+call    7 returned 1336
+call    8 returned 1336
+call    9 returned 1336
+call   10 returned 1336
+call   11 returned 1336
+call   12 returned 1336
+call   13 returned 1336
+call   14 returned 1336
+call   15 returned 1336
+call   16 returned 1336
+call   17 returned 1336
+branch 18 taken 494 (fallthrough)
+branch 19 taken 842
+branch 20 taken 1089 (fallthrough)
+branch 21 taken 247
+      494:  196:        ctx.view.rules().enabled(featureSmartEscrow))
+call    0 returned 494
+call    1 returned 494
+call    2 returned 494
+call    3 returned 494
+call    4 returned 494
+call    5 returned 494
+call    6 returned 494
+call    7 returned 494
+call    8 returned 494
+call    9 returned 494
+call   10 returned 494
+call   11 returned 494
+call   12 returned 494
+call   13 returned 494
+call   14 returned 494
+call   15 returned 494
+call   16 returned 494
+call   17 returned 494
+branch 18 taken 247 (fallthrough)
+branch 19 taken 247
+        -:  197:    {
+        -:  198:        // this check is done in doApply before this amendment is enabled
+     1089:  199:        auto const seqProxy = SeqProxy::rawSequence(ctx.tx[sfOfferSequence]);
+call    0 returned 1089
+call    1 returned 1089
+call    2 returned 1089
+call    3 returned 1089
+call    4 returned 1089
+call    5 returned 1089
+call    6 returned 1089
+call    7 returned 1089
+call    8 returned 1089
+call    9 returned 1089
+call   10 returned 1089
+call   11 returned 1089
+call   12 returned 1089
+call   13 returned 1089
+call   14 returned 1089
+call   15 returned 1089
+call   16 returned 1089
+branch 17 taken 1089 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 1089
+     1089:  200:        EscrowEntryR const escrow(ctx.tx[sfOwner], seqProxy, ctx.view);
+call    0 returned 1089
+call    1 returned 1089
+call    2 returned 1089
+branch  3 taken 1089 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 1089
+call    6 returned 1089
+call    7 returned 1089
+call    8 returned 1089
+call    9 returned 1089
+call   10 returned 1089
+call   11 returned 1089
+call   12 returned 1089
+call   13 returned 1089
+call   14 returned 1089
+call   15 returned 1089
+call   16 returned 1089
+call   17 returned 1089
+call   18 returned 1089
+call   19 returned 1089
+call   20 returned 1089
+call   21 returned 1089
+call   22 returned 1089
+call   23 returned 1089
+call   24 returned 1089
+call   25 returned 1089
+branch 26 taken 1089 (fallthrough)
+branch 27 taken 0 (throw)
+call   28 returned 1089
+call   29 returned 1089
+branch 30 taken 1089 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 1089
+call   33 returned 1089
+call   34 never executed
+call   35 never executed
+     1089:  201:        if (!escrow)
+call    0 returned 1089
+branch  1 taken 1089 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 39 (fallthrough)
+branch  4 taken 1050
+       39:  202:            return tecNO_TARGET;
+call    0 returned 39
+call    1 returned 39
+call    2 returned 39
+        -:  203:
+     1050:  204:        if (ctx.view.rules().enabled(featureSmartEscrow))
+call    0 returned 1050
+call    1 returned 1050
+call    2 returned 1050
+call    3 returned 1050
+call    4 returned 1050
+call    5 returned 1050
+call    6 returned 1050
+call    7 returned 1050
+call    8 returned 1050
+call    9 returned 1050
+call   10 returned 1050
+call   11 returned 1050
+call   12 returned 1050
+call   13 returned 1050
+call   14 returned 1050
+branch 15 taken 1050 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 1050
+call   18 returned 1050
+call   19 returned 1050
+branch 20 taken 1050 (fallthrough)
+branch 21 taken 0 (throw)
+branch 22 taken 794 (fallthrough)
+branch 23 taken 256
+        -:  205:        {
+      794:  206:            if (escrow->isFieldPresent(sfBytecode))
+call    0 returned 794
+branch  1 taken 794 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 794
+call    4 returned 794
+call    5 returned 794
+call    6 returned 794
+call    7 returned 794
+call    8 returned 794
+branch  9 taken 794 (fallthrough)
+branch 10 taken 0 (throw)
+branch 11 taken 14 (fallthrough)
+branch 12 taken 780
+        -:  207:            {
+       14:  208:                if (!ctx.tx.isFieldPresent(sfGas))
+call    0 returned 14
+call    1 returned 14
+call    2 returned 14
+call    3 returned 14
+call    4 returned 14
+call    5 returned 14
+call    6 returned 14
+call    7 returned 14
+call    8 returned 14
+call    9 returned 14
+call   10 returned 14
+call   11 returned 14
+call   12 returned 14
+call   13 returned 14
+call   14 returned 14
+call   15 returned 14
+branch 16 taken 14 (fallthrough)
+branch 17 taken 0 (throw)
+branch 18 taken 5 (fallthrough)
+branch 19 taken 9
+        -:  209:                {
+        5:  210:                    JLOG(ctx.j.debug()) << "Bytecode requires Gas";
+call    0 returned 5
+call    1 returned 5
+call    2 returned 5
+call    3 returned 5
+call    4 returned 5
+call    5 returned 5
+branch  6 taken 5 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 5
+branch  9 taken 5 (fallthrough)
+branch 10 taken 0
+call   11 returned 5
+call   12 returned 5
+call   13 returned 5
+call   14 returned 5
+call   15 returned 5
+call   16 returned 5
+branch 17 taken 5 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 5
+call   20 returned 5
+call   21 returned 5
+call   22 never executed
+call   23 never executed
+call   24 never executed
+        5:  211:                    return tefBYTECODE_NOT_INCLUDED;
+call    0 returned 5
+call    1 returned 5
+call    2 returned 5
+        -:  212:                }
+        -:  213:
+        -:  214:                // The limits are voted, so they can change between ledgers.
+        -:  215:                // A `tef`, unlike a `tem`, does not mark the transaction bad
+        -:  216:                // for the hold time.
+        9:  217:                auto const& fees = ctx.view.fees();
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+call    3 returned 9
+call    4 returned 9
+call    5 returned 9
+call    6 returned 9
+call    7 returned 9
+call    8 returned 9
+call    9 returned 9
+call   10 returned 9
+call   11 returned 9
+call   12 returned 9
+call   13 returned 9
+call   14 returned 9
+branch 15 taken 9 (fallthrough)
+branch 16 taken 0 (throw)
+        9:  218:                if (isBytecodeExecutionDisabled(fees))
+call    0 returned 9
+branch  1 taken 1 (fallthrough)
+branch  2 taken 8
+        -:  219:                {
+        1:  220:                    JLOG(ctx.j.debug()) << "WASM runtime deactivated by fee voting";
+call    0 returned 1
+call    1 returned 1
+call    2 returned 1
+call    3 returned 1
+call    4 returned 1
+call    5 returned 1
+branch  6 taken 1 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 1
+branch  9 taken 1 (fallthrough)
+branch 10 taken 0
+call   11 returned 1
+call   12 returned 1
+call   13 returned 1
+call   14 returned 1
+call   15 returned 1
+call   16 returned 1
+branch 17 taken 1 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 1
+call   20 returned 1
+call   21 returned 1
+call   22 never executed
+call   23 never executed
+call   24 never executed
+        1:  221:                    return tefTEMP_DISABLED;
+call    0 returned 1
+call    1 returned 1
+call    2 returned 1
+        -:  222:                }
+        -:  223:
+        8:  224:                if (ctx.tx[sfGas] > fees.gasLimit)
+call    0 returned 8
+call    1 returned 8
+call    2 returned 8
+call    3 returned 8
+call    4 returned 8
+call    5 returned 8
+call    6 returned 8
+call    7 returned 8
+call    8 returned 8
+call    9 returned 8
+call   10 returned 8
+call   11 returned 8
+call   12 returned 8
+call   13 returned 8
+call   14 returned 8
+call   15 returned 8
+branch 16 taken 8 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 8
+call   19 returned 8
+branch 20 taken 1 (fallthrough)
+branch 21 taken 7
+        -:  225:                {
+        1:  226:                    JLOG(ctx.j.debug()) << "Gas over voted limit: " << ctx.tx[sfGas];
+call    0 returned 1
+call    1 returned 1
+call    2 returned 1
+call    3 returned 1
+call    4 returned 1
+call    5 returned 1
+branch  6 taken 1 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 1
+branch  9 taken 1 (fallthrough)
+branch 10 taken 0
+call   11 returned 1
+call   12 returned 1
+call   13 returned 1
+call   14 returned 1
+call   15 returned 1
+call   16 returned 1
+branch 17 taken 1 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 1
+call   20 returned 1
+call   21 returned 1
+call   22 returned 1
+call   23 returned 1
+call   24 returned 1
+call   25 returned 1
+call   26 returned 1
+call   27 returned 1
+call   28 returned 1
+call   29 returned 1
+call   30 returned 1
+call   31 returned 1
+call   32 returned 1
+call   33 returned 1
+call   34 returned 1
+call   35 returned 1
+call   36 returned 1
+branch 37 taken 1 (fallthrough)
+branch 38 taken 0 (throw)
+call   39 returned 1
+call   40 returned 1
+branch 41 taken 1 (fallthrough)
+branch 42 taken 0 (throw)
+call   43 returned 1
+call   44 returned 1
+call   45 returned 1
+call   46 returned 1
+call   47 never executed
+call   48 never executed
+call   49 never executed
+call   50 never executed
+call   51 never executed
+        1:  227:                    return tefEXCEEDS_LIMIT;
+call    0 returned 1
+call    1 returned 1
+call    2 returned 1
+        -:  228:                }
+        -:  229:            }
+        -:  230:            else
+        -:  231:            {
+      780:  232:                if (ctx.tx.isFieldPresent(sfGas))
+call    0 returned 780
+call    1 returned 780
+call    2 returned 780
+call    3 returned 780
+call    4 returned 780
+call    5 returned 780
+call    6 returned 780
+call    7 returned 780
+call    8 returned 780
+call    9 returned 780
+call   10 returned 780
+call   11 returned 780
+call   12 returned 780
+call   13 returned 780
+call   14 returned 780
+call   15 returned 780
+branch 16 taken 780 (fallthrough)
+branch 17 taken 0 (throw)
+branch 18 taken 1 (fallthrough)
+branch 19 taken 779
+        -:  233:                {
+        3:  234:                    JLOG(ctx.j.debug()) << "Bytecode not present, "
+call    0 returned 1
+call    1 returned 1
+call    2 returned 1
+call    3 returned 1
+call    4 returned 1
+call    5 returned 1
+branch  6 taken 1 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 1
+branch  9 taken 1 (fallthrough)
+branch 10 taken 0
+call   11 returned 1
+call   12 returned 1
+call   13 returned 1
+call   14 returned 1
+call   15 returned 1
+call   16 returned 1
+call   17 returned 1
+call   18 never executed
+call   19 never executed
+call   20 never executed
+        2:  235:                                           "Gas present";
+call    0 returned 1
+call    1 returned 1
+branch  2 taken 1 (fallthrough)
+branch  3 taken 0 (throw)
+        1:  236:                    return tefNO_BYTECODE;
+call    0 returned 1
+call    1 returned 1
+call    2 returned 1
+        -:  237:                }
+        -:  238:            }
+        -:  239:        }
+     1042:  240:        if (ctx.view.rules().enabled(featureTokenEscrow))
+call    0 returned 1042
+call    1 returned 1042
+call    2 returned 1042
+call    3 returned 1042
+call    4 returned 1042
+call    5 returned 1042
+call    6 returned 1042
+call    7 returned 1042
+call    8 returned 1042
+call    9 returned 1042
+call   10 returned 1042
+call   11 returned 1042
+call   12 returned 1042
+call   13 returned 1042
+call   14 returned 1042
+branch 15 taken 1042 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 1042
+call   18 returned 1042
+call   19 returned 1042
+branch 20 taken 1042 (fallthrough)
+branch 21 taken 0 (throw)
+branch 22 taken 804 (fallthrough)
+branch 23 taken 238
+        -:  241:        {
+      804:  242:            AccountID const dest = (*escrow)[sfDestination];
+call    0 returned 804
+call    1 returned 804
+branch  2 taken 804 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 804
+call    5 returned 804
+call    6 returned 804
+call    7 returned 804
+call    8 returned 804
+call    9 returned 804
+branch 10 taken 804 (fallthrough)
+branch 11 taken 0 (throw)
+      804:  243:            STAmount const amount = (*escrow)[sfAmount];
+call    0 returned 804
+call    1 returned 804
+branch  2 taken 804 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 804
+call    5 returned 804
+call    6 returned 804
+branch  7 taken 804 (fallthrough)
+branch  8 taken 0 (throw)
+        -:  244:
+      804:  245:            if (!isXRP(amount))
+call    0 returned 804
+branch  1 taken 12 (fallthrough)
+branch  2 taken 792
+        -:  246:            {
+       36:  247:                if (auto const ret = std::visit(
+call    0 returned 12
+call    1 returned 12
+call    2 returned 12
+branch  3 taken 12 (fallthrough)
+branch  4 taken 0 (throw)
+      36*:  248:                        [&]<typename T>(T const&) {
+call    0 returned 12
+call    1 returned 12
+call    2 returned 12
+call    3 never executed
+      12*:  249:                            return escrowUnlockPreclaimHelper<T>(ctx.view, dest, amount);
+        -:  250:                        },
+------------------
+_ZZN4xrpl12EscrowFinish8preclaimERKNS_15PreclaimContextEENKUlTyRKT_E_clINS_8MPTIssueEEEDaS6_:
+function _ZZN4xrpl12EscrowFinish8preclaimERKNS_15PreclaimContextEENKUlTyRKT_E_clINS_8MPTIssueEEEDaS6_ called 0 returned 0% blocks executed 0%
+    #####:  248:                        [&]<typename T>(T const&) {
+    #####:  249:                            return escrowUnlockPreclaimHelper<T>(ctx.view, dest, amount);
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+call    6 never executed
+call    7 never executed
+        -:  250:                        },
+------------------
+_ZZN4xrpl12EscrowFinish8preclaimERKNS_15PreclaimContextEENKUlTyRKT_E_clINS_5IssueEEEDaS6_:
+function _ZZN4xrpl12EscrowFinish8preclaimERKNS_15PreclaimContextEENKUlTyRKT_E_clINS_5IssueEEEDaS6_ called 12 returned 100% blocks executed 100%
+       12:  248:                        [&]<typename T>(T const&) {
+       12:  249:                            return escrowUnlockPreclaimHelper<T>(ctx.view, dest, amount);
+call    0 returned 12
+call    1 returned 12
+call    2 returned 12
+call    3 returned 12
+call    4 returned 12
+call    5 returned 12
+call    6 returned 12
+call    7 returned 12
+        -:  250:                        },
+------------------
+       12:  251:                        amount.asset().value());
+call    0 returned 12
+call    1 returned 12
+branch  2 taken 12 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 12
+call    5 returned 12
+       12:  252:                    !isTesSuccess(ret))
+call    0 returned 12
+branch  1 taken 0 (fallthrough)
+branch  2 taken 12
+    #####:  253:                    return ret;
+        -:  254:            }
+      804:  255:        }
+call    0 returned 804
+call    1 returned 804
+call    2 returned 804
+branch  3 taken 804 (fallthrough)
+branch  4 taken 0
+call    5 never executed
+call    6 never executed
+call    7 never executed
+     1089:  256:    }
+call    0 returned 1089
+branch  1 taken 1042 (fallthrough)
+branch  2 taken 47
+call    3 never executed
+     1289:  257:    return tesSUCCESS;
+call    0 returned 1289
+call    1 returned 1289
+call    2 returned 1289
+        -:  258:}
+        -:  259:
+        -:  260:// Checks the transaction's crypto-condition against the one the escrow was
+        -:  261:// created with. Whether the fulfillment satisfies the condition was settled in
+        -:  262:// preflight and is cached in the hash router.
+        -:  263:static TER
+function _ZN4xrplL20checkEscrowConditionERKNS_12ApplyContextERKNS_13STLedgerEntryE called 444 returned 100% blocks executed 61%
+      444:  264:checkEscrowCondition(ApplyContext const& ctx, SLE const& escrow)
+        -:  265:{
+      444:  266:    auto const id = ctx.tx.getTransactionID();
+call    0 returned 444
+call    1 returned 444
+call    2 returned 444
+call    3 returned 444
+call    4 returned 444
+call    5 returned 444
+call    6 returned 444
+branch  7 taken 444 (fallthrough)
+branch  8 taken 0 (throw)
+      444:  267:    auto flags = ctx.registry.get().getHashRouter().getFlags(id);
+call    0 returned 444
+call    1 returned 444
+call    2 returned 444
+call    3 returned 444
+call    4 returned 444
+call    5 returned 444
+call    6 returned 444
+call    7 returned 444
+call    8 returned 444
+call    9 returned 444
+call   10 returned 444
+branch 11 taken 444 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 444
+call   14 returned 444
+call   15 returned 444
+call   16 returned 444
+branch 17 taken 444 (fallthrough)
+branch 18 taken 0 (throw)
+        -:  268:
+      444:  269:    auto const cb = ctx.tx[~sfCondition];
+call    0 returned 444
+call    1 returned 444
+call    2 returned 444
+call    3 returned 444
+call    4 returned 444
+call    5 returned 444
+call    6 returned 444
+call    7 returned 444
+call    8 returned 444
+call    9 returned 444
+call   10 returned 444
+call   11 returned 444
+call   12 returned 444
+call   13 returned 444
+call   14 returned 444
+call   15 returned 444
+call   16 returned 444
+call   17 returned 444
+branch 18 taken 444 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 444
+call   21 returned 444
+branch 22 taken 444 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 444
+call   25 never executed
+        -:  270:
+        -:  271:    // It's unlikely that the results of the check will
+        -:  272:    // expire from the hash router, but if it happens,
+        -:  273:    // simply re-run the check.
+     444*:  274:    if (cb && !any(flags & (kSfCfInvalid | kSfCfValid)))
+call    0 returned 444
+branch  1 taken 177 (fallthrough)
+branch  2 taken 267
+call    3 returned 177
+call    4 returned 177
+call    5 returned 177
+branch  6 taken 0 (fallthrough)
+branch  7 taken 177
+branch  8 taken 0 (fallthrough)
+branch  9 taken 444
+        -:  275:    {
+        -:  276:        // LCOV_EXCL_START
+    #####:  277:        auto const fb = ctx.tx[~sfFulfillment];
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+call    6 never executed
+call    7 never executed
+call    8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+branch 18 never executed (fallthrough)
+branch 19 never executed (throw)
+call   20 never executed
+call   21 never executed
+branch 22 never executed (fallthrough)
+branch 23 never executed (throw)
+call   24 never executed
+call   25 never executed
+        -:  278:
+    #####:  279:        if (!fb)
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+    #####:  280:            return tecINTERNAL;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+        -:  281:
+    #####:  282:        if (checkCondition(*fb, *cb))
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
+branch  7 never executed (fallthrough)
+branch  8 never executed
+        -:  283:        {
+    #####:  284:            flags = kSfCfValid;
+        -:  285:        }
+        -:  286:        else
+        -:  287:        {
+    #####:  288:            flags = kSfCfInvalid;
+        -:  289:        }
+        -:  290:
+    #####:  291:        ctx.registry.get().getHashRouter().setFlags(id, flags);
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+call    6 never executed
+call    7 never executed
+call    8 never executed
+call    9 never executed
+call   10 never executed
+branch 11 never executed (fallthrough)
+branch 12 never executed (throw)
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+branch 17 never executed (fallthrough)
+branch 18 never executed (throw)
+        -:  292:        // LCOV_EXCL_STOP
+        -:  293:    }
+        -:  294:
+        -:  295:    // If the check failed, then simply return an error
+        -:  296:    // and don't look at anything else.
+      444:  297:    if (any(flags & kSfCfInvalid))
+call    0 returned 444
+call    1 returned 444
+branch  2 taken 82 (fallthrough)
+branch  3 taken 362
+       82:  298:        return tecCRYPTOCONDITION_ERROR;
+call    0 returned 82
+call    1 returned 82
+call    2 returned 82
+        -:  299:
+        -:  300:    // Check against condition in the ledger entry:
+      362:  301:    auto const cond = escrow[~sfCondition];
+call    0 returned 362
+call    1 returned 362
+call    2 returned 362
+call    3 returned 362
+call    4 returned 362
+call    5 returned 362
+call    6 returned 362
+call    7 returned 362
+call    8 returned 362
+call    9 returned 362
+branch 10 taken 362 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 362
+call   13 returned 362
+branch 14 taken 362 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 362
+call   17 never executed
+        -:  302:
+        -:  303:    // If a condition wasn't specified during creation,
+        -:  304:    // one shouldn't be included now.
+      362:  305:    if (!cond && cb)
+call    0 returned 362
+branch  1 taken 175 (fallthrough)
+branch  2 taken 187
+call    3 returned 175
+branch  4 taken 5 (fallthrough)
+branch  5 taken 170
+branch  6 taken 5 (fallthrough)
+branch  7 taken 357
+        5:  306:        return tecCRYPTOCONDITION_ERROR;
+call    0 returned 5
+call    1 returned 5
+call    2 returned 5
+        -:  307:
+        -:  308:    // If a condition was specified during creation of
+        -:  309:    // the suspended payment, the identical condition
+        -:  310:    // must be presented again. We don't check if the
+        -:  311:    // fulfillment matches the condition since we did
+        -:  312:    // that in preflight.
+      357:  313:    if (cond && (cond != cb))
+call    0 returned 357
+branch  1 taken 187 (fallthrough)
+branch  2 taken 170
+call    3 returned 187
+branch  4 taken 112 (fallthrough)
+branch  5 taken 75
+branch  6 taken 112 (fallthrough)
+branch  7 taken 245
+      112:  314:        return tecCRYPTOCONDITION_ERROR;
+call    0 returned 112
+call    1 returned 112
+call    2 returned 112
+        -:  315:
+      245:  316:    return tesSUCCESS;
+call    0 returned 245
+call    1 returned 245
+call    2 returned 245
+        -:  317:}
+        -:  318:
+        -:  319:// Finishes an escrow that the EscrowBurn amendment names: its XRP is destroyed
+        -:  320:// instead of delivered. Nothing reaches the destination, so the time locks, the
+        -:  321:// destination's state and a release function are not consulted. The
+        -:  322:// crypto-condition still is, because it restricts who may finish the escrow.
+        -:  323:static TER
+function _ZN4xrplL10burnEscrowERNS_12ApplyContextERNS_11EscrowEntryINS_9ApplyViewEEE called 41 returned 100% blocks executed 66%
+       41:  324:burnEscrow(ApplyContext& ctx, EscrowEntryW& escrow)
+        -:  325:{
+       41:  326:    if (auto const ter = checkEscrowCondition(ctx, *escrow); !isTesSuccess(ter))
+call    0 returned 41
+call    1 returned 41
+call    2 returned 41
+call    3 returned 41
+branch  4 taken 41 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 41
+call    7 returned 41
+call    8 returned 41
+branch  9 taken 41 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 41
+branch 12 taken 3 (fallthrough)
+branch 13 taken 38
+        3:  327:        return ter;
+        -:  328:
+       38:  329:    AccountID const account = (*escrow)[sfAccount];
+call    0 returned 38
+call    1 returned 38
+call    2 returned 38
+call    3 returned 38
+call    4 returned 38
+branch  5 taken 38 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 38
+call    8 returned 38
+call    9 returned 38
+call   10 returned 38
+call   11 returned 38
+call   12 returned 38
+branch 13 taken 38 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 38
+call   16 returned 38
+branch 17 taken 38 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 38
+call   20 never executed
+        -:  330:
+      152:  331:    if (!ctx.view().dirRemove(
+call    0 returned 38
+call    1 returned 38
+call    2 returned 38
+call    3 returned 38
+call    4 returned 38
+call    5 returned 38
+branch  6 taken 38 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 38
+branch  9 taken 38 (fallthrough)
+branch 10 taken 0 (throw)
+branch 11 taken 0 (fallthrough)
+branch 12 taken 38
+      114:  332:            keylet::ownerDir(account), (*escrow)[sfOwnerNode], escrow.key(), true))
+call    0 returned 38
+call    1 returned 38
+call    2 returned 38
+call    3 returned 38
+branch  4 taken 38 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 38
+call    7 returned 38
+call    8 returned 38
+call    9 returned 38
+call   10 returned 38
+branch 11 taken 38 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 38
+call   14 returned 38
+call   15 returned 38
+call   16 returned 38
+call   17 returned 38
+call   18 returned 38
+branch 19 taken 38 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 38
+call   22 returned 38
+call   23 returned 38
+call   24 returned 38
+call   25 returned 38
+call   26 returned 38
+call   27 returned 38
+call   28 never executed
+call   29 never executed
+call   30 never executed
+        -:  333:    {
+        -:  334:        // LCOV_EXCL_START
+    #####:  335:        JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from owner.";
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed (throw)
+call    8 never executed
+branch  9 never executed (fallthrough)
+branch 10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+branch 17 never executed (fallthrough)
+branch 18 never executed (throw)
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+    #####:  336:        return tefBAD_LEDGER;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+        -:  337:        // LCOV_EXCL_STOP
+        -:  338:    }
+        -:  339:
+        -:  340:    // The destination's directory lists the escrow only if that account
+        -:  341:    // existed when the escrow was created. It may not exist now either.
+       38:  342:    if (auto const optPage = (*escrow)[~sfDestinationNode])
+call    0 returned 38
+call    1 returned 38
+call    2 returned 38
+call    3 returned 38
+branch  4 taken 38 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 38
+call    7 returned 38
+call    8 returned 38
+call    9 returned 38
+call   10 returned 38
+call   11 returned 38
+call   12 returned 38
+branch 13 taken 38 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 38
+call   16 returned 38
+branch 17 taken 38 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 38
+call   20 returned 38
+branch 21 taken 29 (fallthrough)
+branch 22 taken 9
+call   23 never executed
+        -:  343:    {
+      116:  344:        if (!ctx.view().dirRemove(
+call    0 returned 29
+call    1 returned 29
+call    2 returned 29
+call    3 returned 29
+call    4 returned 29
+call    5 returned 29
+branch  6 taken 29 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 29
+branch  9 taken 29 (fallthrough)
+branch 10 taken 0 (throw)
+branch 11 taken 0 (fallthrough)
+branch 12 taken 29
+       87:  345:                keylet::ownerDir((*escrow)[sfDestination]), *optPage, escrow.key(), true))
+call    0 returned 29
+call    1 returned 29
+call    2 returned 29
+call    3 returned 29
+branch  4 taken 29 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 29
+call    7 returned 29
+call    8 returned 29
+call    9 returned 29
+call   10 returned 29
+call   11 returned 29
+call   12 returned 29
+branch 13 taken 29 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 29
+call   16 returned 29
+call   17 returned 29
+call   18 returned 29
+call   19 returned 29
+call   20 returned 29
+branch 21 taken 29 (fallthrough)
+branch 22 taken 0 (throw)
+call   23 returned 29
+call   24 returned 29
+branch 25 taken 29 (fallthrough)
+branch 26 taken 0 (throw)
+call   27 returned 29
+call   28 returned 29
+call   29 returned 29
+call   30 returned 29
+call   31 returned 29
+call   32 returned 29
+call   33 returned 29
+call   34 never executed
+call   35 never executed
+call   36 never executed
+call   37 never executed
+        -:  346:        {
+        -:  347:            // LCOV_EXCL_START
+    #####:  348:            JLOG(ctx.journal.fatal()) << "Unable to delete Escrow from recipient.";
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed (throw)
+call    8 never executed
+branch  9 never executed (fallthrough)
+branch 10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+branch 17 never executed (fallthrough)
+branch 18 never executed (throw)
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+    #####:  349:            return tefBAD_LEDGER;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+        -:  350:            // LCOV_EXCL_STOP
+        -:  351:        }
+        -:  352:    }
+        -:  353:
+       76:  354:    decreaseOwnerCountForObject(
+call    0 returned 38
+call    1 returned 38
+call    2 returned 38
+call    3 returned 38
+call    4 returned 38
+branch  5 taken 38 (fallthrough)
+branch  6 taken 0 (throw)
+       38:  355:        ctx.view(),
+call    0 returned 38
+        -:  356:        account,
+       38:  357:        escrow.mutableRawSle(),
+call    0 returned 38
+call    1 returned 38
+       76:  358:        calculateAdditionalReserve((*escrow)[~sfBytecode]),
+call    0 returned 38
+call    1 returned 38
+call    2 returned 38
+call    3 returned 38
+branch  4 taken 38 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 38
+call    7 returned 38
+call    8 returned 38
+call    9 returned 38
+call   10 returned 38
+call   11 returned 38
+call   12 returned 38
+branch 13 taken 38 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 38
+call   16 returned 38
+branch 17 taken 38 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 38
+call   20 returned 38
+branch 21 taken 38 (fallthrough)
+branch 22 taken 0 (throw)
+call   23 returned 38
+call   24 returned 38
+call   25 returned 38
+call   26 never executed
+call   27 never executed
+        -:  359:        ctx.journal);
+        -:  360:
+        -:  361:    // The escrowed XRP leaves the supply the same way a fee does. The
+        -:  362:    // XRPNotCreated invariant expects exactly this amount on top of the fee.
+       38:  363:    ctx.destroyXRP(escrow->getFieldAmount(sfAmount).xrp());
+call    0 returned 38
+call    1 returned 38
+call    2 returned 38
+call    3 returned 38
+call    4 returned 38
+branch  5 taken 38 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 38
+call    8 returned 38
+call    9 returned 38
+call   10 returned 38
+call   11 returned 38
+call   12 returned 38
+branch 13 taken 38 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 38
+call   16 returned 38
+call   17 returned 38
+call   18 returned 38
+branch 19 taken 38 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 38
+call   22 returned 38
+branch 23 taken 38 (fallthrough)
+branch 24 taken 0 (throw)
+call   25 returned 38
+call   26 never executed
+        -:  364:
+       38:  365:    escrow.erase();
+call    0 returned 38
+call    1 returned 38
+call    2 returned 38
+branch  3 taken 38 (fallthrough)
+branch  4 taken 0 (throw)
+       38:  366:    return tesSUCCESS;
+call    0 returned 38
+call    1 returned 38
+call    2 returned 38
+        -:  367:}
+        -:  368:
+        -:  369:TER
+function _ZN4xrpl12EscrowFinish7doApplyEv called 1289 returned 100% blocks executed 78%
+     1289:  370:EscrowFinish::doApply()
+        -:  371:{
+     1289:  372:    auto const seqProxy = SeqProxy::rawSequence(ctx_.tx[sfOfferSequence]);
+call    0 returned 1289
+call    1 returned 1289
+call    2 returned 1289
+call    3 returned 1289
+call    4 returned 1289
+call    5 returned 1289
+call    6 returned 1289
+call    7 returned 1289
+call    8 returned 1289
+call    9 returned 1289
+call   10 returned 1289
+call   11 returned 1289
+call   12 returned 1289
+call   13 returned 1289
+call   14 returned 1289
+call   15 returned 1289
+call   16 returned 1289
+call   17 returned 1289
+call   18 returned 1289
+call   19 returned 1289
+call   20 returned 1289
+call   21 returned 1289
+call   22 returned 1289
+call   23 returned 1289
+call   24 returned 1289
+call   25 returned 1289
+call   26 returned 1289
+call   27 returned 1289
+call   28 returned 1289
+call   29 returned 1289
+call   30 returned 1289
+call   31 returned 1289
+call   32 returned 1289
+call   33 returned 1289
+branch 34 taken 1289 (fallthrough)
+branch 35 taken 0 (throw)
+call   36 returned 1289
+     1289:  373:    EscrowEntryW escrow(ctx_.tx[sfOwner], seqProxy, ctx_.view(), j_);
+call    0 returned 1289
+call    1 returned 1289
+call    2 returned 1289
+call    3 returned 1289
+call    4 returned 1289
+call    5 returned 1289
+call    6 returned 1289
+call    7 returned 1289
+call    8 returned 1289
+call    9 returned 1289
+call   10 returned 1289
+call   11 returned 1289
+call   12 returned 1289
+call   13 returned 1289
+call   14 returned 1289
+call   15 returned 1289
+call   16 returned 1289
+call   17 returned 1289
+call   18 returned 1289
+call   19 returned 1289
+call   20 returned 1289
+call   21 returned 1289
+call   22 returned 1289
+call   23 returned 1289
+call   24 returned 1289
+call   25 returned 1289
+call   26 returned 1289
+call   27 returned 1289
+call   28 returned 1289
+call   29 returned 1289
+call   30 returned 1289
+call   31 returned 1289
+call   32 returned 1289
+call   33 returned 1289
+call   34 returned 1289
+call   35 returned 1289
+call   36 returned 1289
+call   37 returned 1289
+call   38 returned 1289
+call   39 returned 1289
+call   40 returned 1289
+call   41 returned 1289
+call   42 returned 1289
+call   43 returned 1289
+call   44 returned 1289
+call   45 returned 1289
+branch 46 taken 1289 (fallthrough)
+branch 47 taken 0 (throw)
+call   48 returned 1289
+call   49 returned 1289
+call   50 returned 1289
+call   51 returned 1289
+branch 52 taken 1289 (fallthrough)
+branch 53 taken 0 (throw)
+call   54 returned 1289
+call   55 never executed
+     1289:  374:    if (!escrow)
+call    0 returned 1289
+branch  1 taken 1289 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 9 (fallthrough)
+branch  4 taken 1280
+        -:  375:    {
+      18*:  376:        if (ctx_.view().rules().enabled(featureTokenEscrow) ||
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+call    3 returned 9
+call    4 returned 9
+call    5 returned 9
+call    6 returned 9
+call    7 returned 9
+call    8 returned 9
+call    9 returned 9
+call   10 returned 9
+call   11 returned 9
+call   12 returned 9
+call   13 returned 9
+call   14 returned 9
+branch 15 taken 9 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 9
+call   18 returned 9
+call   19 returned 9
+branch 20 taken 9 (fallthrough)
+branch 21 taken 0 (throw)
+branch 22 taken 9 (fallthrough)
+branch 23 taken 0
+branch 24 taken 0 (fallthrough)
+branch 25 taken 9
+        9:  377:            ctx_.view().rules().enabled(featureSmartEscrow))
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+call    3 returned 9
+call    4 returned 9
+call    5 returned 9
+call    6 returned 9
+call    7 returned 9
+call    8 returned 9
+call    9 returned 9
+call   10 returned 9
+call   11 returned 9
+call   12 returned 9
+call   13 returned 9
+call   14 returned 9
+branch 15 taken 9 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 9
+call   18 returned 9
+call   19 returned 9
+branch 20 taken 9 (fallthrough)
+branch 21 taken 0 (throw)
+branch 22 taken 0 (fallthrough)
+branch 23 taken 9
+    #####:  378:            return tecINTERNAL;  // LCOV_EXCL_LINE
+call    0 never executed
+call    1 never executed
+call    2 never executed
+        -:  379:
+        9:  380:        return tecNO_TARGET;
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+        -:  381:    }
+        -:  382:
+     1280:  383:    if (ctx_.view().rules().enabled(featureEscrowBurn) && isBurnTargetEscrow(*escrow))
+call    0 returned 1280
+call    1 returned 1280
+call    2 returned 1280
+call    3 returned 1280
+call    4 returned 1280
+call    5 returned 1280
+call    6 returned 1280
+call    7 returned 1280
+call    8 returned 1280
+call    9 returned 1280
+call   10 returned 1280
+call   11 returned 1280
+call   12 returned 1280
+call   13 returned 1280
+call   14 returned 1280
+branch 15 taken 1280 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 1280
+call   18 returned 1280
+call   19 returned 1280
+branch 20 taken 1280 (fallthrough)
+branch 21 taken 0 (throw)
+branch 22 taken 1274 (fallthrough)
+branch 23 taken 6
+call   24 returned 1274
+branch 25 taken 1274 (fallthrough)
+branch 26 taken 0 (throw)
+call   27 returned 1274
+call   28 returned 1274
+branch 29 taken 1274 (fallthrough)
+branch 30 taken 0 (throw)
+branch 31 taken 41 (fallthrough)
+branch 32 taken 1233
+branch 33 taken 41 (fallthrough)
+branch 34 taken 1239
+       41:  384:        return burnEscrow(ctx_, escrow);
+call    0 returned 41
+call    1 returned 41
+call    2 returned 41
+call    3 returned 41
+call    4 returned 41
+call    5 returned 41
+branch  6 taken 41 (fallthrough)
+branch  7 taken 0 (throw)
+        -:  385:
+        -:  386:    // If a cancel time is present, a finish operation should only succeed prior
+        -:  387:    // to that time.
+     1239:  388:    auto const now = ctx_.view().header().parentCloseTime;
+call    0 returned 1239
+call    1 returned 1239
+call    2 returned 1239
+call    3 returned 1239
+call    4 returned 1239
+call    5 returned 1239
+call    6 returned 1239
+call    7 returned 1239
+call    8 returned 1239
+call    9 returned 1239
+call   10 returned 1239
+call   11 returned 1239
+call   12 returned 1239
+call   13 returned 1239
+call   14 returned 1239
+call   15 returned 1239
+branch 16 taken 1239 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 1239
+call   19 returned 1239
+        -:  389:
+        -:  390:    // Too soon: can't execute before the finish time
+     1239:  391:    if ((*escrow)[~sfFinishAfter] && !after(now, (*escrow)[sfFinishAfter]))
+call    0 returned 1239
+call    1 returned 1239
+branch  2 taken 1239 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 1239
+call    5 returned 1239
+call    6 returned 1239
+call    7 returned 1239
+call    8 returned 1239
+call    9 returned 1239
+call   10 returned 1239
+branch 11 taken 1239 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 1239
+call   14 returned 1239
+branch 15 taken 1239 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 1239
+call   18 returned 1239
+branch 19 taken 1079 (fallthrough)
+branch 20 taken 160
+call   21 returned 1079
+call   22 returned 1079
+branch 23 taken 1079 (fallthrough)
+branch 24 taken 0 (throw)
+call   25 returned 1079
+call   26 returned 1079
+call   27 returned 1079
+call   28 returned 1079
+call   29 returned 1079
+call   30 returned 1079
+branch 31 taken 1079 (fallthrough)
+branch 32 taken 0 (throw)
+call   33 returned 1079
+call   34 returned 1079
+branch 35 taken 1079 (fallthrough)
+branch 36 taken 0 (throw)
+call   37 returned 1079
+branch 38 taken 1079 (fallthrough)
+branch 39 taken 0 (throw)
+branch 40 taken 778 (fallthrough)
+branch 41 taken 301
+branch 42 taken 1079 (fallthrough)
+branch 43 taken 160
+call   44 returned 1079
+branch 45 taken 1239 (fallthrough)
+branch 46 taken 0
+call   47 returned 1239
+branch 48 taken 1239 (fallthrough)
+branch 49 taken 0
+call   50 returned 1239
+branch 51 taken 778 (fallthrough)
+branch 52 taken 461
+branch 53 never executed (fallthrough)
+branch 54 never executed
+call   55 never executed
+branch 56 never executed (fallthrough)
+branch 57 never executed
+call   58 never executed
+branch 59 never executed (fallthrough)
+branch 60 never executed
+call   61 never executed
+      778:  392:        return tecNO_PERMISSION;
+call    0 returned 778
+call    1 returned 778
+call    2 returned 778
+        -:  393:
+        -:  394:    // Too late: can't execute after the cancel time
+      461:  395:    if ((*escrow)[~sfCancelAfter] && after(now, (*escrow)[sfCancelAfter]))
+call    0 returned 461
+call    1 returned 461
+branch  2 taken 461 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 461
+call    5 returned 461
+call    6 returned 461
+call    7 returned 461
+call    8 returned 461
+call    9 returned 461
+call   10 returned 461
+branch 11 taken 461 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 461
+call   14 returned 461
+branch 15 taken 461 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 461
+call   18 returned 461
+branch 19 taken 186 (fallthrough)
+branch 20 taken 275
+call   21 returned 186
+call   22 returned 186
+branch 23 taken 186 (fallthrough)
+branch 24 taken 0 (throw)
+call   25 returned 186
+call   26 returned 186
+call   27 returned 186
+call   28 returned 186
+call   29 returned 186
+call   30 returned 186
+branch 31 taken 186 (fallthrough)
+branch 32 taken 0 (throw)
+call   33 returned 186
+call   34 returned 186
+branch 35 taken 186 (fallthrough)
+branch 36 taken 0 (throw)
+call   37 returned 186
+branch 38 taken 186 (fallthrough)
+branch 39 taken 0 (throw)
+branch 40 taken 26 (fallthrough)
+branch 41 taken 160
+branch 42 taken 186 (fallthrough)
+branch 43 taken 275
+call   44 returned 186
+branch 45 taken 461 (fallthrough)
+branch 46 taken 0
+call   47 returned 461
+branch 48 taken 461 (fallthrough)
+branch 49 taken 0
+call   50 returned 461
+branch 51 taken 26 (fallthrough)
+branch 52 taken 435
+branch 53 never executed (fallthrough)
+branch 54 never executed
+call   55 never executed
+branch 56 never executed (fallthrough)
+branch 57 never executed
+call   58 never executed
+branch 59 never executed (fallthrough)
+branch 60 never executed
+call   61 never executed
+       26:  396:        return tecNO_PERMISSION;
+call    0 returned 26
+call    1 returned 26
+call    2 returned 26
+        -:  397:
+      435:  398:    AccountID const destID = (*escrow)[sfDestination];
+call    0 returned 435
+call    1 returned 435
+call    2 returned 435
+branch  3 taken 435 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 435
+call    6 returned 435
+call    7 returned 435
+call    8 returned 435
+call    9 returned 435
+call   10 returned 435
+branch 11 taken 435 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 435
+call   14 returned 435
+branch 15 taken 435 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 435
+call   18 never executed
+      435:  399:    auto const sled = ctx_.view().peek(keylet::account(destID));
+call    0 returned 435
+call    1 returned 435
+call    2 returned 435
+call    3 returned 435
+call    4 returned 435
+call    5 returned 435
+call    6 returned 435
+call    7 returned 435
+call    8 returned 435
+call    9 returned 435
+call   10 returned 435
+call   11 returned 435
+call   12 returned 435
+call   13 returned 435
+call   14 returned 435
+branch 15 taken 435 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 435
+call   18 never executed
+      435:  400:    if (ctx_.view().rules().enabled(featureSmartEscrow))
+call    0 returned 435
+call    1 returned 435
+call    2 returned 435
+call    3 returned 435
+call    4 returned 435
+call    5 returned 435
+call    6 returned 435
+call    7 returned 435
+call    8 returned 435
+call    9 returned 435
+call   10 returned 435
+call   11 returned 435
+call   12 returned 435
+call   13 returned 435
+call   14 returned 435
+branch 15 taken 435 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 435
+call   18 returned 435
+call   19 returned 435
+branch 20 taken 435 (fallthrough)
+branch 21 taken 0 (throw)
+branch 22 taken 274 (fallthrough)
+branch 23 taken 161
+        -:  401:    {
+        -:  402:        // NOTE: Escrow payments cannot be used to fund accounts.
+      274:  403:        if (!sled)
+call    0 returned 274
+branch  1 taken 0 (fallthrough)
+branch  2 taken 274
+    #####:  404:            return tecNO_DST;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+        -:  405:
+      274:  406:        if (auto err =
+call    0 returned 274
+      274:  407:                verifyDepositPreauth(ctx_.tx, ctx_.view(), accountID_, destID, sled, ctx_.journal);
+call    0 returned 274
+call    1 returned 274
+call    2 returned 274
+call    3 returned 274
+call    4 returned 274
+call    5 returned 274
+call    6 returned 274
+call    7 returned 274
+call    8 returned 274
+call    9 returned 274
+call   10 returned 274
+call   11 returned 274
+call   12 returned 274
+call   13 returned 274
+call   14 returned 274
+call   15 returned 274
+call   16 returned 274
+call   17 returned 274
+call   18 returned 274
+call   19 returned 274
+call   20 returned 274
+call   21 returned 274
+call   22 returned 274
+call   23 returned 274
+call   24 returned 274
+call   25 returned 274
+call   26 returned 274
+call   27 returned 274
+call   28 returned 274
+call   29 returned 274
+branch 30 taken 274 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 274
+call   33 returned 274
+call   34 never executed
+call   35 never executed
+      274:  408:            !isTesSuccess(err))
+call    0 returned 274
+branch  1 taken 32 (fallthrough)
+branch  2 taken 242
+       32:  409:            return err;
+        -:  410:    }
+        -:  411:
+      403:  412:    if (auto const ter = checkEscrowCondition(ctx_, *escrow); !isTesSuccess(ter))
+call    0 returned 403
+call    1 returned 403
+branch  2 taken 403 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 403
+call    5 returned 403
+call    6 returned 403
+call    7 returned 403
+call    8 returned 403
+call    9 returned 403
+call   10 returned 403
+call   11 returned 403
+branch 12 taken 403 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 403
+branch 15 taken 196 (fallthrough)
+branch 16 taken 207
+      196:  413:        return ter;
+        -:  414:
+      207:  415:    if (!ctx_.view().rules().enabled(featureSmartEscrow))
+call    0 returned 207
+call    1 returned 207
+call    2 returned 207
+call    3 returned 207
+call    4 returned 207
+call    5 returned 207
+call    6 returned 207
+call    7 returned 207
+call    8 returned 207
+call    9 returned 207
+call   10 returned 207
+call   11 returned 207
+call   12 returned 207
+call   13 returned 207
+call   14 returned 207
+branch 15 taken 207 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 207
+call   18 returned 207
+call   19 returned 207
+branch 20 taken 207 (fallthrough)
+branch 21 taken 0 (throw)
+branch 22 taken 85 (fallthrough)
+branch 23 taken 122
+        -:  416:    {
+        -:  417:        // NOTE: Escrow payments cannot be used to fund accounts.
+       85:  418:        if (!sled)
+call    0 returned 85
+branch  1 taken 0 (fallthrough)
+branch  2 taken 85
+    #####:  419:            return tecNO_DST;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+        -:  420:
+       85:  421:        if (auto err =
+call    0 returned 85
+       85:  422:                verifyDepositPreauth(ctx_.tx, ctx_.view(), accountID_, destID, sled, ctx_.journal);
+call    0 returned 85
+call    1 returned 85
+call    2 returned 85
+call    3 returned 85
+call    4 returned 85
+call    5 returned 85
+call    6 returned 85
+call    7 returned 85
+call    8 returned 85
+call    9 returned 85
+call   10 returned 85
+call   11 returned 85
+call   12 returned 85
+call   13 returned 85
+call   14 returned 85
+call   15 returned 85
+call   16 returned 85
+call   17 returned 85
+call   18 returned 85
+call   19 returned 85
+call   20 returned 85
+call   21 returned 85
+call   22 returned 85
+call   23 returned 85
+call   24 returned 85
+call   25 returned 85
+call   26 returned 85
+call   27 returned 85
+call   28 returned 85
+call   29 returned 85
+branch 30 taken 85 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 85
+call   33 returned 85
+call   34 never executed
+call   35 never executed
+       85:  423:            !isTesSuccess(err))
+call    0 returned 85
+branch  1 taken 17 (fallthrough)
+branch  2 taken 68
+       17:  424:            return err;
+        -:  425:    }
+        -:  426:
+        -:  427:    // Execute custom release function
+      190:  428:    if ((*escrow)[~sfBytecode])
+call    0 returned 190
+call    1 returned 190
+branch  2 taken 190 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 190
+call    5 returned 190
+call    6 returned 190
+call    7 returned 190
+call    8 returned 190
+call    9 returned 190
+call   10 returned 190
+branch 11 taken 190 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 190
+call   14 returned 190
+branch 15 taken 190 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 190
+call   18 returned 190
+call   19 returned 190
+call   20 returned 190
+branch 21 taken 5 (fallthrough)
+branch 22 taken 185
+call   23 never executed
+call   24 never executed
+        -:  429:    {
+        -:  430:        // TODO(SmartEscrow): run the escrow's contract here once the WASM
+        -:  431:        // engine lands. That change also brings with it the reporting the run
+        -:  432:        // produces - the gas it consumed and the code it returned, in the
+        -:  433:        // transaction metadata - and the tecBYTECODE_REJECTED result that lets
+        -:  434:        // a rejected escrow survive with the data the contract wrote.
+        -:  435:        //
+        -:  436:        // Until then an escrow carrying bytecode can be created, funded and
+        -:  437:        // cancelled, but not finished. Reachable only under featureSmartEscrow,
+        -:  438:        // which is Supported::No.
+        5:  439:        JLOG(j_.debug()) << "EscrowFinish: no WASM engine to run the escrow's bytecode";
+call    0 returned 5
+call    1 returned 5
+call    2 returned 5
+call    3 returned 5
+call    4 returned 5
+call    5 returned 5
+branch  6 taken 5 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 5
+branch  9 taken 5 (fallthrough)
+branch 10 taken 0
+call   11 returned 5
+call   12 returned 5
+call   13 returned 5
+call   14 returned 5
+call   15 returned 5
+call   16 returned 5
+branch 17 taken 5 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 5
+call   20 returned 5
+call   21 returned 5
+call   22 never executed
+call   23 never executed
+call   24 never executed
+        5:  440:        return tecFAILED_PROCESSING;
+call    0 returned 5
+call    1 returned 5
+call    2 returned 5
+        -:  441:    }
+        -:  442:
+      185:  443:    AccountID const account = (*escrow)[sfAccount];
+call    0 returned 185
+call    1 returned 185
+call    2 returned 185
+branch  3 taken 185 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 185
+call    6 returned 185
+call    7 returned 185
+call    8 returned 185
+call    9 returned 185
+call   10 returned 185
+branch 11 taken 185 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 185
+call   14 returned 185
+branch 15 taken 185 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 185
+call   18 never executed
+        -:  444:
+        -:  445:    // Remove escrow from owner directory
+        -:  446:    {
+      185:  447:        auto const page = (*escrow)[sfOwnerNode];
+call    0 returned 185
+call    1 returned 185
+branch  2 taken 185 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 185
+call    5 returned 185
+call    6 returned 185
+call    7 returned 185
+call    8 returned 185
+call    9 returned 185
+branch 10 taken 185 (fallthrough)
+branch 11 taken 0 (throw)
+      185:  448:        if (!ctx_.view().dirRemove(keylet::ownerDir(account), page, escrow.key(), true))
+call    0 returned 185
+call    1 returned 185
+call    2 returned 185
+call    3 returned 185
+call    4 returned 185
+call    5 returned 185
+call    6 returned 185
+call    7 returned 185
+call    8 returned 185
+call    9 returned 185
+call   10 returned 185
+call   11 returned 185
+branch 12 taken 185 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 185
+call   15 returned 185
+branch 16 taken 185 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 185
+call   19 returned 185
+call   20 returned 185
+call   21 returned 185
+branch 22 taken 185 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 185
+call   25 returned 185
+branch 26 taken 0 (fallthrough)
+branch 27 taken 185
+call   28 never executed
+call   29 never executed
+        -:  449:        {
+        -:  450:            // LCOV_EXCL_START
+    #####:  451:            JLOG(j_.fatal()) << "Unable to delete Escrow from owner.";
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed (throw)
+call    8 never executed
+branch  9 never executed (fallthrough)
+branch 10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+branch 17 never executed (fallthrough)
+branch 18 never executed (throw)
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+    #####:  452:            return tefBAD_LEDGER;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+        -:  453:            // LCOV_EXCL_STOP
+        -:  454:        }
+        -:  455:    }
+        -:  456:
+        -:  457:    // Remove escrow from recipient's owner directory, if present.
+      185:  458:    if (auto const optPage = (*escrow)[~sfDestinationNode])
+call    0 returned 185
+call    1 returned 185
+branch  2 taken 185 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 185
+call    5 returned 185
+call    6 returned 185
+call    7 returned 185
+call    8 returned 185
+call    9 returned 185
+call   10 returned 185
+branch 11 taken 185 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 185
+call   14 returned 185
+branch 15 taken 185 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 185
+call   18 returned 185
+branch 19 taken 146 (fallthrough)
+branch 20 taken 39
+call   21 never executed
+        -:  459:    {
+      146:  460:        if (!ctx_.view().dirRemove(keylet::ownerDir(destID), *optPage, escrow.key(), true))
+call    0 returned 146
+call    1 returned 146
+call    2 returned 146
+call    3 returned 146
+call    4 returned 146
+call    5 returned 146
+call    6 returned 146
+call    7 returned 146
+call    8 returned 146
+call    9 returned 146
+call   10 returned 146
+call   11 returned 146
+branch 12 taken 146 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 146
+call   15 returned 146
+branch 16 taken 146 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 146
+call   19 returned 146
+call   20 returned 146
+call   21 returned 146
+branch 22 taken 146 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 146
+call   25 returned 146
+branch 26 taken 0 (fallthrough)
+branch 27 taken 146
+call   28 never executed
+call   29 never executed
+        -:  461:        {
+        -:  462:            // LCOV_EXCL_START
+    #####:  463:            JLOG(j_.fatal()) << "Unable to delete Escrow from recipient.";
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed (throw)
+call    8 never executed
+branch  9 never executed (fallthrough)
+branch 10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+branch 17 never executed (fallthrough)
+branch 18 never executed (throw)
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+    #####:  464:            return tefBAD_LEDGER;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+        -:  465:            // LCOV_EXCL_STOP
+        -:  466:        }
+        -:  467:    }
+        -:  468:
+      185:  469:    auto const reserveToSubtract = calculateAdditionalReserve((*escrow)[~sfBytecode]);
+call    0 returned 185
+call    1 returned 185
+branch  2 taken 185 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 185
+call    5 returned 185
+call    6 returned 185
+call    7 returned 185
+call    8 returned 185
+call    9 returned 185
+call   10 returned 185
+branch 11 taken 185 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 185
+call   14 returned 185
+branch 15 taken 185 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 185
+call   18 returned 185
+branch 19 taken 185 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 185
+call   22 returned 185
+call   23 never executed
+call   24 never executed
+        -:  470:
+        -:  471:    // Delivery can auto-create the destination's holding; the removed escrow
+        -:  472:    // must not be counted against its reserve. The two share a reserve payer
+        -:  473:    // for a self-escrow, or when one sponsor covers both.
+        -:  474:    bool const recycleReserve =
+      185:  475:        ctx_.view().rules().enabled(featureSponsor) || ctx_.view().rules().enabled(fixCleanup3_4_0);
+call    0 returned 185
+call    1 returned 185
+call    2 returned 185
+call    3 returned 185
+call    4 returned 185
+call    5 returned 185
+call    6 returned 185
+call    7 returned 185
+call    8 returned 185
+call    9 returned 185
+call   10 returned 185
+call   11 returned 185
+call   12 returned 185
+call   13 returned 185
+call   14 returned 185
+branch 15 taken 185 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 185
+call   18 returned 185
+call   19 returned 185
+branch 20 taken 185 (fallthrough)
+branch 21 taken 0 (throw)
+branch 22 taken 9 (fallthrough)
+branch 23 taken 176
+call   24 returned 9
+call   25 returned 9
+call   26 returned 9
+call   27 returned 9
+call   28 returned 9
+call   29 returned 9
+call   30 returned 9
+call   31 returned 9
+call   32 returned 9
+call   33 returned 9
+call   34 returned 9
+call   35 returned 9
+call   36 returned 9
+call   37 returned 9
+call   38 returned 9
+branch 39 taken 9 (fallthrough)
+branch 40 taken 0 (throw)
+call   41 returned 9
+call   42 returned 9
+call   43 returned 9
+branch 44 taken 9 (fallthrough)
+branch 45 taken 0 (throw)
+branch 46 taken 2 (fallthrough)
+branch 47 taken 7
+      185:  476:    if (recycleReserve)
+branch  0 taken 178 (fallthrough)
+branch  1 taken 7
+        -:  477:    {
+      356:  478:        decreaseOwnerCountForObject(
+call    0 returned 178
+call    1 returned 178
+call    2 returned 178
+call    3 returned 178
+call    4 returned 178
+branch  5 taken 178 (fallthrough)
+branch  6 taken 0 (throw)
+      356:  479:            ctx_.view(), account, escrow.mutableRawSle(), reserveToSubtract, ctx_.journal);
+call    0 returned 178
+call    1 returned 178
+call    2 returned 178
+call    3 returned 178
+call    4 returned 178
+call    5 returned 178
+call    6 returned 178
+call    7 returned 178
+call    8 returned 178
+call    9 returned 178
+call   10 returned 178
+call   11 returned 178
+        -:  480:    }
+        -:  481:
+      185:  482:    STAmount const amount = escrow->getFieldAmount(sfAmount);
+call    0 returned 185
+call    1 returned 185
+branch  2 taken 185 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 185
+call    5 returned 185
+call    6 returned 185
+call    7 returned 185
+call    8 returned 185
+call    9 returned 185
+branch 10 taken 185 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 185
+        -:  483:    // Transfer amount to destination
+      185:  484:    if (isXRP(amount))
+call    0 returned 185
+branch  1 taken 176 (fallthrough)
+branch  2 taken 9
+        -:  485:    {
+      176:  486:        (*sled)[sfBalance] = (*sled)[sfBalance] + amount;
+call    0 returned 176
+call    1 returned 176
+call    2 returned 176
+call    3 returned 176
+call    4 returned 176
+call    5 returned 176
+call    6 returned 176
+call    7 returned 176
+call    8 returned 176
+call    9 returned 176
+branch 10 taken 176 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 176
+branch 13 taken 176 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 176
+call   16 returned 176
+branch 17 taken 176 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 176
+call   20 returned 176
+call   21 returned 176
+call   22 returned 176
+call   23 returned 176
+call   24 returned 176
+call   25 returned 176
+call   26 returned 176
+call   27 returned 176
+branch 28 taken 176 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 176
+call   31 returned 176
+branch 32 taken 176 (fallthrough)
+branch 33 taken 0 (throw)
+call   34 returned 176
+call   35 returned 176
+call   36 returned 176
+call   37 returned 176
+call   38 returned 176
+call   39 returned 176
+call   40 returned 176
+call   41 returned 176
+call   42 never executed
+call   43 never executed
+call   44 never executed
+call   45 never executed
+call   46 never executed
+call   47 never executed
+call   48 never executed
+call   49 never executed
+        -:  487:    }
+        -:  488:    else
+        -:  489:    {
+        9:  490:        if (!ctx_.view().rules().enabled(featureTokenEscrow))
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+call    3 returned 9
+call    4 returned 9
+call    5 returned 9
+call    6 returned 9
+call    7 returned 9
+call    8 returned 9
+call    9 returned 9
+call   10 returned 9
+call   11 returned 9
+call   12 returned 9
+call   13 returned 9
+call   14 returned 9
+branch 15 taken 9 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 9
+call   18 returned 9
+call   19 returned 9
+branch 20 taken 9 (fallthrough)
+branch 21 taken 0 (throw)
+branch 22 taken 0 (fallthrough)
+branch 23 taken 9
+    #####:  491:            return temDISABLED;  // LCOV_EXCL_LINE
+call    0 never executed
+call    1 never executed
+call    2 never executed
+        -:  492:
+        9:  493:        Rate lockedRate = escrow->isFieldPresent(sfTransferRate)
+call    0 returned 9
+call    1 returned 9
+branch  2 taken 9 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 9
+call    5 returned 9
+call    6 returned 9
+call    7 returned 9
+call    8 returned 9
+call    9 returned 9
+branch 10 taken 9 (fallthrough)
+branch 11 taken 0 (throw)
+       9*:  494:            ? xrpl::Rate(escrow->getFieldU32(sfTransferRate))
+branch  0 taken 0 (fallthrough)
+branch  1 taken 9
+call    2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed (throw)
+call    5 never executed
+call    6 never executed
+call    7 never executed
+call    8 never executed
+       9*:  495:            : kParityRate;
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+        9:  496:        auto const issuer = amount.getIssuer();
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+branch  3 taken 9 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 9
+call    6 returned 9
+        9:  497:        bool const createAsset = destID == accountID_;
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+call    3 returned 9
+call    4 returned 9
+call    5 returned 9
+call    6 returned 9
+branch  7 taken 9 (fallthrough)
+branch  8 taken 0 (throw)
+       27:  498:        if (auto const ret = std::visit(
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+branch  3 taken 9 (fallthrough)
+branch  4 taken 0 (throw)
+      27*:  499:                [&]<typename T>(T const&) {
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+call    3 never executed
+      27*:  500:                    return escrowUnlockApplyHelper<T>(
+       9*:  501:                        ctx_.getApplyViewContext(),
+        -:  502:                        lockedRate,
+        -:  503:                        sled,
+       9*:  504:                        preFeeBalance_,
+        -:  505:                        amount,
+        -:  506:                        issuer,
+        -:  507:                        account,
+        -:  508:                        destID,
+        -:  509:                        createAsset,
+      18*:  510:                        j_);
+        -:  511:                },
+------------------
+_ZZN4xrpl12EscrowFinish7doApplyEvENKUlTyRKT_E_clINS_8MPTIssueEEEDaS3_:
+function _ZZN4xrpl12EscrowFinish7doApplyEvENKUlTyRKT_E_clINS_8MPTIssueEEEDaS3_ called 0 returned 0% blocks executed 0%
+    #####:  499:                [&]<typename T>(T const&) {
+    #####:  500:                    return escrowUnlockApplyHelper<T>(
+call    0 never executed
+call    1 never executed
+call    2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed
+call    5 never executed
+call    6 never executed
+call    7 never executed
+call    8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+call   17 never executed
+call   18 never executed
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+call   25 never executed
+call   26 never executed
+call   27 never executed
+call   28 never executed
+call   29 never executed
+call   30 never executed
+call   31 never executed
+call   32 never executed
+    #####:  501:                        ctx_.getApplyViewContext(),
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+call    6 never executed
+        -:  502:                        lockedRate,
+        -:  503:                        sled,
+    #####:  504:                        preFeeBalance_,
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+        -:  505:                        amount,
+        -:  506:                        issuer,
+        -:  507:                        account,
+        -:  508:                        destID,
+        -:  509:                        createAsset,
+    #####:  510:                        j_);
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+        -:  511:                },
+------------------
+_ZZN4xrpl12EscrowFinish7doApplyEvENKUlTyRKT_E_clINS_5IssueEEEDaS3_:
+function _ZZN4xrpl12EscrowFinish7doApplyEvENKUlTyRKT_E_clINS_5IssueEEEDaS3_ called 9 returned 100% blocks executed 98%
+        9:  499:                [&]<typename T>(T const&) {
+      27*:  500:                    return escrowUnlockApplyHelper<T>(
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+branch  3 taken 0 (fallthrough)
+branch  4 taken 9
+call    5 returned 9
+call    6 returned 9
+call    7 returned 9
+call    8 returned 9
+call    9 returned 9
+call   10 returned 9
+call   11 returned 9
+call   12 returned 9
+call   13 returned 9
+call   14 returned 9
+call   15 returned 9
+call   16 returned 9
+call   17 returned 9
+call   18 returned 9
+call   19 returned 9
+call   20 returned 9
+call   21 returned 9
+call   22 returned 9
+call   23 returned 9
+call   24 returned 9
+call   25 returned 9
+call   26 returned 9
+call   27 returned 9
+call   28 returned 9
+call   29 returned 9
+call   30 returned 9
+call   31 returned 9
+call   32 returned 9
+        9:  501:                        ctx_.getApplyViewContext(),
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+call    3 returned 9
+call    4 returned 9
+call    5 returned 9
+call    6 returned 9
+        -:  502:                        lockedRate,
+        -:  503:                        sled,
+        9:  504:                        preFeeBalance_,
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+call    3 returned 9
+        -:  505:                        amount,
+        -:  506:                        issuer,
+        -:  507:                        account,
+        -:  508:                        destID,
+        -:  509:                        createAsset,
+       18:  510:                        j_);
+call    0 returned 9
+call    1 returned 9
+call    2 returned 9
+call    3 returned 9
+        -:  511:                },
+------------------
+        9:  512:                amount.asset().value());
+call    0 returned 9
+call    1 returned 9
+branch  2 taken 9 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 9
+call    5 returned 9
+        9:  513:            !isTesSuccess(ret))
+call    0 returned 9
+branch  1 taken 3 (fallthrough)
+branch  2 taken 6
+        3:  514:            return ret;
+        -:  515:
+        -:  516:        // Remove escrow from issuers owner directory, if present.
+        6:  517:        if (auto const optPage = (*escrow)[~sfIssuerNode]; optPage)
+call    0 returned 6
+call    1 returned 6
+branch  2 taken 6 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 6
+call    5 returned 6
+call    6 returned 6
+call    7 returned 6
+call    8 returned 6
+call    9 returned 6
+call   10 returned 6
+branch 11 taken 6 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 6
+call   14 returned 6
+branch 15 taken 6 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 6
+call   18 returned 6
+branch 19 taken 6 (fallthrough)
+branch 20 taken 0
+call   21 never executed
+        -:  518:        {
+        6:  519:            if (!ctx_.view().dirRemove(keylet::ownerDir(issuer), *optPage, escrow.key(), true))
+call    0 returned 6
+call    1 returned 6
+call    2 returned 6
+call    3 returned 6
+call    4 returned 6
+call    5 returned 6
+call    6 returned 6
+call    7 returned 6
+call    8 returned 6
+call    9 returned 6
+call   10 returned 6
+call   11 returned 6
+branch 12 taken 6 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 6
+call   15 returned 6
+branch 16 taken 6 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 6
+call   19 returned 6
+call   20 returned 6
+call   21 returned 6
+branch 22 taken 6 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 6
+call   25 returned 6
+branch 26 taken 0 (fallthrough)
+branch 27 taken 6
+call   28 never executed
+call   29 never executed
+        -:  520:            {
+        -:  521:                // LCOV_EXCL_START
+    #####:  522:                JLOG(j_.fatal()) << "Unable to delete Escrow from recipient.";
+call    0 never executed
+call    1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed (throw)
+call    8 never executed
+branch  9 never executed (fallthrough)
+branch 10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+call   16 never executed
+branch 17 never executed (fallthrough)
+branch 18 never executed (throw)
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+    #####:  523:                return tefBAD_LEDGER;
+call    0 never executed
+call    1 never executed
+call    2 never executed
+        -:  524:                // LCOV_EXCL_STOP
+        -:  525:            }
+        -:  526:        }
+        -:  527:    }
+        -:  528:
+      182:  529:    ctx_.view().update(sled);
+call    0 returned 182
+call    1 returned 182
+call    2 returned 182
+call    3 returned 182
+call    4 returned 182
+call    5 returned 182
+call    6 returned 182
+call    7 returned 182
+call    8 returned 182
+call    9 returned 182
+call   10 returned 182
+call   11 returned 182
+call   12 returned 182
+call   13 returned 182
+branch 14 taken 182 (fallthrough)
+branch 15 taken 0 (throw)
+        -:  530:
+      182:  531:    if (!recycleReserve)
+branch  0 taken 4 (fallthrough)
+branch  1 taken 178
+        -:  532:    {
+        8:  533:        decreaseOwnerCountForObject(
+call    0 returned 4
+call    1 returned 4
+call    2 returned 4
+call    3 returned 4
+call    4 returned 4
+branch  5 taken 4 (fallthrough)
+branch  6 taken 0 (throw)
+        8:  534:            ctx_.view(), account, escrow.mutableRawSle(), reserveToSubtract, ctx_.journal);
+call    0 returned 4
+call    1 returned 4
+call    2 returned 4
+call    3 returned 4
+call    4 returned 4
+call    5 returned 4
+call    6 returned 4
+call    7 returned 4
+call    8 returned 4
+call    9 returned 4
+call   10 returned 4
+call   11 returned 4
+        -:  535:    }
+        -:  536:
+        -:  537:    // Remove escrow from ledger
+      182:  538:    escrow.erase();
+call    0 returned 182
+branch  1 taken 182 (fallthrough)
+branch  2 taken 0 (throw)
+      182:  539:    return tesSUCCESS;
+call    0 returned 182
+call    1 returned 182
+call    2 returned 182
+     1289:  540:}
+call    0 returned 185
+call    1 returned 185
+call    2 returned 185
+call    3 returned 435
+call    4 returned 1289
+call    5 never executed
+call    6 never executed
+call    7 never executed
+call    8 never executed
+call    9 never executed
+        -:  541:
+        -:  542:void
+function _ZN4xrpl12EscrowFinish19visitInvariantEntryEbRKSt10shared_ptrIKNS_13STLedgerEntryEES6_ called 2228 returned 100% blocks executed 100%
+     2228:  543:EscrowFinish::visitInvariantEntry(bool, SLE::ConstRef, SLE::ConstRef)
+        -:  544:{
+        -:  545:    // No transaction-specific invariants yet (future work).
+     2228:  546:}
+        -:  547:
+        -:  548:bool
+function _ZN4xrpl12EscrowFinish18finalizeInvariantsERKNS_4STTxENS_9TERSubsetINS_11CanCvtToTEREEENS_9XRPAmountERKNS_8ReadViewERKN5beast7JournalE called 1058 returned 100% blocks executed 100%
+     1058:  549:EscrowFinish::finalizeInvariants(
+        -:  550:    STTx const&,
+        -:  551:    TER,
+        -:  552:    XRPAmount,
+        -:  553:    ReadView const&,
+        -:  554:    beast::Journal const&)
+        -:  555:{
+        -:  556:    // No transaction-specific invariants yet (future work).
+     1058:  557:    return true;
+        -:  558:}
+        -:  559:}  // namespace xrpl

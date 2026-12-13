@@ -1,0 +1,62 @@
+Output of the stage driver (private-network/run_stage_52a8b31.sh) for the network and randomized runs on 52a8b31,
+2026-11-24 and 2026-11-25. Each stage prints its start, the version and SHA-256 of every server it uses, its end and
+the result lines of its run log. The stages ran one after another; the 35-validator stage ran detached from its
+terminal, which is why it has two extra lines.
+
+##### listed
+stage listed started 2026-11-24_19:42:35 UTC; drive C: free 9426 MB; memory available 7120 MB
+rippled/.build/xrpld: xrpld version 0.0.0-dev+52a8b31, sha256 b4bccc8ad61caa865a911c30ffd9b26c7a42b4067e001bd14666f4db7b74d4c6
+5 validators; validator 1 dials: 2 3 4 5 
+stage ended 2026-11-24_20:39:29 UTC with exit 0; drive C: free 9315 MB; xrpld still running: 0
+all 5 logs together: 0 invariant failures, 0 fatal, 0 errors
+cases passed: 58 of 58
+##### mixed
+stage mixed started 2026-11-24_20:39:29 UTC; drive C: free 9315 MB; memory available 7170 MB
+rippled-base/.build/xrpld: xrpld version 0.0.0-dev+52a8b31, sha256 6aad68f3dcc21d904da4afe0ed18b1117caaea006568c535d4c392455d57947c
+xrpld-341: xrpld version 3.4.1, sha256 4576423849d0d4e94c9a8dc7e47d4597b40c8643b8d8df9e8ec974d99896a0f4
+xrpld-base: xrpld version 0.0.0-base+4d9c957, sha256 14b4d15a8ddf6bcb971c1f5681bb3f3aeb71561ed95606beb930c43a522222b6
+10 validators and 1 more server(s); validator 1 dials: 2 3 4 5 8 9 10 11 
+stage ended 2026-11-24_21:28:38 UTC with exit 0; drive C: free 9299 MB; xrpld still running: 0
+cases passed: 46 of 46
+
+##### random
+stage random started 2026-11-24_21:29:09 UTC; drive C: free 9295 MB; memory available 7107 MB
+rippled-base/.build/xrpld: xrpld version 0.0.0-dev+52a8b31, sha256 6aad68f3dcc21d904da4afe0ed18b1117caaea006568c535d4c392455d57947c
+xrpld-base: xrpld version 0.0.0-base+4d9c957, sha256 14b4d15a8ddf6bcb971c1f5681bb3f3aeb71561ed95606beb930c43a522222b6
+xrpld-341: xrpld version 3.4.1, sha256 4576423849d0d4e94c9a8dc7e47d4597b40c8643b8d8df9e8ec974d99896a0f4
+stage ended 2026-11-24_22:40:46 UTC with exit 0; drive C: free 9177 MB; xrpld still running: 0
+   log: 0 invariant failures, 0 fatal, 0 errors
+   log: 0 invariant failures, 0 fatal, 0 errors
+   log: 0 invariant failures, 0 fatal, 0 errors
+   log: 0 invariant failures, 0 fatal, 0 errors
+   log: 0 invariant failures, 0 fatal, 0 errors
+   log: 0 invariant failures, 0 fatal, 0 errors
+runs 400, transactions 600329, failed runs 0, seeds compared between builds 100, seeds that differ 0 -> PASS
+all server logs together: 0 invariant failures, 0 fatal, 0 errors
+##### random exit 0
+
+##### randnet-burn
+stage randnet-burn started 2026-11-24_22:40:59 UTC; drive C: free 9177 MB; memory available 7139 MB
+rippled/.build/xrpld: xrpld version 0.0.0-dev+52a8b31, sha256 b4bccc8ad61caa865a911c30ffd9b26c7a42b4067e001bd14666f4db7b74d4c6
+5 validators; validator 1 dials: 2 3 4 5 
+stage ended 2026-11-25_00:42:28 UTC with exit 0; drive C: free 9166 MB; xrpld still running: 0
+RESULT: PASS - 26106 transactions, 0 mismatches, 0 audit problems
+##### randnet-burn exit 0
+##### randnet-plain
+stage randnet-plain started 2026-11-25_00:42:28 UTC; drive C: free 9166 MB; memory available 7122 MB
+rippled-base/.build/xrpld: xrpld version 0.0.0-dev+52a8b31, sha256 6aad68f3dcc21d904da4afe0ed18b1117caaea006568c535d4c392455d57947c
+xrpld-base: xrpld version 0.0.0-base+4d9c957, sha256 14b4d15a8ddf6bcb971c1f5681bb3f3aeb71561ed95606beb930c43a522222b6
+xrpld-341: xrpld version 3.4.1, sha256 4576423849d0d4e94c9a8dc7e47d4597b40c8643b8d8df9e8ec974d99896a0f4
+6 validators; validator 1 dials: 2 3 4 5 6 
+stage ended 2026-11-25_01:29:24 UTC with exit 0; drive C: free 9062 MB; xrpld still running: 0
+RESULT: PASS - 9196 transactions, 0 mismatches, 0 audit problems
+##### randnet-plain exit 0
+
+started stage run35 as process 1093 at 2026-11-25_01:30:13 UTC
+process 1093 ended at 2026-11-25_06:24:23 UTC
+stage run35 started 2026-11-25_01:30:13 UTC; drive C: free 9060 MB; memory available 7104 MB
+rippled/.build/xrpld: xrpld version 0.0.0-dev+52a8b31, sha256 b4bccc8ad61caa865a911c30ffd9b26c7a42b4067e001bd14666f4db7b74d4c6
+35 validators; validator 1 dials: 2 3 4 5 32 33 34 35 
+stage ended 2026-11-25_06:24:22 UTC with exit 0; drive C: free 8595 MB; xrpld still running: 0
+all 35 logs together: 0 invariant failures, 0 fatal, 0 errors
+cases passed: 38 of 38

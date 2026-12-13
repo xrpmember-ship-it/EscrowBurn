@@ -1,0 +1,28 @@
+validator 1: xrpld version 0.0.0-dev+52a8b31
+validator 2: xrpld version 0.0.0-dev+52a8b31
+validator 3: xrpld version 0.0.0-dev+52a8b31
+validator 4: xrpld version 0.0.0-dev+52a8b31
+validator 5: xrpld version 0.0.0-dev+52a8b31
+seed 501 burn: 260 escrows, 154 owned by listed wallets
+5 validators started
+validators 5: proposing 5
+validated ledger 203 to 203; 5 are on 203 with 1 hash(es); quorum 4; peers per validator 4 to 4
+processes: 5
+memory (rss, counts shared pages): 457 MB in total, 92 MB largest; cpu since start: 4% of one core in total; threads: 120
+machine: 858 MB used, 6989 MB available of 7847 MB
+network files: 2.9M; drive C: free 9178M
+load average: 0.62, 1.49, 1.80
+=== 22:42:19 random transactions for 7200 seconds
+seed 501 burn on 0.0.0-dev+52a8b31: 26106 transactions in 1871 groups, 0 mismatches, 0 audit problems, burned 30,741.894575 XRP -> PASS
+=== 00:42:20 done
+validators 5: proposing 5
+validated ledger 2563 to 2563; 5 are on 2563 with 1 hash(es); quorum 4; peers per validator 4 to 4
+processes: 5
+memory (rss, counts shared pages): 1108 MB in total, 231 MB largest; cpu since start: 18% of one core in total; threads: 120
+machine: 1324 MB used, 6522 MB available of 7847 MB
+network files: 596M; drive C: free 9166M
+load average: 0.71, 0.73, 0.71
+validators running: 5 of 5; all agree on ledger 2563: True; builds: ['0.0.0-dev+52a8b31']
+logs: {'v1': (0, 0, 0), 'v2': (0, 0, 0), 'v3': (0, 0, 0), 'v4': (0, 0, 0), 'v5': (0, 0, 0)}
+RESULT: PASS - 26106 transactions, 0 mismatches, 0 audit problems
+stopped
